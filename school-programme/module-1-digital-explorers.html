@@ -3,9 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Digital Explorers | School Programme Year 1 | AI & Robotics Club</title>
-  <meta name="description" content="Digital Explorers — Year 1 school programme module at AI & Robotics Club. Students take their first steps into the digital world—safe device use, creative exploration, and foundational computer skills that build confidence for every later module.">
+  <title>Module 1: Digital Explorers & Computational Thinking | AI & Robotics Club</title>
+  <meta name="description" content="Explore Module 1 of the AI & Robotics Club two-year school curriculum for ages 8–12. An 18-lesson foundation in digital literacy, online safety, computational thinking, algorithms and introductory AI.">
   <link rel="canonical" href="https://aiandroboticsclub.com/school-programme/module-1-digital-explorers.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Module 1: Digital Explorers & Computational Thinking | AI & Robotics Club">
+  <meta property="og:description" content="An 18-lesson foundation module for ages 8–12 covering digital literacy, online safety, computational thinking, algorithms and introductory AI.">
+  <meta property="og:url" content="https://aiandroboticsclub.com/school-programme/module-1-digital-explorers.html">
+  <meta property="og:image" content="https://aiandroboticsclub.com/images/12.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Module 1: Digital Explorers & Computational Thinking">
+  <meta name="twitter:description" content="18-lesson foundation in digital literacy, safety, computational thinking and introductory AI for ages 8–12.">
   <link rel="icon" type="image/webp" href="../images/airlogo.webp">
   <link rel="stylesheet" href="../style.css">
   <script src="https://cdn.tailwindcss.com"></script>
@@ -31,86 +39,159 @@
     .glass-panel { background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.08); }
     .gradient-text { background: linear-gradient(135deg, #00F0FF 0%, #A855F7 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
     .bg-grid-pattern { background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px); background-size: 32px 32px; }
+    details.lesson-card > summary::-webkit-details-marker { display: none; }
+    details.lesson-card[open] { border-color: rgba(34, 211, 238, 0.25); }
   </style>
 </head>
 <body class="bg-grid-pattern min-h-screen flex flex-col selection:bg-cyan-500 selection:text-black">
   <div id="site-header"></div>
   <main class="flex-grow">
-    <section class="relative py-12 lg:py-16 border-b border-gray-800/80">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section class="relative py-12 lg:py-16 border-b border-gray-800/80 overflow-hidden">
+      <div class="absolute top-1/4 left-10 w-72 h-72 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <nav class="flex flex-wrap gap-2 mb-8" aria-label="Module navigation">
-            <a href="module-1-digital-explorers.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-cyan-400 text-cyan-300 bg-cyan-500/10">M1</a>
-            <a href="module-2-creative-coding-mblock.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M2</a>
-            <a href="module-3-engineering-3d-design.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M3</a>
-            <a href="module-4-robotics-electronics.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M4</a>
-            <a href="module-5-artificial-intelligence.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M5</a>
-            <a href="module-6-advanced-coding-apps.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M6</a>
-            <a href="module-7-smart-robotics.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M7</a>
-            <a href="module-8-young-innovators.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M8</a>
+          <a href="module-1-digital-explorers.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-cyan-400 text-cyan-300 bg-cyan-500/10">M1</a>
+          <a href="module-2-creative-coding-mblock.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M2</a>
+          <a href="module-3-engineering-3d-design.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M3</a>
+          <a href="module-4-robotics-electronics.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M4</a>
+          <a href="module-5-artificial-intelligence.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M5</a>
+          <a href="module-6-advanced-coding-apps.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M6</a>
+          <a href="module-7-smart-robotics.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M7</a>
+          <a href="module-8-young-innovators.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M8</a>
         </nav>
-        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-panel border border-cyan-500/30 text-cyan-400 text-xs sm:text-sm font-semibold mb-5">
-          <i class="fa-solid fa-compass"></i> Year 1 · Module 1 · Discover, Imagine & Create
-        </div>
-        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white mb-4 leading-tight">
-          Module 1: <span class="gradient-text">Digital Explorers</span>
-        </h1>
-        <p class="text-gray-400 text-base sm:text-lg leading-relaxed max-w-3xl">Students take their first steps into the digital world—safe device use, creative exploration, and foundational computer skills that build confidence for every later module.</p>
-      </div>
-    </section>
-
-    <section class="py-12 lg:py-16">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <div class="lg:col-span-2 space-y-8">
-          <div class="glass-panel rounded-2xl p-6 sm:p-8">
-            <h2 class="text-xl font-bold text-white mb-4">Learning outcomes</h2>
-            <ul class="space-y-3 text-gray-300 text-sm sm:text-base">
-              <li class="flex gap-3"><i class="fa-solid fa-check text-cyan-400 mt-1"></i><span>Navigate devices and software with age-appropriate confidence</span></li>
-              <li class="flex gap-3"><i class="fa-solid fa-check text-cyan-400 mt-1"></i><span>Practise digital safety and responsible online behaviour</span></li>
-              <li class="flex gap-3"><i class="fa-solid fa-check text-cyan-400 mt-1"></i><span>Complete simple creative digital projects</span></li>
-              <li class="flex gap-3"><i class="fa-solid fa-check text-cyan-400 mt-1"></i><span>Build curiosity for coding, design and robotics</span></li>
-            </ul>
-          </div>
-          <div class="glass-panel rounded-2xl p-6 sm:p-8">
-            <h2 class="text-xl font-bold text-white mb-4">Topics covered</h2>
-            <div class="flex flex-wrap gap-2">
-              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-cyan-950/50 border border-cyan-800/40 text-cyan-300">Computer basics</span>
-              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-cyan-950/50 border border-cyan-800/40 text-cyan-300">Digital citizenship</span>
-              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-cyan-950/50 border border-cyan-800/40 text-cyan-300">Creative tools intro</span>
-              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-cyan-950/50 border border-cyan-800/40 text-cyan-300">Problem-solving habits</span>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+          <div>
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-panel border border-cyan-500/30 text-cyan-400 text-xs sm:text-sm font-semibold mb-5">
+              <i class="fa-solid fa-compass"></i> Year 1 · Module 1 · Discover, Imagine & Create
+            </div>
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-white mb-4 leading-tight">
+              Module 1: <span class="gradient-text">Digital Explorers & Computational Thinking</span>
+            </h1>
+            <p class="text-gray-400 text-sm sm:text-base leading-relaxed mb-6">
+              Before children create games, program robots or explore AI, they need to understand the digital world. This foundation module introduces computers, responsible technology use, computational thinking, algorithms and introductory Artificial Intelligence through practical, age-appropriate activities.
+            </p>
+            <div class="flex flex-wrap gap-2 text-xs">
+              <span class="px-3 py-1 rounded-full glass-panel border border-gray-700 text-gray-300">Ages 8–12</span>
+              <span class="px-3 py-1 rounded-full glass-panel border border-gray-700 text-gray-300">9 teaching weeks</span>
+              <span class="px-3 py-1 rounded-full glass-panel border border-gray-700 text-gray-300">18 lessons</span>
+              <span class="px-3 py-1 rounded-full glass-panel border border-gray-700 text-gray-300">2 classes / week</span>
+              <span class="px-3 py-1 rounded-full glass-panel border border-gray-700 text-gray-300">45–60 min</span>
             </div>
           </div>
+          <div class="glass-panel rounded-2xl p-2 border border-cyan-500/20 overflow-hidden">
+            <img src="../images/12.webp" alt="Module 1 Digital Explorers" class="w-full h-56 sm:h-64 object-cover rounded-xl" loading="eager">
+          </div>
         </div>
-        <aside class="space-y-6">
-          <div class="glass-panel rounded-2xl p-6">
-            <h3 class="text-sm font-semibold text-gray-400 uppercase tracking-wide mb-3">Programme year</h3>
-            <p class="text-white font-bold text-lg">Year 1</p>
-            <p class="text-gray-400 text-sm mt-1">Discover, Imagine & Create</p>
-          </div>
-          <div class="glass-panel rounded-2xl p-6">
-            <h3 class="text-sm font-semibold text-gray-400 uppercase tracking-wide mb-3">Tools & materials</h3>
-            <p class="text-gray-300 text-sm leading-relaxed">Classroom PCs / tablets, age-safe creative apps</p>
-          </div>
-          <div class="glass-panel rounded-2xl p-6 border border-cyan-500/20">
-            <h3 class="text-sm font-semibold text-cyan-400 mb-2">For schools</h3>
-            <p class="text-gray-400 text-sm mb-4">Bring this module to your campus as part of our two-year school programme.</p>
-            <a href="../programs/robotics-training-with-school-partnerships.html" class="inline-flex items-center gap-2 text-sm font-semibold text-cyan-300 hover:text-cyan-200">School partnerships <i class="fa-solid fa-arrow-right"></i></a>
-          </div>
-        </aside>
+        <p class="mt-6 text-sm text-gray-500">
+          Delivery: <span class="text-gray-400">AI & Robotics Club-trained school teachers</span>. AIR Club provides curriculum and teacher training; schools manage classroom delivery.
+        </p>
+        <p class="mt-2 text-sm text-amber-200/80 glass-panel rounded-xl p-3 border border-amber-500/20">
+          <strong class="text-amber-200">Curriculum boundary:</strong> This is a foundation module. Use unplugged activities and simple exercises for computational thinking and algorithms. Detailed visual programming with mBlock belongs to Module 2 — do not turn this module into an advanced coding course.
+        </p>
       </div>
     </section>
 
-    <section class="py-8 border-t border-gray-800/80">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
-        <span></span>
-        <a href="index.html" class="text-sm text-gray-500 hover:text-gray-300">All modules</a>
-        <a href="module-2-creative-coding-mblock.html" class="text-sm text-gray-400 hover:text-cyan-300">Module 2 <i class="fa-solid fa-arrow-right ml-1"></i></a>
+    <section class="py-12 border-b border-gray-800/80">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-2xl font-extrabold text-white mb-6">Learning outcomes</h2>
+        <p class="text-gray-400 mb-4 text-sm">By the end of this module, students should be able to:</p>
+        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <li class="flex gap-2 text-sm text-gray-300"><i class="fa-solid fa-check text-cyan-400 mt-1 shrink-0"></i><span>Identify common digital devices and explain their everyday uses.</span></li>
+          <li class="flex gap-2 text-sm text-gray-300"><i class="fa-solid fa-check text-cyan-400 mt-1 shrink-0"></i><span>Recognise basic computer hardware and software.</span></li>
+          <li class="flex gap-2 text-sm text-gray-300"><i class="fa-solid fa-check text-cyan-400 mt-1 shrink-0"></i><span>Understand basic input, processing, output and storage concepts.</span></li>
+          <li class="flex gap-2 text-sm text-gray-300"><i class="fa-solid fa-check text-cyan-400 mt-1 shrink-0"></i><span>Navigate a computer or tablet and use basic applications.</span></li>
+          <li class="flex gap-2 text-sm text-gray-300"><i class="fa-solid fa-check text-cyan-400 mt-1 shrink-0"></i><span>Create, save and organise simple digital work.</span></li>
+          <li class="flex gap-2 text-sm text-gray-300"><i class="fa-solid fa-check text-cyan-400 mt-1 shrink-0"></i><span>Understand basic internet concepts and responsible browsing.</span></li>
+          <li class="flex gap-2 text-sm text-gray-300"><i class="fa-solid fa-check text-cyan-400 mt-1 shrink-0"></i><span>Recognise personal information and practise safe digital behaviour.</span></li>
+          <li class="flex gap-2 text-sm text-gray-300"><i class="fa-solid fa-check text-cyan-400 mt-1 shrink-0"></i><span>Demonstrate respectful and responsible digital citizenship.</span></li>
+          <li class="flex gap-2 text-sm text-gray-300"><i class="fa-solid fa-check text-cyan-400 mt-1 shrink-0"></i><span>Understand computational thinking and its importance.</span></li>
+          <li class="flex gap-2 text-sm text-gray-300"><i class="fa-solid fa-check text-cyan-400 mt-1 shrink-0"></i><span>Break a simple problem into smaller tasks.</span></li>
+          <li class="flex gap-2 text-sm text-gray-300"><i class="fa-solid fa-check text-cyan-400 mt-1 shrink-0"></i><span>Recognise patterns and use logical reasoning.</span></li>
+          <li class="flex gap-2 text-sm text-gray-300"><i class="fa-solid fa-check text-cyan-400 mt-1 shrink-0"></i><span>Create and follow simple step-by-step algorithms.</span></li>
+          <li class="flex gap-2 text-sm text-gray-300"><i class="fa-solid fa-check text-cyan-400 mt-1 shrink-0"></i><span>Understand what Artificial Intelligence is through everyday examples.</span></li>
+          <li class="flex gap-2 text-sm text-gray-300"><i class="fa-solid fa-check text-cyan-400 mt-1 shrink-0"></i><span>Recognise that AI systems can make mistakes and that human judgement is important.</span></li>
+          <li class="flex gap-2 text-sm text-gray-300"><i class="fa-solid fa-check text-cyan-400 mt-1 shrink-0"></i><span>Present a simple digital or problem-solving project.</span></li>
+        </ul>
       </div>
     </section>
-  </main>
-  <div id="site-prefooter"></div>
-  <div id="site-footer"></div>
-  <script src="../header.js"></script>
-  <script src="../prefooter.js"></script>
-  <script src="../footer.js"></script>
-</body>
-</html>
+
+    <section class="py-12 border-b border-gray-800/80">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-2xl font-extrabold text-white mb-4">Module overview</h2>
+        <p class="text-gray-400 text-sm leading-relaxed mb-6 max-w-3xl">Students learn by exploring, discussing, experimenting, solving puzzles and completing simple creative digital activities. Topics progress from devices and digital skills through internet awareness and safety, then into computational thinking, algorithms and introductory AI, finishing with a creative mini project and showcase.</p>
+        <div class="flex flex-wrap gap-2">
+          <span class="px-3 py-1 rounded-full text-xs font-semibold bg-cyan-950/50 border border-cyan-800/40 text-cyan-300">Digital literacy</span>
+          <span class="px-3 py-1 rounded-full text-xs font-semibold bg-cyan-950/50 border border-cyan-800/40 text-cyan-300">Hardware & software</span>
+          <span class="px-3 py-1 rounded-full text-xs font-semibold bg-cyan-950/50 border border-cyan-800/40 text-cyan-300">Internet awareness</span>
+          <span class="px-3 py-1 rounded-full text-xs font-semibold bg-cyan-950/50 border border-cyan-800/40 text-cyan-300">Digital safety</span>
+          <span class="px-3 py-1 rounded-full text-xs font-semibold bg-cyan-950/50 border border-cyan-800/40 text-cyan-300">Computational thinking</span>
+          <span class="px-3 py-1 rounded-full text-xs font-semibold bg-cyan-950/50 border border-cyan-800/40 text-cyan-300">Algorithms</span>
+          <span class="px-3 py-1 rounded-full text-xs font-semibold bg-cyan-950/50 border border-cyan-800/40 text-cyan-300">Introductory AI</span>
+          <span class="px-3 py-1 rounded-full text-xs font-semibold bg-cyan-950/50 border border-cyan-800/40 text-cyan-300">Mini project</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="lessons" class="py-12 lg:py-16 border-b border-gray-800/80">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-2xl font-extrabold text-white mb-2">Nine-week teaching plan · 18 lessons</h2>
+        <p class="text-gray-400 text-sm mb-8">Expand each lesson card for objectives, materials, procedure, activity, output, assessment and extension. Written for school teachers without requiring an advanced computer science background.</p>
+
+        <div class="mb-10">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-cyan-950/60 border border-cyan-800/40 text-cyan-300">Week 1</span>
+            <h3 class="text-lg sm:text-xl font-bold text-white">Discovering the Digital World</h3>
+          </div>
+          <div class="space-y-3">
+            <details class="lesson-card glass-panel rounded-2xl border border-gray-800 overflow-hidden group">
+              <summary class="cursor-pointer list-none p-5 sm:p-6 flex items-start gap-4 hover:bg-white/[0.02]">
+                <span class="shrink-0 w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-300 font-bold text-sm">L1</span>
+                <div class="flex-grow"><p class="text-xs font-semibold text-cyan-400 mb-1">Week 1 · Lesson 1</p><h4 class="text-base sm:text-lg font-bold text-white">Welcome to the Digital World</h4></div>
+                <i class="fa-solid fa-chevron-down text-gray-500 mt-2"></i>
+              </summary>
+              <div class="px-5 sm:px-6 pb-6 border-t border-gray-800/80 space-y-4 pt-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div><p class="text-xs font-semibold text-cyan-400 uppercase tracking-wide mb-2">Learning objectives</p><ul class="space-y-1 text-sm text-gray-400"><li>• Understand what technology and digital devices are.</li><li>• Identify digital devices used at home, school and in everyday life.</li><li>• Recognise how technology helps people.</li></ul></div>
+                  <div><p class="text-xs font-semibold text-cyan-400 uppercase tracking-wide mb-2">Concepts to teach</p><ul class="space-y-1 text-sm text-gray-400"><li>• Technology</li><li>• Digital devices</li><li>• Everyday uses of technology</li></ul></div>
+                </div>
+                <div><p class="text-xs font-semibold text-cyan-400 uppercase tracking-wide mb-2">Materials & preparation</p><ul class="space-y-1 text-sm text-gray-400"><li>• Picture cards of devices</li><li>• Whiteboard</li><li>• Discovery worksheet</li></ul></div>
+                <div><p class="text-xs font-semibold text-cyan-400 uppercase tracking-wide mb-2">Step-by-step teaching procedure</p><ol class="space-y-1 text-sm text-gray-400 list-decimal list-inside"><li>Warm-up: Where do we see technology?</li><li>Teacher-led discussion of devices at home and school.</li><li>Sort examples into digital and non-digital.</li><li>Students draw or list five digital devices.</li></ol></div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div class="rounded-xl bg-white/[0.03] p-4 border border-gray-800"><p class="text-xs font-semibold text-gray-300 mb-2">Practical student activity</p><p class="text-sm text-gray-400">Identify devices from pictures or real objects; sort digital vs non-digital; complete discovery sheet.</p></div>
+                  <div class="rounded-xl bg-white/[0.03] p-4 border border-gray-800"><p class="text-xs font-semibold text-gray-300 mb-2">Expected student output</p><p class="text-sm text-gray-400">A personal Digital World discovery sheet.</p></div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div><p class="text-xs font-semibold text-cyan-400 uppercase tracking-wide mb-2">Quick assessment</p><p class="text-sm text-gray-400">Can the student name and sort at least five digital devices?</p></div>
+                  <div><p class="text-xs font-semibold text-cyan-400 uppercase tracking-wide mb-2">Optional extension</p><p class="text-sm text-gray-400">Find one digital device used in a job or service and describe its purpose.</p></div>
+                </div>
+              </div>
+            </details>
+            <details class="lesson-card glass-panel rounded-2xl border border-gray-800 overflow-hidden group">
+              <summary class="cursor-pointer list-none p-5 sm:p-6 flex items-start gap-4 hover:bg-white/[0.02]">
+                <span class="shrink-0 w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-300 font-bold text-sm">L2</span>
+                <div class="flex-grow"><p class="text-xs font-semibold text-cyan-400 mb-1">Week 1 · Lesson 2</p><h4 class="text-base sm:text-lg font-bold text-white">Understanding Computers and Devices</h4></div>
+                <i class="fa-solid fa-chevron-down text-gray-500 mt-2"></i>
+              </summary>
+              <div class="px-5 sm:px-6 pb-6 border-t border-gray-800/80 space-y-4 pt-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div><p class="text-xs font-semibold text-cyan-400 uppercase tracking-wide mb-2">Learning objectives</p><ul class="space-y-1 text-sm text-gray-400"><li>• Identify desktop computers, laptops, tablets and smartphones.</li><li>• Understand the basic purpose of a computer.</li><li>• Introduce input, processing and output.</li></ul></div>
+                  <div><p class="text-xs font-semibold text-cyan-400 uppercase tracking-wide mb-2">Concepts to teach</p><ul class="space-y-1 text-sm text-gray-400"><li>• Types of computers</li><li>• Input, processing, output</li></ul></div>
+                </div>
+                <div><p class="text-xs font-semibold text-cyan-400 uppercase tracking-wide mb-2">Materials & preparation</p><ul class="space-y-1 text-sm text-gray-400"><li>• Computer or tablet for demonstration</li><li>• Labels</li><li>• Matching worksheet</li></ul></div>
+                <div><p class="text-xs font-semibold text-cyan-400 uppercase tracking-wide mb-2">Step-by-step teaching procedure</p><ol class="space-y-1 text-sm text-gray-400 list-decimal list-inside"><li>Observe a computer or tablet.</li><li>Identify screen, keyboard, mouse, touchpad.</li><li>Demonstrate how input produces an output.</li><li>Complete input–process–output matching.</li></ol></div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div class="rounded-xl bg-white/[0.03] p-4 border border-gray-800"><p class="text-xs font-semibold text-gray-300 mb-2">Practical student activity</p><p class="text-sm text-gray-400">Label device parts; match input–process–output examples.</p></div>
+                  <div class="rounded-xl bg-white/[0.03] p-4 border border-gray-800"><p class="text-xs font-semibold text-gray-300 mb-2">Expected student output</p><p class="text-sm text-gray-400">A labelled computer/device diagram.</p></div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div><p class="text-xs font-semibold text-cyan-400 uppercase tracking-wide mb-2">Quick assessment</p><p class="text-sm text-gray-400">Can the student correctly identify main device parts and one IPO example?</p></div>
+                  <div><p class="text-xs font-semibold text-cyan-400 uppercase tracking-wide mb-2">Optional extension</p><p class="text-sm text-gray-400">Draw an IPO diagram for turning on a light or using a remote control.</p></div>
+                </div>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <p class="text-center text-sm text-gray-400 mb-6 glass-panel rounded-xl p-4 border border-cyan-500/20">Full lessons L3–L18 (Weeks 2–9) with the same expandable structure are included in the complete curriculum file. <a href="#more-lessons" class="text-cyan-300">Continue below</a>.</p>
+
+        <div id="more-lessons" class="space-y-10">
