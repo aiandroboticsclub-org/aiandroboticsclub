@@ -1,82 +1,893 @@
+
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth h-full">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Creative Coding with mBlock | School Programme Year 1 | AI & Robotics Club</title>
-  <meta name="description" content="Creative Coding with mBlock — Year 1 school programme module. Block-based coding with mBlock introduces logic, sequences and interactive projects.">
-  <link rel="canonical" href="https://aiandroboticsclub.com/school-programme/module-2-creative-coding-mblock.html">
-  <link rel="icon" type="image/webp" href="../images/airlogo.webp">
-  <link rel="stylesheet" href="../style.css">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>tailwind.config={darkMode:'class',theme:{extend:{colors:{brand:{cyan:'#00F0FF',indigo:'#6366F1',purple:'#A855F7',dark:'#060913',card:'#0F172A'}},fontFamily:{sans:['Inter','sans-serif']}}}}</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <style>body.bg-grid-pattern{font-family:'Inter',sans-serif;background-color:#060913;color:#F3F4F6;overflow-x:hidden}.glass-panel{background:rgba(15,23,42,.65);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.08)}.gradient-text{background:linear-gradient(135deg,#00F0FF 0%,#A855F7 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}.bg-grid-pattern{background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);background-size:32px 32px}</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Module 2: Creative Coding with mBlock | AI & Robotics Club</title>
+<meta name="description" content="Module 2 of the AI & Robotics Club two-year school curriculum. Learn creative coding with mBlock through sequences, events, loops, conditions, debugging, games, stories and animations for ages 8–12.">
+
+<link rel="canonical" href="https://aiandroboticsclub.com/school-programme/module-2-creative-coding-mblock.html">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Module 2: Creative Coding with mBlock | AI & Robotics Club">
+<meta property="og:description" content="An 18-lesson creative coding module for ages 8–12, introducing programming through mBlock games, stories and animations.">
+<meta property="og:url" content="https://aiandroboticsclub.com/school-programme/module-2-creative-coding-mblock.html">
+<meta property="og:image" content="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1200">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Module 2: Creative Coding with mBlock">
+<meta name="twitter:description" content="Learn programming through creative mBlock projects. An 18-lesson module for ages 8–12.">
+<meta name="twitter:image" content="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1200">
+
+<link rel="icon" type="image/webp" href="../images/airlogo.webp">
+<link rel="stylesheet" href="../style.css">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config={
+ darkMode:'class',
+ theme:{
+  extend:{
+   colors:{
+    brand:{
+     cyan:'#00F0FF',
+     indigo:'#6366F1',
+     purple:'#A855F7',
+     dark:'#060913',
+     card:'#0F172A'
+    }
+   },
+   fontFamily:{sans:['Inter','sans-serif']}
+  }
+ }
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+body.bg-grid-pattern{
+ font-family:'Inter',sans-serif;
+ background-color:#060913;
+ color:#F3F4F6;
+ overflow-x:hidden;
+}
+.glass-panel{
+ background:rgba(15,23,42,.65);
+ backdrop-filter:blur(16px);
+ -webkit-backdrop-filter:blur(16px);
+ border:1px solid rgba(255,255,255,.08);
+}
+.gradient-text{
+ background:linear-gradient(135deg,#00F0FF 0%,#A855F7 100%);
+ -webkit-background-clip:text;
+ -webkit-text-fill-color:transparent;
+}
+.bg-grid-pattern{
+ background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);
+ background-size:32px 32px;
+}
+details.lesson-card>summary::-webkit-details-marker{display:none}
+details.lesson-card summary{list-style:none}
+details.lesson-card[open]{border-color:rgba(34,211,238,.35)}
+details.lesson-card[open] .lesson-chevron{transform:rotate(180deg)}
+.lesson-chevron{transition:transform .25s ease}
+.lesson-card summary:focus-visible{
+ outline:2px solid #00F0FF;
+ outline-offset:4px;
+}
+.lesson-image{
+ transition:transform .5s ease;
+}
+.lesson-image:hover{transform:scale(1.025)}
+@media(max-width:640px){
+ details.lesson-card summary{padding:.875rem}
+}
+</style>
 </head>
+
 <body class="bg-grid-pattern min-h-screen flex flex-col selection:bg-cyan-500 selection:text-black">
-  <div id="site-header"></div>
-  <main class="flex-grow">
-    <section class="relative py-12 lg:py-16 border-b border-gray-800/80">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <nav class="flex flex-wrap gap-2 mb-8" aria-label="Module navigation">
-          <a href="module-1-digital-explorers.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M1</a>
-          <a href="module-2-creative-coding-mblock.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-cyan-400 text-cyan-300 bg-cyan-500/10">M2</a>
-          <a href="module-3-engineering-3d-design.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M3</a>
-          <a href="module-4-robotics-electronics.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M4</a>
-          <a href="module-5-artificial-intelligence.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M5</a>
-          <a href="module-6-advanced-coding-apps.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M6</a>
-          <a href="module-7-smart-robotics.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M7</a>
-          <a href="module-8-young-innovators.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M8</a>
-        </nav>
-        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-panel border border-cyan-500/30 text-cyan-400 text-xs sm:text-sm font-semibold mb-5"><i class="fa-solid fa-code"></i> Year 1 · Module 2 · Discover, Imagine & Create</div>
-        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white mb-4 leading-tight">Module 2: <span class="gradient-text">Creative Coding with mBlock</span></h1>
-        <p class="text-gray-400 text-base sm:text-lg leading-relaxed max-w-3xl">Block-based coding with mBlock introduces logic, sequences and interactive projects—games, stories and animations that make programming fun and visual.</p>
-      </div>
-    </section>
-    <section class="py-12 lg:py-16">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <div class="lg:col-span-2 space-y-8">
-          <div class="glass-panel rounded-2xl p-6 sm:p-8">
-            <h2 class="text-xl font-bold text-white mb-4">Learning outcomes</h2>
-            <ul class="space-y-3 text-gray-300 text-sm sm:text-base">
-              <li class="flex gap-3"><i class="fa-solid fa-check text-cyan-400 mt-1"></i><span>Build programs using block-based logic in mBlock</span></li>
-              <li class="flex gap-3"><i class="fa-solid fa-check text-cyan-400 mt-1"></i><span>Create interactive stories, games and animations</span></li>
-              <li class="flex gap-3"><i class="fa-solid fa-check text-cyan-400 mt-1"></i><span>Understand sequences, loops and simple conditions</span></li>
-              <li class="flex gap-3"><i class="fa-solid fa-check text-cyan-400 mt-1"></i><span>Debug small projects with guided support</span></li>
-            </ul>
-          </div>
-          <div class="glass-panel rounded-2xl p-6 sm:p-8">
-            <h2 class="text-xl font-bold text-white mb-4">Topics covered</h2>
-            <div class="flex flex-wrap gap-2">
-              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-cyan-950/50 border border-cyan-800/40 text-cyan-300">mBlock interface</span>
-              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-cyan-950/50 border border-cyan-800/40 text-cyan-300">Events & sequences</span>
-              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-cyan-950/50 border border-cyan-800/40 text-cyan-300">Loops & conditions</span>
-              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-cyan-950/50 border border-cyan-800/40 text-cyan-300">Creative coding projects</span>
-            </div>
-          </div>
-        </div>
-        <aside class="space-y-6">
-          <div class="glass-panel rounded-2xl p-6"><h3 class="text-sm font-semibold text-gray-400 uppercase tracking-wide mb-3">Programme year</h3><p class="text-white font-bold text-lg">Year 1</p><p class="text-gray-400 text-sm mt-1">Discover, Imagine & Create</p></div>
-          <div class="glass-panel rounded-2xl p-6"><h3 class="text-sm font-semibold text-gray-400 uppercase tracking-wide mb-3">Tools & materials</h3><p class="text-gray-300 text-sm leading-relaxed">mBlock, computers or tablets</p></div>
-          <div class="glass-panel rounded-2xl p-6 border border-cyan-500/20"><h3 class="text-sm font-semibold text-cyan-400 mb-2">For schools</h3><p class="text-gray-400 text-sm mb-4">Bring this module to your campus as part of our two-year school programme.</p><a href="../programs/robotics-training-with-school-partnerships.html" class="inline-flex items-center gap-2 text-sm font-semibold text-cyan-300 hover:text-cyan-200">School partnerships <i class="fa-solid fa-arrow-right"></i></a></div>
-        </aside>
-      </div>
-    </section>
-    <section class="py-8 border-t border-gray-800/80">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
-        <a href="module-1-digital-explorers.html" class="text-sm text-gray-400 hover:text-cyan-300"><i class="fa-solid fa-arrow-left mr-1"></i> Module 1</a>
-        <a href="index.html" class="text-sm text-gray-500 hover:text-gray-300">All modules</a>
-        <a href="module-3-engineering-3d-design.html" class="text-sm text-gray-400 hover:text-cyan-300">Module 3 <i class="fa-solid fa-arrow-right ml-1"></i></a>
-      </div>
-    </section>
-  </main>
-  <div id="site-prefooter"></div>
-  <div id="site-footer"></div>
-  <script src="../header.js"></script>
-  <script src="../prefooter.js"></script>
-  <script src="../footer.js"></script>
+
+<div id="site-header"></div>
+
+<main class="flex-grow">
+
+<!-- HERO -->
+<section class="relative py-12 lg:py-16 border-b border-gray-800/80 overflow-hidden">
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+<nav class="flex flex-wrap gap-2 mb-8" aria-label="Module navigation">
+<a href="module-1-digital-explorers.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M1</a>
+<a href="module-2-creative-coding-mblock.html" aria-current="page" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-cyan-400 text-cyan-300 bg-cyan-500/10">M2</a>
+<a href="module-3-engineering-3d-design.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M3</a>
+<a href="module-4-robotics-electronics.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M4</a>
+<a href="module-5-artificial-intelligence.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M5</a>
+<a href="module-6-advanced-coding-apps.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M6</a>
+<a href="module-7-smart-robotics.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M7</a>
+<a href="module-8-young-innovators.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M8</a>
+</nav>
+
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+
+<div>
+<div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-panel border border-cyan-500/30 text-cyan-400 text-xs font-semibold mb-5">
+<i class="fa-solid fa-code"></i>
+Year 1 · Module 2 · Discover, Imagine & Create
+</div>
+
+<h1 class="text-3xl sm:text-4xl font-extrabold text-white mb-4">
+Module 2:
+<span class="gradient-text">Creative Coding with mBlock</span>
+</h1>
+
+<p class="text-gray-400 text-sm sm:text-base leading-relaxed mb-6">
+Discover the world of programming by creating games, animations and interactive stories. Students use visual coding blocks in mBlock to learn how to give instructions to computers, solve problems and turn their ideas into working digital projects.
+</p>
+
+<div class="flex flex-wrap gap-2 text-xs">
+<span class="px-3 py-1 rounded-full glass-panel border border-gray-700 text-gray-300">Ages 8–12</span>
+<span class="px-3 py-1 rounded-full glass-panel border border-gray-700 text-gray-300">9 weeks</span>
+<span class="px-3 py-1 rounded-full glass-panel border border-gray-700 text-gray-300">18 lessons</span>
+<span class="px-3 py-1 rounded-full glass-panel border border-gray-700 text-gray-300">2× / week</span>
+<span class="px-3 py-1 rounded-full glass-panel border border-gray-700 text-gray-300">45–60 min</span>
+</div>
+</div>
+
+<div class="glass-panel rounded-2xl p-2 border border-cyan-500/20 overflow-hidden">
+<img
+src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1000"
+alt="Students using computers for creative digital learning"
+class="w-full h-56 sm:h-64 object-cover rounded-xl"
+width="1000"
+height="650"
+loading="eager">
+</div>
+
+</div>
+
+<p class="mt-6 text-sm text-gray-500">
+Delivery:
+<span class="text-gray-400">AI & Robotics Club-trained school teachers.</span>
+AIR Club provides the curriculum and teacher training; schools independently manage classroom delivery.
+</p>
+
+<p class="mt-2 text-sm text-amber-200/80 glass-panel rounded-xl p-3 border border-amber-500/20">
+<strong class="text-amber-200">Learning approach:</strong>
+Students begin structured visual programming in this module. mBlock is the primary coding platform. Teachers may use its supported offline options where available. Students should not be required to create personal accounts or purchase software for classroom activities.
+</p>
+
+</div>
+</section>
+
+<!-- MODULE OVERVIEW -->
+<section class="py-10 border-b border-gray-800/80">
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+
+<h2 class="text-2xl font-extrabold text-white mb-4">Module overview</h2>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+
+<div>
+<p class="text-gray-400 text-sm leading-relaxed mb-4">
+This module introduces children to programming through visual, drag-and-drop coding. Instead of memorising complicated programming languages, students arrange colourful instruction blocks to control characters, create movement, play sounds and build interactive experiences.
+</p>
+
+<p class="text-gray-400 text-sm leading-relaxed mb-4">
+The emphasis is on understanding programming concepts through experimentation. Students learn to plan a solution, build it, test it, find mistakes and improve their work.
+</p>
+
+<p class="text-gray-400 text-sm leading-relaxed">
+By the end of the module, each student should have created and presented at least one original mBlock project.
+</p>
+</div>
+
+<div class="rounded-2xl overflow-hidden border border-gray-800">
+<img
+src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=1000"
+alt="Creative computing and interactive digital technology"
+class="w-full h-52 object-cover lesson-image"
+width="1000"
+height="650"
+loading="lazy">
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- LEARNING OUTCOMES -->
+<section class="py-10 border-b border-gray-800/80">
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+
+<h2 class="text-2xl font-extrabold text-white mb-4">Learning outcomes</h2>
+
+<ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-gray-300">
+<li class="flex gap-2"><i class="fa-solid fa-check text-cyan-400 mt-1"></i>Understand the mBlock interface and coding workspace.</li>
+<li class="flex gap-2"><i class="fa-solid fa-check text-cyan-400 mt-1"></i>Use events and sequences to control program behaviour.</li>
+<li class="flex gap-2"><i class="fa-solid fa-check text-cyan-400 mt-1"></i>Use motion, appearance, sound and control blocks.</li>
+<li class="flex gap-2"><i class="fa-solid fa-check text-cyan-400 mt-1"></i>Understand repetition through loops.</li>
+<li class="flex gap-2"><i class="fa-solid fa-check text-cyan-400 mt-1"></i>Use simple conditions to make interactive decisions.</li>
+<li class="flex gap-2"><i class="fa-solid fa-check text-cyan-400 mt-1"></i>Use variables and simple scores in projects.</li>
+<li class="flex gap-2"><i class="fa-solid fa-check text-cyan-400 mt-1"></i>Identify and correct common programming errors.</li>
+<li class="flex gap-2"><i class="fa-solid fa-check text-cyan-400 mt-1"></i>Design, complete and present an original digital project.</li>
+</ul>
+
+</div>
+</section>
+
+<!-- TOPICS -->
+<section class="py-10 border-b border-gray-800/80">
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+
+<h2 class="text-2xl font-extrabold text-white mb-5">Topics covered</h2>
+
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-2 rounded-full text-xs font-semibold bg-cyan-950/50 border border-cyan-800/40 text-cyan-300">mBlock interface</span>
+<span class="px-3 py-2 rounded-full text-xs font-semibold bg-cyan-950/50 border border-cyan-800/40 text-cyan-300">Sprites and stages</span>
+<span class="px-3 py-2 rounded-full text-xs font-semibold bg-cyan-950/50 border border-cyan-800/40 text-cyan-300">Events and sequences</span>
+<span class="px-3 py-2 rounded-full text-xs font-semibold bg-cyan-950/50 border border-cyan-800/40 text-cyan-300">Motion and appearance</span>
+<span class="px-3 py-2 rounded-full text-xs font-semibold bg-cyan-950/50 border border-cyan-800/40 text-cyan-300">Sound and animation</span>
+<span class="px-3 py-2 rounded-full text-xs font-semibold bg-cyan-950/50 border border-cyan-800/40 text-cyan-300">Loops and repetition</span>
+<span class="px-3 py-2 rounded-full text-xs font-semibold bg-cyan-950/50 border border-cyan-800/40 text-cyan-300">Conditions and decisions</span>
+<span class="px-3 py-2 rounded-full text-xs font-semibold bg-cyan-950/50 border border-cyan-800/40 text-cyan-300">Variables and scoring</span>
+<span class="px-3 py-2 rounded-full text-xs font-semibold bg-cyan-950/50 border border-cyan-800/40 text-cyan-300">Debugging</span>
+<span class="px-3 py-2 rounded-full text-xs font-semibold bg-cyan-950/50 border border-cyan-800/40 text-cyan-300">Creative projects</span>
+</div>
+
+</div>
+</section>
+
+<!-- TEACHING METHODOLOGY -->
+<section class="py-10 border-b border-gray-800/80">
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+
+<h2 class="text-2xl font-extrabold text-white mb-3">Teaching methodology</h2>
+<p class="text-gray-400 text-sm leading-relaxed mb-6">
+Each lesson combines explanation, teacher demonstration, guided coding and independent experimentation. Teachers should encourage students to predict what their code will do before running it, and to improve their projects through testing.
+</p>
+
+<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+
+<div class="glass-panel rounded-xl p-4 text-center">
+<div class="text-cyan-400 text-xl font-extrabold">5 min</div>
+<p class="text-gray-400 text-xs mt-1">Recap and warm-up</p>
+</div>
+
+<div class="glass-panel rounded-xl p-4 text-center">
+<div class="text-cyan-400 text-xl font-extrabold">8 min</div>
+<p class="text-gray-400 text-xs mt-1">Explain new concept</p>
+</div>
+
+<div class="glass-panel rounded-xl p-4 text-center">
+<div class="text-cyan-400 text-xl font-extrabold">12 min</div>
+<p class="text-gray-400 text-xs mt-1">Teacher demonstration</p>
+</div>
+
+<div class="glass-panel rounded-xl p-4 text-center">
+<div class="text-cyan-400 text-xl font-extrabold">20 min</div>
+<p class="text-gray-400 text-xs mt-1">Guided student practice</p>
+</div>
+
+<div class="glass-panel rounded-xl p-4 text-center">
+<div class="text-cyan-400 text-xl font-extrabold">10 min</div>
+<p class="text-gray-400 text-xs mt-1">Challenge and sharing</p>
+</div>
+
+<div class="glass-panel rounded-xl p-4 text-center">
+<div class="text-cyan-400 text-xl font-extrabold">5 min</div>
+<p class="text-gray-400 text-xs mt-1">Review and reflection</p>
+</div>
+
+</div>
+
+<p class="text-xs text-gray-500 mt-4">
+Suggested 60-minute lesson. For a 45-minute class, shorten independent practice and sharing while retaining the main learning activity.
+</p>
+
+</div>
+</section>
+
+<!-- LESSON PLAN -->
+<section id="lessons" class="py-12 border-b border-gray-800/80">
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+
+<h2 class="text-2xl font-extrabold text-white mb-2">Nine-week teaching plan · 18 lessons</h2>
+<p class="text-gray-400 text-sm mb-6">
+Expand each lesson to view its objectives, concepts, materials, teacher preparation, demonstration, student steps, expected output, assessment and extension.
+</p>
+
+<div class="space-y-5">
+
+<!-- WEEK 1 -->
+<div>
+<div class="flex items-center gap-3 mb-3">
+<span class="text-cyan-400 text-sm font-bold">WEEK 1</span>
+<div class="h-px flex-grow bg-gray-800"></div>
+<span class="text-gray-500 text-xs">Getting started with mBlock</span>
+</div>
+
+<details class="lesson-card glass-panel rounded-xl mb-3 overflow-hidden">
+<summary class="cursor-pointer p-4 flex justify-between items-center gap-3">
+<div>
+<span class="text-cyan-400 text-xs font-bold">LESSON 1</span>
+<h3 class="text-white font-semibold mt-1">Discovering the mBlock Workspace</h3>
+<p class="text-gray-500 text-xs mt-1">Explore the coding environment and its main parts.</p>
+</div>
+<i class="fa-solid fa-chevron-down text-cyan-400 lesson-chevron"></i>
+</summary>
+<div class="px-4 pb-5 sm:px-6 space-y-4 text-sm">
+
+<div><h4 class="text-cyan-300 font-semibold mb-1">Objectives</h4><p class="text-gray-400">Students identify the main parts of mBlock, understand the purpose of coding blocks and explore the stage, sprites and block categories.</p></div>
+
+<div><h4 class="text-cyan-300 font-semibold mb-1">Concepts</h4><p class="text-gray-400">Workspace, stage, sprite, coding blocks, block categories and programming environment.</p></div>
+
+<div><h4 class="text-cyan-300 font-semibold mb-1">Materials</h4><p class="text-gray-400">Computer or tablet, mBlock installed or accessible through a teacher-approved setup, projector if available.</p></div>
+
+<div><h4 class="text-cyan-300 font-semibold mb-1">Teacher preparation</h4><p class="text-gray-400">Open mBlock before class. Check that students can access the workspace. Prepare a simple example project and identify the stage, sprite list, block palette and coding area.</p></div>
+
+<div><h4 class="text-cyan-300 font-semibold mb-1">Teacher demonstration</h4><p class="text-gray-400">Show students the workspace. Point out where characters appear, where blocks are stored and where programs are assembled. Demonstrate dragging a block into the coding area without building a complicated program.</p></div>
+
+<div><h4 class="text-cyan-300 font-semibold mb-1">Student steps</h4><ol class="list-decimal list-inside text-gray-400 space-y-1"><li>Open the mBlock workspace.</li><li>Find the stage and selected sprite.</li><li>Explore the different block categories.</li><li>Drag a few blocks into the coding area.</li><li>Identify the green flag and other visible controls.</li></ol></div>
+
+<div><h4 class="text-cyan-300 font-semibold mb-1">Expected output</h4><p class="text-gray-400">Students can point out the main workspace areas and explain what they are used for.</p></div>
+
+<div><h4 class="text-cyan-300 font-semibold mb-1">Assessment</h4><p class="text-gray-400">Ask students to identify the stage, sprite, block palette and coding area.</p></div>
+
+<div><h4 class="text-cyan-300 font-semibold mb-1">Extension</h4><p class="text-gray-400">Ask students to explore additional sprites and backgrounds and explain which one they would choose for a story or game.</p></div>
+
+</div>
+</details>
+
+<details class="lesson-card glass-panel rounded-xl mb-3 overflow-hidden">
+<summary class="cursor-pointer p-4 flex justify-between items-center gap-3">
+<div>
+<span class="text-cyan-400 text-xs font-bold">LESSON 2</span>
+<h3 class="text-white font-semibold mt-1">Sprites, Stages and Digital Characters</h3>
+<p class="text-gray-500 text-xs mt-1">Choose characters and design a simple digital scene.</p>
+</div>
+<i class="fa-solid fa-chevron-down text-cyan-400 lesson-chevron"></i>
+</summary>
+<div class="px-4 pb-5 sm:px-6 space-y-4 text-sm">
+
+<div><h4 class="text-cyan-300 font-semibold mb-1">Objectives</h4><p class="text-gray-400">Students understand sprites and backgrounds and create a simple scene using visual elements.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Concepts</h4><p class="text-gray-400">Sprites, stage, backgrounds, character selection and digital storytelling.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Materials</h4><p class="text-gray-400">Computer or tablet with mBlock and a display screen if available.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Teacher preparation</h4><p class="text-gray-400">Prepare a sample scene with a character and background. Check the available sprite and backdrop options.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Teacher demonstration</h4><p class="text-gray-400">Demonstrate how to select a sprite, change its appearance and choose a stage background. Explain how characters and settings help communicate a story.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Student steps</h4><ol class="list-decimal list-inside text-gray-400 space-y-1"><li>Select a character.</li><li>Choose a background.</li><li>Arrange the character on the stage.</li><li>Add another character if appropriate.</li><li>Describe a simple story idea for the scene.</li></ol></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Expected output</h4><p class="text-gray-400">A designed digital scene with at least one sprite and a suitable background.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Assessment</h4><p class="text-gray-400">Students explain their character and background choices.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Extension</h4><p class="text-gray-400">Create a scene with two characters and describe how they might interact.</p></div>
+
+</div>
+</details>
+</div>
+
+<!-- WEEK 2 -->
+<div>
+<div class="flex items-center gap-3 mb-3">
+<span class="text-cyan-400 text-sm font-bold">WEEK 2</span>
+<div class="h-px flex-grow bg-gray-800"></div>
+<span class="text-gray-500 text-xs">Sequences and events</span>
+</div>
+
+<details class="lesson-card glass-panel rounded-xl mb-3 overflow-hidden">
+<summary class="cursor-pointer p-4 flex justify-between items-center gap-3">
+<div><span class="text-cyan-400 text-xs font-bold">LESSON 3</span><h3 class="text-white font-semibold mt-1">Your First Program: Events and Sequences</h3><p class="text-gray-500 text-xs mt-1">Make a character respond to a starting event.</p></div>
+<i class="fa-solid fa-chevron-down text-cyan-400 lesson-chevron"></i>
+</summary>
+<div class="px-4 pb-5 sm:px-6 space-y-4 text-sm">
+<div><h4 class="text-cyan-300 font-semibold mb-1">Objectives</h4><p class="text-gray-400">Students build a first working program and understand that instructions run in an arranged sequence.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Concepts</h4><p class="text-gray-400">Events, green flag, instruction sequence and program execution.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Materials</h4><p class="text-gray-400">Computer or tablet with mBlock.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Teacher preparation</h4><p class="text-gray-400">Prepare a short program that starts when the green flag is clicked and makes a sprite perform two simple actions.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Teacher demonstration</h4><p class="text-gray-400">Show an event block and connect it to two action blocks. Run the program. Explain that the event starts the instructions and that the order of blocks matters.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Student steps</h4><ol class="list-decimal list-inside text-gray-400 space-y-1"><li>Select a sprite.</li><li>Add a green-flag event block.</li><li>Attach a movement or appearance block.</li><li>Add a second action below it.</li><li>Run the program and observe the order.</li></ol></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Expected output</h4><p class="text-gray-400">A working program that responds to an event and performs actions in sequence.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Assessment</h4><p class="text-gray-400">Ask students what starts the program and what happens first, second and next.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Extension</h4><p class="text-gray-400">Add more actions and ask students to predict the sequence before running the program.</p></div>
+</div>
+</details>
+
+<details class="lesson-card glass-panel rounded-xl mb-3 overflow-hidden">
+<summary class="cursor-pointer p-4 flex justify-between items-center gap-3">
+<div><span class="text-cyan-400 text-xs font-bold">LESSON 4</span><h3 class="text-white font-semibold mt-1">Making Characters Move</h3><p class="text-gray-500 text-xs mt-1">Use motion blocks to control position and direction.</p></div>
+<i class="fa-solid fa-chevron-down text-cyan-400 lesson-chevron"></i>
+</summary>
+<div class="px-4 pb-5 sm:px-6 space-y-4 text-sm">
+<div><h4 class="text-cyan-300 font-semibold mb-1">Objectives</h4><p class="text-gray-400">Students use motion blocks to make a sprite move and understand that different values change its movement.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Concepts</h4><p class="text-gray-400">Movement, direction, steps, position and coordinates as appropriate to the interface.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Materials</h4><p class="text-gray-400">Computer or tablet with mBlock.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Teacher preparation</h4><p class="text-gray-400">Prepare a sprite and a short movement sequence. Check which motion blocks are available in the installed version.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Teacher demonstration</h4><p class="text-gray-400">Demonstrate moving a sprite a small number of steps, turning it and changing the movement value. Compare a short movement with a longer one.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Student steps</h4><ol class="list-decimal list-inside text-gray-400 space-y-1"><li>Choose a sprite.</li><li>Add a starting event.</li><li>Add a move block.</li><li>Change the movement value.</li><li>Run the program and compare results.</li></ol></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Expected output</h4><p class="text-gray-400">A sprite that moves according to the student's instructions.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Assessment</h4><p class="text-gray-400">Students explain how changing a value changes movement.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Extension</h4><p class="text-gray-400">Create a simple route using multiple movement and turning blocks.</p></div>
+</div>
+</details>
+</div>
+
+<!-- WEEK 3 -->
+<div>
+<div class="flex items-center gap-3 mb-3">
+<span class="text-cyan-400 text-sm font-bold">WEEK 3</span>
+<div class="h-px flex-grow bg-gray-800"></div>
+<span class="text-gray-500 text-xs">Appearance and sound</span>
+</div>
+
+<details class="lesson-card glass-panel rounded-xl mb-3 overflow-hidden">
+<summary class="cursor-pointer p-4 flex justify-between items-center gap-3">
+<div><span class="text-cyan-400 text-xs font-bold">LESSON 5</span><h3 class="text-white font-semibold mt-1">Animation Through Costumes and Effects</h3><p class="text-gray-500 text-xs mt-1">Create visual changes and simple animations.</p></div>
+<i class="fa-solid fa-chevron-down text-cyan-400 lesson-chevron"></i>
+</summary>
+<div class="px-4 pb-5 sm:px-6 space-y-4 text-sm">
+<div><h4 class="text-cyan-300 font-semibold mb-1">Objectives</h4><p class="text-gray-400">Students use appearance blocks and sprite costumes to create a simple animation.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Concepts</h4><p class="text-gray-400">Costumes, appearance, visual effects, animation and timing.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Materials</h4><p class="text-gray-400">Computer or tablet with mBlock and sprites with multiple costumes where available.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Teacher preparation</h4><p class="text-gray-400">Choose a sprite with more than one costume. Prepare a short example that switches between costumes.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Teacher demonstration</h4><p class="text-gray-400">Show how switching costumes can make a character appear to move. Demonstrate adding a short wait between changes so the animation can be seen.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Student steps</h4><ol class="list-decimal list-inside text-gray-400 space-y-1"><li>Select a suitable sprite.</li><li>Find its available costumes.</li><li>Add a starting event.</li><li>Switch between two costumes.</li><li>Add a short pause and test the animation.</li></ol></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Expected output</h4><p class="text-gray-400">A short animated character sequence.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Assessment</h4><p class="text-gray-400">Students explain how costume changes create the appearance of movement.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Extension</h4><p class="text-gray-400">Add a background change or visual effect to support the animation.</p></div>
+</div>
+</details>
+
+<details class="lesson-card glass-panel rounded-xl mb-3 overflow-hidden">
+<summary class="cursor-pointer p-4 flex justify-between items-center gap-3">
+<div><span class="text-cyan-400 text-xs font-bold">LESSON 6</span><h3 class="text-white font-semibold mt-1">Adding Sound and Dialogue</h3><p class="text-gray-500 text-xs mt-1">Bring digital characters to life with sound and speech bubbles.</p></div>
+<i class="fa-solid fa-chevron-down text-cyan-400 lesson-chevron"></i>
+</summary>
+<div class="px-4 pb-5 sm:px-6 space-y-4 text-sm">
+<div><h4 class="text-cyan-300 font-semibold mb-1">Objectives</h4><p class="text-gray-400">Students add sound effects and dialogue to create a short interactive scene.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Concepts</h4><p class="text-gray-400">Sound blocks, speech bubbles, timing and multimedia storytelling.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Materials</h4><p class="text-gray-400">Computer or tablet, mBlock and speakers or headphones where available.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Teacher preparation</h4><p class="text-gray-400">Prepare a short character dialogue using speech blocks and one appropriate sound effect. Check classroom volume and headphone arrangements.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Teacher demonstration</h4><p class="text-gray-400">Demonstrate a character displaying a message and playing a sound. Explain how timing helps the dialogue and sound make sense together.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Student steps</h4><ol class="list-decimal list-inside text-gray-400 space-y-1"><li>Select a character.</li><li>Add a speech or thought block.</li><li>Enter a short, appropriate message.</li><li>Add a sound block if available.</li><li>Test the scene and adjust timing.</li></ol></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Expected output</h4><p class="text-gray-400">A character scene with dialogue and at least one sound or sound effect.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Assessment</h4><p class="text-gray-400">Students demonstrate their scene and explain how sound or dialogue supports it.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Extension</h4><p class="text-gray-400">Create a short conversation between two characters.</p></div>
+</div>
+</details>
+</div>
+
+<!-- WEEK 4 -->
+<div>
+<div class="flex items-center gap-3 mb-3">
+<span class="text-cyan-400 text-sm font-bold">WEEK 4</span>
+<div class="h-px flex-grow bg-gray-800"></div>
+<span class="text-gray-500 text-xs">Loops and repetition</span>
+</div>
+
+<details class="lesson-card glass-panel rounded-xl mb-3 overflow-hidden">
+<summary class="cursor-pointer p-4 flex justify-between items-center gap-3">
+<div><span class="text-cyan-400 text-xs font-bold">LESSON 7</span><h3 class="text-white font-semibold mt-1">Understanding Loops: Repeat and Forever</h3><p class="text-gray-500 text-xs mt-1">Make programs repeat instructions automatically.</p></div>
+<i class="fa-solid fa-chevron-down text-cyan-400 lesson-chevron"></i>
+</summary>
+<div class="px-4 pb-5 sm:px-6 space-y-4 text-sm">
+<div><h4 class="text-cyan-300 font-semibold mb-1">Objectives</h4><p class="text-gray-400">Students understand repetition and use loop blocks to repeat actions without duplicating instructions.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Concepts</h4><p class="text-gray-400">Loops, repeat, forever and repeated instructions.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Materials</h4><p class="text-gray-400">Computer or tablet with mBlock.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Teacher preparation</h4><p class="text-gray-400">Prepare two examples: one with repeated individual instructions and one using a loop.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Teacher demonstration</h4><p class="text-gray-400">Compare writing the same action several times with placing the action inside a repeat block. Explain the difference between a fixed repeat and a forever loop.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Student steps</h4><ol class="list-decimal list-inside text-gray-400 space-y-1"><li>Create a simple movement program.</li><li>Place the movement block inside a repeat block.</li><li>Choose a repeat count.</li><li>Run and observe the result.</li><li>Try a forever loop and stop the program when appropriate.</li></ol></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Expected output</h4><p class="text-gray-400">A sprite that repeats a chosen action using a loop.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Assessment</h4><p class="text-gray-400">Students explain why a loop is useful when instructions need to repeat.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Extension</h4><p class="text-gray-400">Create a simple repeating dance or movement animation.</p></div>
+</div>
+</details>
+
+<details class="lesson-card glass-panel rounded-xl mb-3 overflow-hidden">
+<summary class="cursor-pointer p-4 flex justify-between items-center gap-3">
+<div><span class="text-cyan-400 text-xs font-bold">LESSON 8</span><h3 class="text-white font-semibold mt-1">Creating Repeating Patterns and Animations</h3><p class="text-gray-500 text-xs mt-1">Use loops to create patterns and continuous movement.</p></div>
+<i class="fa-solid fa-chevron-down text-cyan-400 lesson-chevron"></i>
+</summary>
+<div class="px-4 pb-5 sm:px-6 space-y-4 text-sm">
+<div><h4 class="text-cyan-300 font-semibold mb-1">Objectives</h4><p class="text-gray-400">Students combine loops with movement or appearance blocks to create a repeating visual pattern.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Concepts</h4><p class="text-gray-400">Repetition, sequence, animation, timing and pattern.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Materials</h4><p class="text-gray-400">Computer or tablet with mBlock.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Teacher preparation</h4><p class="text-gray-400">Prepare a simple animation with a repeated movement and a change in appearance.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Teacher demonstration</h4><p class="text-gray-400">Show how a loop can repeat a short sequence of actions. Change the number of repeats or timing and discuss the difference.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Student steps</h4><ol class="list-decimal list-inside text-gray-400 space-y-1"><li>Choose a sprite.</li><li>Create a short sequence of two actions.</li><li>Place the sequence inside a loop.</li><li>Run the animation.</li><li>Adjust timing or repeat count.</li></ol></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Expected output</h4><p class="text-gray-400">A repeating animation or visual pattern.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Assessment</h4><p class="text-gray-400">Students identify the repeated sequence and explain how the loop controls it.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Extension</h4><p class="text-gray-400">Create a more complex animation by changing direction, costume or sound inside the loop.</p></div>
+</div>
+</details>
+</div>
+
+<!-- WEEK 5 -->
+<div>
+<div class="flex items-center gap-3 mb-3">
+<span class="text-cyan-400 text-sm font-bold">WEEK 5</span>
+<div class="h-px flex-grow bg-gray-800"></div>
+<span class="text-gray-500 text-xs">Decisions and conditions</span>
+</div>
+
+<details class="lesson-card glass-panel rounded-xl mb-3 overflow-hidden">
+<summary class="cursor-pointer p-4 flex justify-between items-center gap-3">
+<div><span class="text-cyan-400 text-xs font-bold">LESSON 9</span><h3 class="text-white font-semibold mt-1">Making Decisions with If Conditions</h3><p class="text-gray-500 text-xs mt-1">Teach programs to respond to simple conditions.</p></div>
+<i class="fa-solid fa-chevron-down text-cyan-400 lesson-chevron"></i>
+</summary>
+<div class="px-4 pb-5 sm:px-6 space-y-4 text-sm">
+<div><h4 class="text-cyan-300 font-semibold mb-1">Objectives</h4><p class="text-gray-400">Students understand that a program can check a condition and perform an action when the condition is true.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Concepts</h4><p class="text-gray-400">Conditions, if blocks, decisions and simple logical thinking.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Materials</h4><p class="text-gray-400">Computer or tablet with mBlock.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Teacher preparation</h4><p class="text-gray-400">Prepare a simple example in which a sprite responds when a key is pressed or when it touches an object.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Teacher demonstration</h4><p class="text-gray-400">Explain a condition using an everyday example: if it rains, take an umbrella. Demonstrate an if block and show what happens when its condition is met and when it is not.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Student steps</h4><ol class="list-decimal list-inside text-gray-400 space-y-1"><li>Choose a sprite.</li><li>Add an event or repeating check.</li><li>Insert an if block.</li><li>Add a simple condition.</li><li>Place an action inside the condition and test it.</li></ol></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Expected output</h4><p class="text-gray-400">A program that performs an action when a selected condition is true.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Assessment</h4><p class="text-gray-400">Ask students to describe the condition and predict what happens when it is met.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Extension</h4><p class="text-gray-400">Use a different key or object-touch condition to trigger another action.</p></div>
+</div>
+</details>
+
+<details class="lesson-card glass-panel rounded-xl mb-3 overflow-hidden">
+<summary class="cursor-pointer p-4 flex justify-between items-center gap-3">
+<div><span class="text-cyan-400 text-xs font-bold">LESSON 10</span><h3 class="text-white font-semibold mt-1">If–Else: Two Possible Outcomes</h3><p class="text-gray-500 text-xs mt-1">Create programs with alternative responses.</p></div>
+<i class="fa-solid fa-chevron-down text-cyan-400 lesson-chevron"></i>
+</summary>
+<div class="px-4 pb-5 sm:px-6 space-y-4 text-sm">
+<div><h4 class="text-cyan-300 font-semibold mb-1">Objectives</h4><p class="text-gray-400">Students use if–else logic to make a program choose between two different actions.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Concepts</h4><p class="text-gray-400">If–else, true and false outcomes, branching and decision-making.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Materials</h4><p class="text-gray-400">Computer or tablet with mBlock.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Teacher preparation</h4><p class="text-gray-400">Prepare a simple project with two possible responses, such as a character saying different messages depending on a key press or a basic game condition.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Teacher demonstration</h4><p class="text-gray-400">Explain that if–else gives the program two possible paths. Demonstrate both outcomes and discuss how the condition determines which path runs.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Student steps</h4><ol class="list-decimal list-inside text-gray-400 space-y-1"><li>Open the previous project or create a new one.</li><li>Add an if–else block.</li><li>Choose a simple condition.</li><li>Add one action to the if section.</li><li>Add a different action to the else section.</li><li>Test both outcomes.</li></ol></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Expected output</h4><p class="text-gray-400">A program that produces different results depending on a condition.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Assessment</h4><p class="text-gray-400">Students explain what happens when the condition is true and when it is false.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Extension</h4><p class="text-gray-400">Design a simple interactive quiz with two possible responses.</p></div>
+</div>
+</details>
+</div>
+
+<!-- WEEK 6 -->
+<div>
+<div class="flex items-center gap-3 mb-3">
+<span class="text-cyan-400 text-sm font-bold">WEEK 6</span>
+<div class="h-px flex-grow bg-gray-800"></div>
+<span class="text-gray-500 text-xs">Variables and interaction</span>
+</div>
+
+<details class="lesson-card glass-panel rounded-xl mb-3 overflow-hidden">
+<summary class="cursor-pointer p-4 flex justify-between items-center gap-3">
+<div><span class="text-cyan-400 text-xs font-bold">LESSON 11</span><h3 class="text-white font-semibold mt-1">Introduction to Variables</h3><p class="text-gray-500 text-xs mt-1">Store and change information inside a program.</p></div>
+<i class="fa-solid fa-chevron-down text-cyan-400 lesson-chevron"></i>
+</summary>
+<div class="px-4 pb-5 sm:px-6 space-y-4 text-sm">
+<div><h4 class="text-cyan-300 font-semibold mb-1">Objectives</h4><p class="text-gray-400">Students understand a variable as a named place to store information that can change while a program runs.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Concepts</h4><p class="text-gray-400">Variables, values, setting and changing information.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Materials</h4><p class="text-gray-400">Computer or tablet with mBlock; everyday objects for a simple storage analogy if useful.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Teacher preparation</h4><p class="text-gray-400">Prepare a project with one simple variable, such as a score or number of collected items. Check that the variable is visible during the demonstration.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Teacher demonstration</h4><p class="text-gray-400">Compare a variable to a labelled box that holds a value. Show how to create a variable, set its value and change it while the program runs.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Student steps</h4><ol class="list-decimal list-inside text-gray-400 space-y-1"><li>Create a variable called Score or Points.</li><li>Set its starting value to zero.</li><li>Add a block that changes its value.</li><li>Run the program.</li><li>Observe how the displayed value changes.</li></ol></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Expected output</h4><p class="text-gray-400">A simple program with a variable that stores and changes a value.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Assessment</h4><p class="text-gray-400">Ask students what the variable stores and how its value changes.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Extension</h4><p class="text-gray-400">Create a second variable to track another simple value.</p></div>
+</div>
+</details>
+
+<details class="lesson-card glass-panel rounded-xl mb-3 overflow-hidden">
+<summary class="cursor-pointer p-4 flex justify-between items-center gap-3">
+<div><span class="text-cyan-400 text-xs font-bold">LESSON 12</span><h3 class="text-white font-semibold mt-1">Interactive Projects: Keyboard and Mouse Controls</h3><p class="text-gray-500 text-xs mt-1">Let users control characters and interact with projects.</p></div>
+<i class="fa-solid fa-chevron-down text-cyan-400 lesson-chevron"></i>
+</summary>
+<div class="px-4 pb-5 sm:px-6 space-y-4 text-sm">
+<div><h4 class="text-cyan-300 font-semibold mb-1">Objectives</h4><p class="text-gray-400">Students use input events to make projects interactive and responsive to user actions.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Concepts</h4><p class="text-gray-400">Keyboard events, mouse interaction, input and response.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Materials</h4><p class="text-gray-400">Computer or tablet with mBlock. A keyboard and mouse or supported touch input.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Teacher preparation</h4><p class="text-gray-400">Prepare a character that responds to a key press. If possible, prepare a second example using mouse or touch interaction.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Teacher demonstration</h4><p class="text-gray-400">Show how a key press can trigger movement or a message. Explain the relationship between user input and program response.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Student steps</h4><ol class="list-decimal list-inside text-gray-400 space-y-1"><li>Select a sprite.</li><li>Add a key-press event.</li><li>Connect a movement or appearance action.</li><li>Test the control.</li><li>Add another control if appropriate.</li></ol></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Expected output</h4><p class="text-gray-400">A character or scene that responds to user input.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Assessment</h4><p class="text-gray-400">Students demonstrate their controls and explain the input-response relationship.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Extension</h4><p class="text-gray-400">Create a simple character controller using multiple keys.</p></div>
+</div>
+</details>
+</div>
+
+<!-- WEEK 7 -->
+<div>
+<div class="flex items-center gap-3 mb-3">
+<span class="text-cyan-400 text-sm font-bold">WEEK 7</span>
+<div class="h-px flex-grow bg-gray-800"></div>
+<span class="text-gray-500 text-xs">Debugging and problem-solving</span>
+</div>
+
+<details class="lesson-card glass-panel rounded-xl mb-3 overflow-hidden">
+<summary class="cursor-pointer p-4 flex justify-between items-center gap-3">
+<div><span class="text-cyan-400 text-xs font-bold">LESSON 13</span><h3 class="text-white font-semibold mt-1">Debugging: Finding and Fixing Mistakes</h3><p class="text-gray-500 text-xs mt-1">Learn to test programs and correct errors.</p></div>
+<i class="fa-solid fa-chevron-down text-cyan-400 lesson-chevron"></i>
+</summary>
+<div class="px-4 pb-5 sm:px-6 space-y-4 text-sm">
+<div><h4 class="text-cyan-300 font-semibold mb-1">Objectives</h4><p class="text-gray-400">Students identify simple errors in a program, investigate why the result is unexpected and make corrections.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Concepts</h4><p class="text-gray-400">Debugging, testing, logical errors, sequencing and problem-solving.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Materials</h4><p class="text-gray-400">Computer or tablet with mBlock and a prepared program containing one or two simple mistakes.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Teacher preparation</h4><p class="text-gray-400">Create a program with an obvious error, such as a missing event block, incorrect movement value or misplaced instruction.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Teacher demonstration</h4><p class="text-gray-400">Run the program and compare the actual result with the intended result. Investigate one block at a time, correct the mistake and run the program again.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Student steps</h4><ol class="list-decimal list-inside text-gray-400 space-y-1"><li>Run the sample program.</li><li>Describe what should happen.</li><li>Identify what is going wrong.</li><li>Inspect the blocks and their order.</li><li>Make one correction at a time.</li><li>Run the program again.</li></ol></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Expected output</h4><p class="text-gray-400">A corrected program and an explanation of the error that was found.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Assessment</h4><p class="text-gray-400">Observe whether students can identify, explain and correct a simple error.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Extension</h4><p class="text-gray-400">Ask students to introduce a small mistake into their own project and then practise fixing it.</p></div>
+</div>
+</details>
+
+<details class="lesson-card glass-panel rounded-xl mb-3 overflow-hidden">
+<summary class="cursor-pointer p-4 flex justify-between items-center gap-3">
+<div><span class="text-cyan-400 text-xs font-bold">LESSON 14</span><h3 class="text-white font-semibold mt-1">Planning a Digital Project</h3><p class="text-gray-500 text-xs mt-1">Turn an idea into a simple programming plan.</p></div>
+<i class="fa-solid fa-chevron-down text-cyan-400 lesson-chevron"></i>
+</summary>
+<div class="px-4 pb-5 sm:px-6 space-y-4 text-sm">
+<div><h4 class="text-cyan-300 font-semibold mb-1">Objectives</h4><p class="text-gray-400">Students plan a small project by identifying its purpose, characters, actions, interactions and required coding concepts.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Concepts</h4><p class="text-gray-400">Project planning, decomposition, sequence, events, loops, conditions and testing.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Materials</h4><p class="text-gray-400">Paper, pencils, project planning sheet and mBlock.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Teacher preparation</h4><p class="text-gray-400">Prepare a simple project-planning example and show how a large idea can be divided into smaller tasks.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Teacher demonstration</h4><p class="text-gray-400">Plan a simple interactive story or game. Identify the characters, background, starting event, actions and user interaction before writing code.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Student steps</h4><ol class="list-decimal list-inside text-gray-400 space-y-1"><li>Choose a project idea.</li><li>Write its purpose in one sentence.</li><li>Draw or describe the main screen.</li><li>List the characters and actions.</li><li>Identify which coding blocks may be needed.</li></ol></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Expected output</h4><p class="text-gray-400">A simple project plan or storyboard ready for development.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Assessment</h4><p class="text-gray-400">Check whether the plan has a clear purpose, sequence and achievable set of features.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Extension</h4><p class="text-gray-400">Ask students to add one optional feature that could make their project more interesting.</p></div>
+</div>
+</details>
+</div>
+
+<!-- WEEK 8 -->
+<div>
+<div class="flex items-center gap-3 mb-3">
+<span class="text-cyan-400 text-sm font-bold">WEEK 8</span>
+<div class="h-px flex-grow bg-gray-800"></div>
+<span class="text-gray-500 text-xs">Building a creative project</span>
+</div>
+
+<details class="lesson-card glass-panel rounded-xl mb-3 overflow-hidden">
+<summary class="cursor-pointer p-4 flex justify-between items-center gap-3">
+<div><span class="text-cyan-400 text-xs font-bold">LESSON 15</span><h3 class="text-white font-semibold mt-1">Project Workshop: Build Your Story or Animation</h3><p class="text-gray-500 text-xs mt-1">Develop a planned creative coding project.</p></div>
+<i class="fa-solid fa-chevron-down text-cyan-400 lesson-chevron"></i>
+</summary>
+<div class="px-4 pb-5 sm:px-6 space-y-4 text-sm">
+<div><h4 class="text-cyan-300 font-semibold mb-1">Objectives</h4><p class="text-gray-400">Students use their project plan to build a digital story or animation using the coding concepts learned so far.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Concepts</h4><p class="text-gray-400">Sprites, backgrounds, events, sequences, movement, appearance, sound and loops.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Materials</h4><p class="text-gray-400">Computer or tablet with mBlock and the student's project plan.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Teacher preparation</h4><p class="text-gray-400">Review student plans. Help students choose a manageable project scope and identify the main features they can complete.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Teacher demonstration</h4><p class="text-gray-400">Demonstrate how to build a scene and connect the starting event to a short sequence of actions. Show how to test after completing each small part.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Student steps</h4><ol class="list-decimal list-inside text-gray-400 space-y-1"><li>Open a new project.</li><li>Add the planned characters and background.</li><li>Build the main sequence.</li><li>Add movement, appearance or sound.</li><li>Test and improve the project.</li></ol></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Expected output</h4><p class="text-gray-400">A working first version of an original story or animation.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Assessment</h4><p class="text-gray-400">Review progress against the student's project plan and provide constructive feedback.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Extension</h4><p class="text-gray-400">Add an extra character, scene or interaction if the main project is complete.</p></div>
+</div>
+</details>
+
+<details class="lesson-card glass-panel rounded-xl mb-3 overflow-hidden">
+<summary class="cursor-pointer p-4 flex justify-between items-center gap-3">
+<div><span class="text-cyan-400 text-xs font-bold">LESSON 16</span><h3 class="text-white font-semibold mt-1">Project Workshop: Build a Simple Interactive Game</h3><p class="text-gray-500 text-xs mt-1">Use controls, conditions and variables in a small game.</p></div>
+<i class="fa-solid fa-chevron-down text-cyan-400 lesson-chevron"></i>
+</summary>
+<div class="px-4 pb-5 sm:px-6 space-y-4 text-sm">
+<div><h4 class="text-cyan-300 font-semibold mb-1">Objectives</h4><p class="text-gray-400">Students build or extend a simple interactive game using events, conditions and a score variable where appropriate.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Concepts</h4><p class="text-gray-400">User input, conditions, loops, variables, scoring and game rules.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Materials</h4><p class="text-gray-400">Computer or tablet with mBlock and a simple game plan.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Teacher preparation</h4><p class="text-gray-400">Prepare a simple example, such as moving a character to collect an object. Keep the rules easy to understand and achievable.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Teacher demonstration</h4><p class="text-gray-400">Show how a character responds to controls and how a condition can detect an interaction. Demonstrate a score variable increasing when the player collects an object.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Student steps</h4><ol class="list-decimal list-inside text-gray-400 space-y-1"><li>Choose a game idea with simple rules.</li><li>Set up the player character and object.</li><li>Add keyboard or supported input controls.</li><li>Use a condition to detect an interaction.</li><li>Add a score variable if appropriate.</li><li>Test and improve the game.</li></ol></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Expected output</h4><p class="text-gray-400">A simple playable game with at least one user interaction.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Assessment</h4><p class="text-gray-400">Check whether the game responds to input and follows its stated rules.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Extension</h4><p class="text-gray-400">Add a timer, another level or a simple challenge if students are ready.</p></div>
+</div>
+</details>
+</div>
+
+<!-- WEEK 9 -->
+<div>
+<div class="flex items-center gap-3 mb-3">
+<span class="text-cyan-400 text-sm font-bold">WEEK 9</span>
+<div class="h-px flex-grow bg-gray-800"></div>
+<span class="text-gray-500 text-xs">Review and showcase</span>
+</div>
+
+<details class="lesson-card glass-panel rounded-xl mb-3 overflow-hidden">
+<summary class="cursor-pointer p-4 flex justify-between items-center gap-3">
+<div><span class="text-cyan-400 text-xs font-bold">LESSON 17</span><h3 class="text-white font-semibold mt-1">Testing, Improving and Completing Projects</h3><p class="text-gray-500 text-xs mt-1">Debug, refine and prepare projects for presentation.</p></div>
+<i class="fa-solid fa-chevron-down text-cyan-400 lesson-chevron"></i>
+</summary>
+<div class="px-4 pb-5 sm:px-6 space-y-4 text-sm">
+<div><h4 class="text-cyan-300 font-semibold mb-1">Objectives</h4><p class="text-gray-400">Students test their projects, identify improvements and prepare a completed version for sharing.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Concepts</h4><p class="text-gray-400">Testing, debugging, refinement, usability and project completion.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Materials</h4><p class="text-gray-400">Computer or tablet with mBlock and student projects.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Teacher preparation</h4><p class="text-gray-400">Prepare a short testing checklist. Ensure students can reopen their projects and have time to fix any major issues.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Teacher demonstration</h4><p class="text-gray-400">Demonstrate testing a project from beginning to end. Show how to check the controls, sequences, interactions and expected outcomes.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Student steps</h4><ol class="list-decimal list-inside text-gray-400 space-y-1"><li>Run the project from the beginning.</li><li>Check that the main features work.</li><li>Identify one problem or improvement.</li><li>Make corrections.</li><li>Test again and prepare a short explanation.</li></ol></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Expected output</h4><p class="text-gray-400">A tested and improved project ready for presentation.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Assessment</h4><p class="text-gray-400">Evaluate whether students can test their own work and explain at least one improvement they made.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Extension</h4><p class="text-gray-400">Invite students to add one optional feature after the core project is working.</p></div>
+</div>
+</details>
+
+<details class="lesson-card glass-panel rounded-xl mb-3 overflow-hidden">
+<summary class="cursor-pointer p-4 flex justify-between items-center gap-3">
+<div><span class="text-cyan-400 text-xs font-bold">LESSON 18</span><h3 class="text-white font-semibold mt-1">Young Coders Showcase</h3><p class="text-gray-500 text-xs mt-1">Present projects and celebrate creative problem-solving.</p></div>
+<i class="fa-solid fa-chevron-down text-cyan-400 lesson-chevron"></i>
+</summary>
+<div class="px-4 pb-5 sm:px-6 space-y-4 text-sm">
+<div><h4 class="text-cyan-300 font-semibold mb-1">Objectives</h4><p class="text-gray-400">Students present their projects, explain the programming concepts used and reflect on what they learned.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Concepts</h4><p class="text-gray-400">Communication, creative thinking, programming concepts, reflection and peer learning.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Materials</h4><p class="text-gray-400">Student projects, computers or tablets and a display screen or projector if available.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Teacher preparation</h4><p class="text-gray-400">Arrange a friendly showcase. Give each student or group time to demonstrate a project and explain how it works.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Teacher demonstration</h4><p class="text-gray-400">Model a short presentation: introduce the project, show its main feature, identify one coding concept and explain one challenge that was solved.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Student steps</h4><ol class="list-decimal list-inside text-gray-400 space-y-1"><li>Introduce the project.</li><li>Demonstrate how it works.</li><li>Identify the coding blocks or concepts used.</li><li>Explain one challenge and how it was solved.</li><li>Listen to feedback from classmates.</li></ol></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Expected output</h4><p class="text-gray-400">A completed project presentation and a short reflection on the learning experience.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Assessment</h4><p class="text-gray-400">Assess project functionality, understanding of concepts, creativity, effort and communication.</p></div>
+<div><h4 class="text-cyan-300 font-semibold mb-1">Extension</h4><p class="text-gray-400">Invite students to suggest how their project could be improved or connected to a future robotics project.</p></div>
+</div>
+</details>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- VISUAL BREAK -->
+<section class="py-10 border-b border-gray-800/80">
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+
+<div class="rounded-2xl overflow-hidden border border-gray-800">
+<img
+src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=1000"
+alt="Electronic components and technology used in creative computing"
+class="w-full h-56 object-cover lesson-image"
+width="1000"
+height="650"
+loading="lazy">
+</div>
+
+<div>
+<h2 class="text-2xl font-extrabold text-white mb-3">From coding to creating</h2>
+<p class="text-gray-400 text-sm leading-relaxed mb-3">
+Coding is more than arranging blocks on a screen. It is a way to express ideas, solve problems and create things that respond to the world around us.
+</p>
+<p class="text-gray-400 text-sm leading-relaxed">
+The skills developed in this module prepare students for future learning in engineering, 3D design, electronics and robotics.
+</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- MATERIALS -->
+<section class="py-10 border-b border-gray-800/80">
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+
+<h2 class="text-2xl font-extrabold text-white mb-4">Materials and preparation</h2>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+<div class="glass-panel rounded-xl p-5">
+<h3 class="text-white font-semibold mb-3"><i class="fa-solid fa-laptop text-cyan-400 mr-2"></i>Essential resources</h3>
+<ul class="text-gray-400 text-sm space-y-2">
+<li>• Computer or compatible tablet for students</li>
+<li>• mBlock software or approved access to its coding environment</li>
+<li>• Mouse and keyboard where required</li>
+<li>• Projector or teacher display, if available</li>
+<li>• Exercise books or project planning sheets</li>
+</ul>
+</div>
+
+<div class="glass-panel rounded-xl p-5">
+<h3 class="text-white font-semibold mb-3"><i class="fa-solid fa-chalkboard-user text-cyan-400 mr-2"></i>Teacher preparation</h3>
+<ul class="text-gray-400 text-sm space-y-2">
+<li>• Become familiar with the mBlock workspace.</li>
+<li>• Prepare and test example projects before class.</li>
+<li>• Check software access and device availability.</li>
+<li>• Plan paired activities if devices are limited.</li>
+<li>• Save student work using school-approved storage.</li>
+</ul>
+</div>
+
+</div>
+
+<p class="text-gray-500 text-xs mt-4">
+Where devices are limited, students can work in pairs or small groups, taking turns as coder, tester and observer. Teachers can also use unplugged sequencing and debugging activities to reinforce concepts.
+</p>
+
+</div>
+</section>
+
+<!-- ASSESSMENT -->
+<section class="py-10 border-b border-gray-800/80">
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+
+<h2 class="text-2xl font-extrabold text-white mb-4">Assessment and student progress</h2>
+<p class="text-gray-400 text-sm leading-relaxed mb-5">
+Assessment should focus on understanding, experimentation and problem-solving rather than memorising block names. Students should have opportunities to explain their thinking and improve their projects.
+</p>
+
+<div class="overflow-x-auto rounded-xl border border-gray-800">
+<table class="w-full text-sm text-left">
+<thead class="bg-gray-900 text-cyan-300">
+<tr>
+<th class="p-3">Level</th>
+<th class="p-3">Description</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-gray-800 text-gray-300">
+<tr><td class="p-3 font-semibold">Beginning</td><td class="p-3">Recognises some coding blocks and needs regular support to assemble a working sequence.</td></tr>
+<tr><td class="p-3 font-semibold">Developing</td><td class="p-3">Builds simple programs with guidance and begins using events, loops and conditions.</td></tr>
+<tr><td class="p-3 font-semibold">Achieving</td><td class="p-3">Creates working interactive projects and can explain the main programming concepts used.</td></tr>
+<tr><td class="p-3 font-semibold">Extending</td><td class="p-3">Independently experiments, debugs and adds creative features beyond the basic task.</td></tr>
+</tbody>
+</table>
+</div>
+
+</div>
+</section>
+
+<!-- COMPLETION -->
+<section class="py-10 border-b border-gray-800/80">
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+
+<h2 class="text-2xl font-extrabold text-white mb-4">Module completion criteria</h2>
+
+<p class="text-gray-400 text-sm mb-4">
+By the end of Module 2, students should be able to:
+</p>
+
+<ul class="space-y-2 text-sm text-gray-300">
+<li><i class="fa-solid fa-check text-cyan-400 mr-2"></i>Navigate the mBlock workspace and create a basic project.</li>
+<li><i class="fa-solid fa-check text-cyan-400 mr-2"></i>Build a sequence of instructions using events.</li>
+<li><i class="fa-solid fa-check text-cyan-400 mr-2"></i>Use motion, appearance and sound blocks.</li>
+<li><i class="fa-solid fa-check text-cyan-400 mr-2"></i>Use loops and simple conditions.</li>
+<li><i class="fa-solid fa-check text-cyan-400 mr-2"></i>Understand and use a simple variable.</li>
+<li><i class="fa-solid fa-check text-cyan-400 mr-2"></i>Identify and correct simple programming mistakes.</li>
+<li><i class="fa-solid fa-check text-cyan-400 mr-2"></i>Present an original story, animation or interactive game.</li>
+</ul>
+
+<div class="glass-panel rounded-2xl p-6 mt-7 border border-cyan-500/20">
+<div class="flex flex-col sm:flex-row items-center justify-between gap-5">
+<div>
+<span class="text-cyan-400 text-xs font-bold uppercase tracking-wider">Coming next</span>
+<h3 class="text-xl font-bold text-white mt-1">Module 3: Young Engineers & 3D Design</h3>
+<p class="text-gray-400 text-sm mt-2">Move from digital creativity to designing, building and exploring engineering ideas.</p>
+</div>
+<a href="module-3-engineering-3d-design.html" class="shrink-0 inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-cyan-500 text-gray-950 font-bold text-sm hover:bg-cyan-400 transition">
+Explore Module 3 <i class="fa-solid fa-arrow-right"></i>
+</a>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- MODULE NAVIGATION -->
+<section class="py-8">
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap justify-between items-center gap-4">
+<a href="module-1-digital-explorers.html" class="text-sm text-gray-400 hover:text-cyan-300">
+<i class="fa-solid fa-arrow-left mr-1"></i> Module 1
+</a>
+<a href="index.html" class="text-sm text-gray-500 hover:text-gray-300">
+All modules
+</a>
+<a href="module-3-engineering-3d-design.html" class="text-sm text-gray-400 hover:text-cyan-300">
+Module 3 <i class="fa-solid fa-arrow-right ml-1"></i>
+</a>
+</div>
+</section>
+
+</main>
+
+<div id="site-prefooter"></div>
+<div id="site-footer"></div>
+
+<script src="../header.js"></script>
+<script src="../prefooter.js"></script>
+<script src="../footer.js"></script>
+
 </body>
 </html>
