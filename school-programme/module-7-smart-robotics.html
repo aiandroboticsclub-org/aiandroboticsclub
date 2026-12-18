@@ -1,82 +1,974 @@
+```html
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth h-full">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>Smart Robotics | School Programme Year 2 | AI & Robotics Club</title>
-  <meta name="description" content="Smart Robotics — Year 2 school programme module. Sensors, decision-making and autonomous robot behaviours.">
+  <meta name="description" content="Module 7: Smart Robotics. A practical 9-week programme for ages 8–12 exploring sensors, robot control, autonomous behaviours, decision-making, testing and robotics challenges.">
   <link rel="canonical" href="https://aiandroboticsclub.com/school-programme/module-7-smart-robotics.html">
+  <meta property="og:title" content="Module 7: Smart Robotics | AI & Robotics Club">
+  <meta property="og:description" content="Explore sensors, intelligent robot behaviours and autonomous robotics challenges.">
+  <meta property="og:type" content="website">
+
   <link rel="icon" type="image/webp" href="../images/airlogo.webp">
   <link rel="stylesheet" href="../style.css">
+
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>tailwind.config={darkMode:'class',theme:{extend:{colors:{brand:{cyan:'#00F0FF',indigo:'#6366F1',purple:'#A855F7',dark:'#060913',card:'#0F172A'}},fontFamily:{sans:['Inter','sans-serif']}}}}</script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              cyan: '#00F0FF',
+              indigo: '#6366F1',
+              purple: '#A855F7',
+              dark: '#060913',
+              card: '#0F172A'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <style>body.bg-grid-pattern{font-family:'Inter',sans-serif;background-color:#060913;color:#F3F4F6;overflow-x:hidden}.glass-panel{background:rgba(15,23,42,.65);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.08)}.gradient-text{background:linear-gradient(135deg,#00F0FF 0%,#A855F7 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}.bg-grid-pattern{background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);background-size:32px 32px}</style>
+
+  <style>
+    body.bg-grid-pattern {
+      font-family: 'Inter', sans-serif;
+      background-color: #060913;
+      color: #F3F4F6;
+      overflow-x: hidden;
+    }
+
+    .glass-panel {
+      background: rgba(15, 23, 42, .65);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,.08);
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #00F0FF 0%, #A855F7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .bg-grid-pattern {
+      background-image: radial-gradient(rgba(255,255,255,.08) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+
+    .lesson-card {
+      scroll-margin-top: 100px;
+    }
+
+    .lesson-card summary {
+      list-style: none;
+      cursor: pointer;
+    }
+
+    .lesson-card summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .lesson-card[open] .lesson-chevron {
+      transform: rotate(180deg);
+    }
+
+    .lesson-chevron {
+      transition: transform .2s ease;
+    }
+
+    .lesson-content {
+      border-top: 1px solid rgba(255,255,255,.08);
+    }
+
+    .lesson-content h4 {
+      color: #67e8f9;
+      font-weight: 700;
+      font-size: .9rem;
+      margin-bottom: .4rem;
+    }
+
+    .lesson-content p,
+    .lesson-content li {
+      color: #cbd5e1;
+      font-size: .875rem;
+      line-height: 1.7;
+    }
+
+    .lesson-content ul {
+      padding-left: 1.2rem;
+      list-style: disc;
+    }
+
+    .lesson-content section + section {
+      margin-top: 1.2rem;
+    }
+
+    .number-bubble {
+      width: 2.1rem;
+      height: 2.1rem;
+      min-width: 2.1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: .7rem;
+      background: rgba(6,182,212,.12);
+      color: #67e8f9;
+      border: 1px solid rgba(34,211,238,.2);
+      font-size: .8rem;
+      font-weight: 800;
+    }
+
+    .week-label {
+      color: #a5b4fc;
+      font-size: .75rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+  </style>
 </head>
+
 <body class="bg-grid-pattern min-h-screen flex flex-col selection:bg-cyan-500 selection:text-black">
-  <div id="site-header"></div>
-  <main class="flex-grow">
-    <section class="relative py-12 lg:py-16 border-b border-gray-800/80">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <nav class="flex flex-wrap gap-2 mb-8" aria-label="Module navigation">
-          <a href="module-1-digital-explorers.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M1</a>
-          <a href="module-2-creative-coding-mblock.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M2</a>
-          <a href="module-3-engineering-3d-design.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M3</a>
-          <a href="module-4-robotics-electronics.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M4</a>
-          <a href="module-5-artificial-intelligence.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M5</a>
-          <a href="module-6-advanced-coding-apps.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M6</a>
-          <a href="module-7-smart-robotics.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-cyan-400 text-cyan-300 bg-cyan-500/10">M7</a>
-          <a href="module-8-young-innovators.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M8</a>
-        </nav>
-        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-panel border border-purple-500/30 text-purple-400 text-xs sm:text-sm font-semibold mb-5"><i class="fa-solid fa-microchip"></i> Year 2 · Module 7 · Invent, Innovate & Build</div>
-        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white mb-4 leading-tight">Module 7: <span class="gradient-text">Smart Robotics</span></h1>
-        <p class="text-gray-400 text-base sm:text-lg leading-relaxed max-w-3xl">Advanced robotics where sensors, decision-making and autonomy come together—students design robots that respond to the environment and complete smarter tasks.</p>
-      </div>
-    </section>
-    <section class="py-12 lg:py-16">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <div class="lg:col-span-2 space-y-8">
-          <div class="glass-panel rounded-2xl p-6 sm:p-8">
-            <h2 class="text-xl font-bold text-white mb-4">Learning outcomes</h2>
-            <ul class="space-y-3 text-gray-300 text-sm sm:text-base">
-              <li class="flex gap-3"><i class="fa-solid fa-check text-cyan-400 mt-1"></i><span>Integrate sensors into robot control logic</span></li>
-              <li class="flex gap-3"><i class="fa-solid fa-check text-cyan-400 mt-1"></i><span>Program autonomous behaviours and decision rules</span></li>
-              <li class="flex gap-3"><i class="fa-solid fa-check text-cyan-400 mt-1"></i><span>Troubleshoot mechanical and software issues</span></li>
-              <li class="flex gap-3"><i class="fa-solid fa-check text-cyan-400 mt-1"></i><span>Compete or demonstrate in a smart robotics challenge</span></li>
-            </ul>
+
+<div id="site-header"></div>
+
+<main class="flex-grow">
+
+  <!-- HERO -->
+  <section class="relative py-10 lg:py-14 border-b border-gray-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <nav class="flex flex-wrap gap-2 mb-9" aria-label="Module navigation">
+        <a href="module-1-digital-explorers.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M1</a>
+        <a href="module-2-creative-coding-mblock.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M2</a>
+        <a href="module-3-engineering-3d-design.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M3</a>
+        <a href="module-4-robotics-electronics.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M4</a>
+        <a href="module-5-artificial-intelligence.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M5</a>
+        <a href="module-6-advanced-coding-apps.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M6</a>
+        <a href="module-7-smart-robotics.html" aria-current="page" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-cyan-400 text-cyan-300 bg-cyan-500/10">M7</a>
+        <a href="module-8-young-innovators.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M8</a>
+      </nav>
+
+      <div class="grid lg:grid-cols-2 gap-10 items-center">
+
+        <div>
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-panel border border-purple-500/30 text-purple-400 text-xs sm:text-sm font-semibold mb-5">
+            <i class="fa-solid fa-microchip"></i>
+            Year 2 · Module 7 · Invent, Innovate & Build
           </div>
-          <div class="glass-panel rounded-2xl p-6 sm:p-8">
-            <h2 class="text-xl font-bold text-white mb-4">Topics covered</h2>
-            <div class="flex flex-wrap gap-2">
-              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-cyan-950/50 border border-cyan-800/40 text-cyan-300">Sensor fusion basics</span>
-              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-cyan-950/50 border border-cyan-800/40 text-cyan-300">Autonomous behaviour</span>
-              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-cyan-950/50 border border-cyan-800/40 text-cyan-300">Control logic</span>
-              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-cyan-950/50 border border-cyan-800/40 text-cyan-300">Challenge missions</span>
+
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white mb-5 leading-tight">
+            Module 7:
+            <span class="gradient-text">Smart Robotics</span>
+          </h1>
+
+          <p class="text-gray-400 text-base sm:text-lg leading-relaxed mb-6">
+            Take robotics beyond simple movement. Students explore how robots sense their surroundings, process information and respond through programmed decisions. They combine sensors, motors and control logic to create robots capable of completing increasingly challenging tasks.
+          </p>
+
+          <div class="flex flex-wrap gap-3 text-xs sm:text-sm">
+            <span class="px-3 py-2 rounded-lg glass-panel text-cyan-300"><i class="fa-solid fa-calendar-days mr-2"></i>9 Teaching Weeks</span>
+            <span class="px-3 py-2 rounded-lg glass-panel text-cyan-300"><i class="fa-solid fa-book-open mr-2"></i>18 Lessons</span>
+            <span class="px-3 py-2 rounded-lg glass-panel text-cyan-300"><i class="fa-solid fa-clock mr-2"></i>45–60 Min Each</span>
+          </div>
+        </div>
+
+        <div class="relative">
+          <div class="absolute -inset-3 bg-gradient-to-r from-cyan-500/20 to-purple-500/20 rounded-3xl blur-2xl"></div>
+          <div class="relative rounded-2xl overflow-hidden border border-white/10 shadow-2xl">
+            <img
+              src="../images/43.webp"
+              alt="Robotics learning and smart robot development"
+              class="w-full h-72 sm:h-96 object-cover"
+              loading="lazy">
+            <div class="absolute inset-0 bg-gradient-to-t from-gray-950/80 via-transparent to-transparent"></div>
+            <div class="absolute bottom-5 left-5 right-5">
+              <p class="text-white font-bold text-lg">Sense. Think. Move.</p>
+              <p class="text-gray-300 text-sm">Building robots that respond to the world around them.</p>
             </div>
           </div>
         </div>
+
+      </div>
+
+      <div class="mt-9 glass-panel rounded-2xl p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row gap-4 items-start">
+          <div class="w-11 h-11 rounded-xl bg-cyan-500/10 flex items-center justify-center text-cyan-300 text-xl shrink-0">
+            <i class="fa-solid fa-graduation-cap"></i>
+          </div>
+          <div>
+            <h2 class="text-white font-bold mb-1">A teacher-led school programme</h2>
+            <p class="text-gray-400 text-sm leading-relaxed">
+              AI & Robotics Club provides the curriculum and professional educator training. Trained school teachers deliver the lessons, while each school manages its classrooms, equipment and student activities. This digital curriculum is openly accessible and does not require a student or school account.
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <section class="py-12 lg:py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+        <div class="lg:col-span-2 space-y-8">
+
+          <!-- OVERVIEW -->
+          <div class="glass-panel rounded-2xl p-6 sm:p-8">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-10 h-10 rounded-xl bg-cyan-500/10 flex items-center justify-center text-cyan-300">
+                <i class="fa-solid fa-bullseye"></i>
+              </div>
+              <h2 class="text-xl font-bold text-white">Module overview</h2>
+            </div>
+
+            <p class="text-gray-300 text-sm sm:text-base leading-relaxed mb-4">
+              Students develop a deeper understanding of robotics by connecting mechanical systems, electronic components and programming. They explore how sensors provide information about the environment, how control logic interprets that information and how motors or other actuators perform actions.
+            </p>
+
+            <p class="text-gray-400 text-sm leading-relaxed">
+              Through guided practical activities, learners build and program robots that respond to obstacles, follow paths, detect changes and complete simple missions. They also learn that autonomous behaviour depends on programmed rules and the quality of sensor information. Students test their designs, identify limitations and improve their robot's performance.
+            </p>
+          </div>
+
+          <!-- LEARNING OUTCOMES -->
+          <div class="glass-panel rounded-2xl p-6 sm:p-8">
+            <h2 class="text-xl font-bold text-white mb-5">Learning outcomes</h2>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div class="flex gap-3">
+                <i class="fa-solid fa-check-circle text-cyan-400 mt-1"></i>
+                <p class="text-gray-300 text-sm">Identify common sensors and explain the information they detect.</p>
+              </div>
+              <div class="flex gap-3">
+                <i class="fa-solid fa-check-circle text-cyan-400 mt-1"></i>
+                <p class="text-gray-300 text-sm">Connect sensor inputs with programmed decisions and robot actions.</p>
+              </div>
+              <div class="flex gap-3">
+                <i class="fa-solid fa-check-circle text-cyan-400 mt-1"></i>
+                <p class="text-gray-300 text-sm">Program robots to respond to obstacles, lines and environmental changes.</p>
+              </div>
+              <div class="flex gap-3">
+                <i class="fa-solid fa-check-circle text-cyan-400 mt-1"></i>
+                <p class="text-gray-300 text-sm">Use conditions, loops and variables in robot control programs.</p>
+              </div>
+              <div class="flex gap-3">
+                <i class="fa-solid fa-check-circle text-cyan-400 mt-1"></i>
+                <p class="text-gray-300 text-sm">Test and troubleshoot mechanical, electronic and software problems.</p>
+              </div>
+              <div class="flex gap-3">
+                <i class="fa-solid fa-check-circle text-cyan-400 mt-1"></i>
+                <p class="text-gray-300 text-sm">Design, demonstrate and explain a smart robotics solution.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- TOPICS -->
+          <div class="glass-panel rounded-2xl p-6 sm:p-8">
+            <h2 class="text-xl font-bold text-white mb-5">Topics covered</h2>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-2 rounded-full text-xs font-semibold bg-cyan-950/50 border border-cyan-800/40 text-cyan-300">Sensors and inputs</span>
+              <span class="px-3 py-2 rounded-full text-xs font-semibold bg-cyan-950/50 border border-cyan-800/40 text-cyan-300">Motors and actuators</span>
+              <span class="px-3 py-2 rounded-full text-xs font-semibold bg-cyan-950/50 border border-cyan-800/40 text-cyan-300">Robot control logic</span>
+              <span class="px-3 py-2 rounded-full text-xs font-semibold bg-cyan-950/50 border border-cyan-800/40 text-cyan-300">Obstacle detection</span>
+              <span class="px-3 py-2 rounded-full text-xs font-semibold bg-cyan-950/50 border border-cyan-800/40 text-cyan-300">Line following</span>
+              <span class="px-3 py-2 rounded-full text-xs font-semibold bg-cyan-950/50 border border-cyan-800/40 text-cyan-300">Autonomous behaviour</span>
+              <span class="px-3 py-2 rounded-full text-xs font-semibold bg-cyan-950/50 border border-cyan-800/40 text-cyan-300">Testing and debugging</span>
+              <span class="px-3 py-2 rounded-full text-xs font-semibold bg-cyan-950/50 border border-cyan-800/40 text-cyan-300">Robotics missions</span>
+            </div>
+          </div>
+
+          <!-- LEARNING METHOD -->
+          <div class="glass-panel rounded-2xl p-6 sm:p-8">
+            <h2 class="text-xl font-bold text-white mb-5">How students will learn</h2>
+
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <div class="text-cyan-300 text-2xl mb-2"><i class="fa-solid fa-microchip"></i></div>
+                <h3 class="text-white font-semibold mb-2">Explore components</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">Identify sensors, motors and control boards, and investigate the role each component plays in a robot.</p>
+              </div>
+              <div>
+                <div class="text-cyan-300 text-2xl mb-2"><i class="fa-solid fa-code"></i></div>
+                <h3 class="text-white font-semibold mb-2">Program behaviour</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">Use blocks or suitable coding tools to create rules that connect sensor readings with robot actions.</p>
+              </div>
+              <div>
+                <div class="text-cyan-300 text-2xl mb-2"><i class="fa-solid fa-robot"></i></div>
+                <h3 class="text-white font-semibold mb-2">Build and experiment</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">Assemble and test robots through guided tasks, challenges and practical experiments.</p>
+              </div>
+              <div>
+                <div class="text-cyan-300 text-2xl mb-2"><i class="fa-solid fa-wrench"></i></div>
+                <h3 class="text-white font-semibold mb-2">Improve performance</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">Observe robot behaviour, identify errors and refine designs and programs through repeated testing.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- LESSON PLAN -->
+          <div class="pt-4" id="lesson-plan">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+              <div>
+                <p class="week-label mb-2">The teaching sequence</p>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-white">9-Week Lesson Plan</h2>
+                <p class="text-gray-400 text-sm mt-2">18 lessons · 2 lessons per week · 45–60 minutes per lesson</p>
+              </div>
+              <div class="flex gap-2">
+                <button type="button" onclick="document.querySelectorAll('.lesson-card').forEach(x=>x.open=true)" class="text-xs font-semibold px-3 py-2 rounded-lg border border-gray-700 text-cyan-300 hover:border-cyan-500">Expand all</button>
+                <button type="button" onclick="document.querySelectorAll('.lesson-card').forEach(x=>x.open=false)" class="text-xs font-semibold px-3 py-2 rounded-lg border border-gray-700 text-gray-400 hover:border-gray-500">Collapse all</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- WEEK 1 -->
+          <div class="space-y-4">
+            <p class="week-label">Week 1 · Understanding smart robots</p>
+
+            <details class="lesson-card glass-panel rounded-2xl overflow-hidden">
+              <summary class="p-5 flex items-center gap-4">
+                <span class="number-bubble">01</span>
+                <span class="flex-1">
+                  <span class="block text-white font-bold">What Makes a Robot Smart?</span>
+                  <span class="block text-gray-500 text-xs mt-1">From simple movement to responsive behaviour</span>
+                </span>
+                <i class="fa-solid fa-chevron-down lesson-chevron text-gray-500"></i>
+              </summary>
+              <div class="lesson-content p-5 sm:p-6 space-y-4">
+                <section><h4>Learning objective</h4><p>Understand how sensors, a controller and actuators work together to help a robot respond to its environment.</p></section>
+                <section><h4>Key concepts</h4><ul><li>Simple robots and smart robots.</li><li>Input, processing and output.</li><li>Sensors, controllers and actuators.</li><li>Automatic and programmed behaviour.</li></ul></section>
+                <section><h4>Materials</h4><p>Robotics kit, robot images or videos, projector and component cards.</p></section>
+                <section><h4>Teacher preparation</h4><p>Prepare a robot kit or a demonstration model. Identify its sensors, controller, motors and power supply.</p></section>
+                <section><h4>Teacher demonstration</h4><p>Show a simple robot performing a fixed movement and compare it with a robot that changes its action when a sensor detects something. Explain the input-processing-output cycle.</p></section>
+                <section><h4>Student activity</h4><p>Students identify the main parts of a robot and draw a simple diagram showing how information travels from a sensor to a robot action.</p></section>
+                <section><h4>Expected output</h4><p>A labelled smart robot diagram and an explanation of its basic operation.</p></section>
+                <section><h4>Assessment</h4><p>Can students explain the difference between a robot that follows a fixed sequence and one that responds to sensor input?</p></section>
+                <section><h4>Extension</h4><p>Ask students to suggest a real-world situation where a robot needs to respond to its surroundings.</p></section>
+              </div>
+            </details>
+
+            <details class="lesson-card glass-panel rounded-2xl overflow-hidden">
+              <summary class="p-5 flex items-center gap-4">
+                <span class="number-bubble">02</span>
+                <span class="flex-1">
+                  <span class="block text-white font-bold">Sensors: How Robots Detect the World</span>
+                  <span class="block text-gray-500 text-xs mt-1">Exploring distance, light, touch and line sensors</span>
+                </span>
+                <i class="fa-solid fa-chevron-down lesson-chevron text-gray-500"></i>
+              </summary>
+              <div class="lesson-content p-5 sm:p-6 space-y-4">
+                <section><h4>Learning objective</h4><p>Identify common robot sensors and describe the type of information they provide.</p></section>
+                <section><h4>Key concepts</h4><ul><li>Ultrasonic or distance sensors.</li><li>Light and colour sensors.</li><li>Touch sensors.</li><li>Sensor readings and environmental information.</li></ul></section>
+                <section><h4>Materials</h4><p>Robotics kit with available sensors, safe classroom objects, measuring tape and sensor cards.</p></section>
+                <section><h4>Teacher preparation</h4><p>Check which sensors are supported by the school's robotics kits. Prepare safe objects and surfaces for demonstrations.</p></section>
+                <section><h4>Teacher demonstration</h4><p>Demonstrate one or more sensors. For example, show how a distance sensor produces different readings when an object is moved closer or farther away.</p></section>
+                <section><h4>Student activity</h4><p>Students explore available sensors and record what each one detects. They predict how a robot could use each type of information.</p></section>
+                <section><h4>Expected output</h4><p>A sensor identification chart with examples of possible robot applications.</p></section>
+                <section><h4>Assessment</h4><p>Students correctly match sensors with the information they detect.</p></section>
+                <section><h4>Extension</h4><p>Ask students to design a robot that uses two different sensors for a useful task.</p></section>
+              </div>
+            </details>
+          </div>
+
+          <!-- WEEK 2 -->
+          <div class="space-y-4">
+            <p class="week-label">Week 2 · Sensor readings and control</p>
+
+            <details class="lesson-card glass-panel rounded-2xl overflow-hidden">
+              <summary class="p-5 flex items-center gap-4">
+                <span class="number-bubble">03</span>
+                <span class="flex-1">
+                  <span class="block text-white font-bold">Understanding Sensor Values and Thresholds</span>
+                  <span class="block text-gray-500 text-xs mt-1">Using measurements to make robot decisions</span>
+                </span>
+                <i class="fa-solid fa-chevron-down lesson-chevron text-gray-500"></i>
+              </summary>
+              <div class="lesson-content p-5 sm:p-6 space-y-4">
+                <section><h4>Learning objective</h4><p>Understand that sensors provide readings and that programmed thresholds can help a robot decide what to do.</p></section>
+                <section><h4>Key concepts</h4><ul><li>Sensor readings and values.</li><li>Comparisons and thresholds.</li><li>Conditions such as greater than or less than.</li><li>Changing robot responses.</li></ul></section>
+                <section><h4>Materials</h4><p>Robotics kit, distance sensor if available, ruler, sample readings and paper.</p></section>
+                <section><h4>Teacher preparation</h4><p>Prepare a distance-sensor demonstration or a set of example readings if hardware is unavailable.</p></section>
+                <section><h4>Teacher demonstration</h4><p>Show how a robot can use a programmed threshold. For example: if an object is closer than a selected distance, stop or turn. Explain that the threshold is a programmed rule, not human judgement.</p></section>
+                <section><h4>Student activity</h4><p>Students work with sample readings or a real sensor to decide what the robot should do at different values.</p></section>
+                <section><h4>Expected output</h4><p>A simple decision table or program using a sensor value and threshold.</p></section>
+                <section><h4>Assessment</h4><p>Students explain what happens when the sensor reading is above, below or equal to the selected threshold.</p></section>
+                <section><h4>Extension</h4><p>Introduce two thresholds to create different responses, such as slow down, stop or turn.</p></section>
+              </div>
+            </details>
+
+            <details class="lesson-card glass-panel rounded-2xl overflow-hidden">
+              <summary class="p-5 flex items-center gap-4">
+                <span class="number-bubble">04</span>
+                <span class="flex-1">
+                  <span class="block text-white font-bold">Programming Sensor-Based Decisions</span>
+                  <span class="block text-gray-500 text-xs mt-1">Connecting sensor input with conditions and actions</span>
+                </span>
+                <i class="fa-solid fa-chevron-down lesson-chevron text-gray-500"></i>
+              </summary>
+              <div class="lesson-content p-5 sm:p-6 space-y-4">
+                <section><h4>Learning objective</h4><p>Program a robot or simulated robot to make a decision based on sensor information.</p></section>
+                <section><h4>Key concepts</h4><ul><li>Sensor input blocks.</li><li>If/then conditions.</li><li>Motor control.</li><li>Repeated sensor checking.</li></ul></section>
+                <section><h4>Materials</h4><p>Robotics kit, coding device, sensor and motor components.</p></section>
+                <section><h4>Teacher preparation</h4><p>Prepare a basic sensor-controlled program and check that the robot can be tested safely in a clear area.</p></section>
+                <section><h4>Teacher demonstration</h4><p>Demonstrate a robot that moves forward and stops or turns when its distance sensor detects an obstacle.</p></section>
+                <section><h4>Student activity</h4><p>Students build a basic sensor-controlled behaviour and test it using objects placed at different distances.</p></section>
+                <section><h4>Expected output</h4><p>A robot or simulation that responds to a sensor-based condition.</p></section>
+                <section><h4>Assessment</h4><p>Check whether students can explain the sensor condition and the action triggered by it.</p></section>
+                <section><h4>Extension</h4><p>Ask students to add a second action, such as reversing briefly before turning.</p></section>
+              </div>
+            </details>
+          </div>
+
+          <!-- WEEK 3 -->
+          <div class="space-y-4">
+            <p class="week-label">Week 3 · Obstacle detection and navigation</p>
+
+            <details class="lesson-card glass-panel rounded-2xl overflow-hidden">
+              <summary class="p-5 flex items-center gap-4">
+                <span class="number-bubble">05</span>
+                <span class="flex-1">
+                  <span class="block text-white font-bold">Obstacle Detection and Avoidance</span>
+                  <span class="block text-gray-500 text-xs mt-1">Helping robots respond to objects in their path</span>
+                </span>
+                <i class="fa-solid fa-chevron-down lesson-chevron text-gray-500"></i>
+              </summary>
+              <div class="lesson-content p-5 sm:p-6 space-y-4">
+                <section><h4>Learning objective</h4><p>Understand how a robot can detect an obstacle and use programmed rules to avoid it.</p></section>
+                <section><h4>Key concepts</h4><ul><li>Obstacle detection.</li><li>Distance measurement.</li><li>Stop, reverse and turn behaviours.</li><li>Limitations of sensor range and readings.</li></ul></section>
+                <section><h4>Materials</h4><p>Robot with distance sensor, safe obstacle objects, floor markers and coding device.</p></section>
+                <section><h4>Teacher preparation</h4><p>Prepare a simple obstacle course using lightweight objects. Ensure the test area is clear and safe.</p></section>
+                <section><h4>Teacher demonstration</h4><p>Demonstrate how the robot detects an obstacle and follows a programmed response. Discuss why the robot may not detect every object equally well.</p></section>
+                <section><h4>Student activity</h4><p>Students program their robots to move forward, detect an obstacle, stop and perform a turn or reverse action.</p></section>
+                <section><h4>Expected output</h4><p>A basic obstacle-avoidance robot behaviour.</p></section>
+                <section><h4>Assessment</h4><p>Observe whether the robot responds appropriately and whether students can explain the control sequence.</p></section>
+                <section><h4>Extension</h4><p>Challenge students to test their robot with obstacles of different sizes and positions.</p></section>
+              </div>
+            </details>
+
+            <details class="lesson-card glass-panel rounded-2xl overflow-hidden">
+              <summary class="p-5 flex items-center gap-4">
+                <span class="number-bubble">06</span>
+                <span class="flex-1">
+                  <span class="block text-white font-bold">Designing a Robot Navigation Challenge</span>
+                  <span class="block text-gray-500 text-xs mt-1">Planning a route and testing movement decisions</span>
+                </span>
+                <i class="fa-solid fa-chevron-down lesson-chevron text-gray-500"></i>
+              </summary>
+              <div class="lesson-content p-5 sm:p-6 space-y-4">
+                <section><h4>Learning objective</h4><p>Plan and test a simple robot navigation route using movement instructions and sensor-based decisions.</p></section>
+                <section><h4>Key concepts</h4><ul><li>Navigation and route planning.</li><li>Movement sequences.</li><li>Sensor-based decisions.</li><li>Testing and adjusting turning behaviour.</li></ul></section>
+                <section><h4>Materials</h4><p>Robotics kit, floor grid or taped route, obstacles and planning sheets.</p></section>
+                <section><h4>Teacher preparation</h4><p>Prepare a simple route with a start point, destination and a few obstacles.</p></section>
+                <section><h4>Teacher demonstration</h4><p>Show how a robot can follow a planned sequence while using sensor input to respond to an unexpected obstacle.</p></section>
+                <section><h4>Student activity</h4><p>Students plan a route and program their robot to reach a target while responding to at least one obstacle.</p></section>
+                <section><h4>Expected output</h4><p>A robot navigation program and a tested route.</p></section>
+                <section><h4>Assessment</h4><p>Review the route plan, robot behaviour and students' explanation of the decisions.</p></section>
+                <section><h4>Extension</h4><p>Add a second destination or a different route that the robot must choose using a programmed condition.</p></section>
+              </div>
+            </details>
+          </div>
+
+          <!-- WEEK 4 -->
+          <div class="space-y-4">
+            <p class="week-label">Week 4 · Line following and movement control</p>
+
+            <details class="lesson-card glass-panel rounded-2xl overflow-hidden">
+              <summary class="p-5 flex items-center gap-4">
+                <span class="number-bubble">07</span>
+                <span class="flex-1">
+                  <span class="block text-white font-bold">Introduction to Line-Following Robots</span>
+                  <span class="block text-gray-500 text-xs mt-1">Using light or colour sensors to follow a path</span>
+                </span>
+                <i class="fa-solid fa-chevron-down lesson-chevron text-gray-500"></i>
+              </summary>
+              <div class="lesson-content p-5 sm:p-6 space-y-4">
+                <section><h4>Learning objective</h4><p>Understand how a robot can detect a marked path and adjust its movement to follow it.</p></section>
+                <section><h4>Key concepts</h4><ul><li>Reflective light and colour detection.</li><li>Line sensors.</li><li>Left and right motor control.</li><li>Following a path through repeated decisions.</li></ul></section>
+                <section><h4>Materials</h4><p>Line-following robot or compatible sensors, dark tape, light-coloured surface and coding device.</p></section>
+                <section><h4>Teacher preparation</h4><p>Prepare a high-contrast line-following track. Check the sensor positions and calibration requirements for the kit.</p></section>
+                <section><h4>Teacher demonstration</h4><p>Show how the sensor detects a difference between the line and the surrounding surface. Explain how motor adjustments help the robot stay on the route.</p></section>
+                <section><h4>Student activity</h4><p>Students inspect sensor readings and program a simple line-following behaviour using the available kit.</p></section>
+                <section><h4>Expected output</h4><p>A basic line-following robot or a simulation of line-following logic.</p></section>
+                <section><h4>Assessment</h4><p>Students explain how the sensor identifies the path and how the motors correct the robot's direction.</p></section>
+                <section><h4>Extension</h4><p>Test the robot on a gently curved path.</p></section>
+              </div>
+            </details>
+
+            <details class="lesson-card glass-panel rounded-2xl overflow-hidden">
+              <summary class="p-5 flex items-center gap-4">
+                <span class="number-bubble">08</span>
+                <span class="flex-1">
+                  <span class="block text-white font-bold">Improving Line-Following Performance</span>
+                  <span class="block text-gray-500 text-xs mt-1">Adjusting robot responses and testing different routes</span>
+                </span>
+                <i class="fa-solid fa-chevron-down lesson-chevron text-gray-500"></i>
+              </summary>
+              <div class="lesson-content p-5 sm:p-6 space-y-4">
+                <section><h4>Learning objective</h4><p>Improve a line-following program by testing its behaviour and adjusting sensor conditions or motor speeds.</p></section>
+                <section><h4>Key concepts</h4><ul><li>Sensor calibration.</li><li>Motor speed and turning.</li><li>Repeated feedback and corrections.</li><li>Testing curves and intersections.</li></ul></section>
+                <section><h4>Materials</h4><p>Line-following robot, track with curves, coding device and testing record sheet.</p></section>
+                <section><h4>Teacher preparation</h4><p>Prepare tracks with different curves and, if suitable, intersections. Check that students can safely adjust speed settings.</p></section>
+                <section><h4>Teacher demonstration</h4><p>Show how a robot may overshoot a turn or lose the line. Demonstrate changing one setting at a time and comparing the result.</p></section>
+                <section><h4>Student activity</h4><p>Students test their robots, record where problems occur and make controlled adjustments to improve performance.</p></section>
+                <section><h4>Expected output</h4><p>An improved line-following program with a brief record of testing.</p></section>
+                <section><h4>Assessment</h4><p>Evaluate students' ability to identify a problem and justify their adjustment.</p></section>
+                <section><h4>Extension</h4><p>Try a more complex track or program a stop at a marked destination.</p></section>
+              </div>
+            </details>
+          </div>
+
+          <!-- WEEK 5 -->
+          <div class="space-y-4">
+            <p class="week-label">Week 5 · Combining sensors and decisions</p>
+
+            <details class="lesson-card glass-panel rounded-2xl overflow-hidden">
+              <summary class="p-5 flex items-center gap-4">
+                <span class="number-bubble">09</span>
+                <span class="flex-1">
+                  <span class="block text-white font-bold">Using Two Sensors in One Robot</span>
+                  <span class="block text-gray-500 text-xs mt-1">Combining different types of environmental information</span>
+                </span>
+                <i class="fa-solid fa-chevron-down lesson-chevron text-gray-500"></i>
+              </summary>
+              <div class="lesson-content p-5 sm:p-6 space-y-4">
+                <section><h4>Learning objective</h4><p>Explore how a robot can use more than one sensor to make decisions about its environment.</p></section>
+                <section><h4>Key concepts</h4><ul><li>Multiple sensor inputs.</li><li>Combining conditions.</li><li>Priority and order of decisions.</li><li>Sensor limitations and conflicting readings.</li></ul></section>
+                <section><h4>Materials</h4><p>Robotics kit with two available sensors, coding device and sample challenge.</p></section>
+                <section><h4>Teacher preparation</h4><p>Choose two sensors supported by the kit, such as distance and line sensors. Prepare a demonstration showing their different purposes.</p></section>
+                <section><h4>Teacher demonstration</h4><p>Demonstrate how one sensor detects a path while another checks for an obstacle. Explain how the program decides which response should happen first.</p></section>
+                <section><h4>Student activity</h4><p>Students plan and implement a simple robot behaviour using two sensor inputs or work through a teacher-prepared simulation if hardware is limited.</p></section>
+                <section><h4>Expected output</h4><p>A decision diagram or working program using two sensor inputs.</p></section>
+                <section><h4>Assessment</h4><p>Students explain the role of each sensor and how the program combines their information.</p></section>
+                <section><h4>Extension</h4><p>Introduce a priority rule for situations where two conditions are true at the same time.</p></section>
+              </div>
+            </details>
+
+            <details class="lesson-card glass-panel rounded-2xl overflow-hidden">
+              <summary class="p-5 flex items-center gap-4">
+                <span class="number-bubble">10</span>
+                <span class="flex-1">
+                  <span class="block text-white font-bold">Programming Multi-Condition Robot Behaviour</span>
+                  <span class="block text-gray-500 text-xs mt-1">Using logic to manage more complex situations</span>
+                </span>
+                <i class="fa-solid fa-chevron-down lesson-chevron text-gray-500"></i>
+              </summary>
+              <div class="lesson-content p-5 sm:p-6 space-y-4">
+                <section><h4>Learning objective</h4><p>Use multiple conditions to create a robot program that can respond differently to different situations.</p></section>
+                <section><h4>Key concepts</h4><ul><li>If, else and nested decisions.</li><li>Logical AND and OR where supported.</li><li>Decision priority.</li><li>Testing different combinations of inputs.</li></ul></section>
+                <section><h4>Materials</h4><p>Robot or simulation, coding device, condition cards and test scenarios.</p></section>
+                <section><h4>Teacher preparation</h4><p>Prepare a simple scenario with two sensor conditions and different possible actions.</p></section>
+                <section><h4>Teacher demonstration</h4><p>Model a decision tree. For example, if an obstacle is detected, stop; otherwise, if a line is detected, follow it; otherwise, search for the line slowly.</p></section>
+                <section><h4>Student activity</h4><p>Students create a decision tree and implement a small program using multiple conditions.</p></section>
+                <section><h4>Expected output</h4><p>A robot program with at least two different sensor-based responses.</p></section>
+                <section><h4>Assessment</h4><p>Check whether the student can predict the robot's response in different test situations.</p></section>
+                <section><h4>Extension</h4><p>Introduce a variable to count how many obstacles the robot has detected.</p></section>
+              </div>
+            </details>
+          </div>
+
+          <!-- WEEK 6 -->
+          <div class="space-y-4">
+            <p class="week-label">Week 6 · Autonomous robot behaviour</p>
+
+            <details class="lesson-card glass-panel rounded-2xl overflow-hidden">
+              <summary class="p-5 flex items-center gap-4">
+                <span class="number-bubble">11</span>
+                <span class="flex-1">
+                  <span class="block text-white font-bold">What Is Autonomous Robotics?</span>
+                  <span class="block text-gray-500 text-xs mt-1">Understanding robots that operate with limited direct control</span>
+                </span>
+                <i class="fa-solid fa-chevron-down lesson-chevron text-gray-500"></i>
+              </summary>
+              <div class="lesson-content p-5 sm:p-6 space-y-4">
+                <section><h4>Learning objective</h4><p>Understand the idea of autonomous robot behaviour and distinguish it from direct remote control.</p></section>
+                <section><h4>Key concepts</h4><ul><li>Remote-controlled and autonomous robots.</li><li>Sensor-based feedback.</li><li>Programmed rules and repeated decisions.</li><li>Limits of autonomous systems.</li></ul></section>
+                <section><h4>Materials</h4><p>Robotics kit, videos or images of autonomous systems and control diagrams.</p></section>
+                <section><h4>Teacher preparation</h4><p>Prepare examples such as a line-following robot, an automatic vacuum robot or a simple delivery robot.</p></section>
+                <section><h4>Teacher demonstration</h4><p>Compare a remotely controlled robot with one that uses sensors and programmed rules to respond without constant human instructions. Explain that autonomy is limited by its design and environment.</p></section>
+                <section><h4>Student activity</h4><p>Students classify examples as directly controlled, partly autonomous or autonomous within a limited task, explaining their choices.</p></section>
+                <section><h4>Expected output</h4><p>A comparison chart showing different types of robot control.</p></section>
+                <section><h4>Assessment</h4><p>Students explain what makes a robot autonomous and identify one limitation.</p></section>
+                <section><h4>Extension</h4><p>Ask students to imagine an autonomous robot for a school, home or community task.</p></section>
+              </div>
+            </details>
+
+            <details class="lesson-card glass-panel rounded-2xl overflow-hidden">
+              <summary class="p-5 flex items-center gap-4">
+                <span class="number-bubble">12</span>
+                <span class="flex-1">
+                  <span class="block text-white font-bold">Creating an Autonomous Mission</span>
+                  <span class="block text-gray-500 text-xs mt-1">Combining movement, sensing and decision-making</span>
+                </span>
+                <i class="fa-solid fa-chevron-down lesson-chevron text-gray-500"></i>
+              </summary>
+              <div class="lesson-content p-5 sm:p-6 space-y-4">
+                <section><h4>Learning objective</h4><p>Develop a simple robot mission that can be completed through programmed behaviour and sensor feedback.</p></section>
+                <section><h4>Key concepts</h4><ul><li>Mission objectives.</li><li>Start and finish conditions.</li><li>Sensor-based actions.</li><li>Repeated behaviour and completion rules.</li></ul></section>
+                <section><h4>Materials</h4><p>Robot kit, course markers, target area, obstacles and coding device.</p></section>
+                <section><h4>Teacher preparation</h4><p>Prepare a mission that is achievable with available robots, such as reaching a target while avoiding one obstacle.</p></section>
+                <section><h4>Teacher demonstration</h4><p>Explain the mission requirements and demonstrate how a robot can use a repeated sensor-checking loop to make progress towards the target.</p></section>
+                <section><h4>Student activity</h4><p>Students design, program and test their own autonomous mission. They record whether the robot completes the task and where it struggles.</p></section>
+                <section><h4>Expected output</h4><p>A robot or simulation that completes a defined mission with limited direct control.</p></section>
+                <section><h4>Assessment</h4><p>Evaluate the mission plan, program logic and ability to explain the robot's behaviour.</p></section>
+                <section><h4>Extension</h4><p>Add a second task or a condition that changes the robot's route.</p></section>
+              </div>
+            </details>
+          </div>
+
+          <!-- WEEK 7 -->
+          <div class="space-y-4">
+            <p class="week-label">Week 7 · Smart systems and real-world applications</p>
+
+            <details class="lesson-card glass-panel rounded-2xl overflow-hidden">
+              <summary class="p-5 flex items-center gap-4">
+                <span class="number-bubble">13</span>
+                <span class="flex-1">
+                  <span class="block text-white font-bold">Robots in Smart Homes, Schools and Communities</span>
+                  <span class="block text-gray-500 text-xs mt-1">Exploring real-world applications of sensing and automation</span>
+                </span>
+                <i class="fa-solid fa-chevron-down lesson-chevron text-gray-500"></i>
+              </summary>
+              <div class="lesson-content p-5 sm:p-6 space-y-4">
+                <section><h4>Learning objective</h4><p>Explore how robots and automated systems can support people in everyday environments.</p></section>
+                <section><h4>Key concepts</h4><ul><li>Smart home devices.</li><li>Educational and service robots.</li><li>Automation and human supervision.</li><li>Useful and responsible applications.</li></ul></section>
+                <section><h4>Materials</h4><p>Images or videos, chart paper, markers and robotics examples.</p></section>
+                <section><h4>Teacher preparation</h4><p>Select age-appropriate examples of smart systems, such as automatic lights, cleaning robots, smart irrigation or delivery robots.</p></section>
+                <section><h4>Teacher demonstration</h4><p>Explain how sensors, rules and actuators work together in a real application. Discuss where human supervision remains important.</p></section>
+                <section><h4>Student activity</h4><p>Students choose an everyday problem and design a smart robotic solution that could help address it.</p></section>
+                <section><h4>Expected output</h4><p>A labelled design sketch of a useful smart robot or automated system.</p></section>
+                <section><h4>Assessment</h4><p>Students explain the problem, the role of sensors and the action their proposed system would perform.</p></section>
+                <section><h4>Extension</h4><p>Ask students to consider safety, reliability and what should happen if the system makes a mistake.</p></section>
+              </div>
+            </details>
+
+            <details class="lesson-card glass-panel rounded-2xl overflow-hidden">
+              <summary class="p-5 flex items-center gap-4">
+                <span class="number-bubble">14</span>
+                <span class="flex-1">
+                  <span class="block text-white font-bold">Robot Reliability, Safety and Limitations</span>
+                  <span class="block text-gray-500 text-xs mt-1">Understanding responsible robotics design</span>
+                </span>
+                <i class="fa-solid fa-chevron-down lesson-chevron text-gray-500"></i>
+              </summary>
+              <div class="lesson-content p-5 sm:p-6 space-y-4">
+                <section><h4>Learning objective</h4><p>Recognise that robots can make errors and that safe design, testing and human supervision are important.</p></section>
+                <section><h4>Key concepts</h4><ul><li>Sensor errors and missed readings.</li><li>Mechanical and software failures.</li><li>Safe operating areas.</li><li>Human oversight and responsible use.</li></ul></section>
+                <section><h4>Materials</h4><p>Robot kit, sample fault scenarios and safety checklist.</p></section>
+                <section><h4>Teacher preparation</h4><p>Prepare examples of robot problems, such as a loose wheel, a sensor blocked by an object or a program that does not stop when expected.</p></section>
+                <section><h4>Teacher demonstration</h4><p>Show how a small mechanical or software issue changes robot behaviour. Explain safe testing, keeping hands clear of moving parts and disconnecting power before making hardware changes.</p></section>
+                <section><h4>Student activity</h4><p>Students inspect a robot or scenario, identify possible risks and suggest a safe troubleshooting procedure.</p></section>
+                <section><h4>Expected output</h4><p>A robot safety and reliability checklist.</p></section>
+                <section><h4>Assessment</h4><p>Students identify at least two possible problems and explain how to reduce risk.</p></section>
+                <section><h4>Extension</h4><p>Design a simple emergency stop or safe shutdown behaviour where supported by the kit.</p></section>
+              </div>
+            </details>
+          </div>
+
+          <!-- WEEK 8 -->
+          <div class="space-y-4">
+            <p class="week-label">Week 8 · Robotics project development</p>
+
+            <details class="lesson-card glass-panel rounded-2xl overflow-hidden">
+              <summary class="p-5 flex items-center gap-4">
+                <span class="number-bubble">15</span>
+                <span class="flex-1">
+                  <span class="block text-white font-bold">Planning the Smart Robotics Challenge</span>
+                  <span class="block text-gray-500 text-xs mt-1">Choosing a mission and designing a robot solution</span>
+                </span>
+                <i class="fa-solid fa-chevron-down lesson-chevron text-gray-500"></i>
+              </summary>
+              <div class="lesson-content p-5 sm:p-6 space-y-4">
+                <section><h4>Learning objective</h4><p>Plan a robotics project that combines suitable hardware, sensor input and programmed behaviour.</p></section>
+                <section><h4>Key concepts</h4><ul><li>Defining a mission.</li><li>Selecting sensors and actuators.</li><li>Planning control logic.</li><li>Setting realistic success criteria.</li></ul></section>
+                <section><h4>Materials</h4><p>Robotics kits, project planning sheets, mission cards and markers.</p></section>
+                <section><h4>Teacher preparation</h4><p>Prepare a choice of achievable missions based on available equipment. Examples include obstacle avoidance, line following, object detection or a simple delivery route.</p></section>
+                <section><h4>Teacher demonstration</h4><p>Model how to break a mission into steps, select the required components and plan the robot's decision-making process.</p></section>
+                <section><h4>Student activity</h4><p>Students select a challenge individually or in small teams. They prepare a design plan showing the robot's purpose, components, logic and test conditions.</p></section>
+                <section><h4>Expected output</h4><p>A robotics mission plan and control-flow diagram.</p></section>
+                <section><h4>Assessment</h4><p>Review whether the proposed design is achievable with available equipment and has clear success criteria.</p></section>
+                <section><h4>Extension</h4><p>Ask students to identify one optional feature that could make the robot more capable.</p></section>
+              </div>
+            </details>
+
+            <details class="lesson-card glass-panel rounded-2xl overflow-hidden">
+              <summary class="p-5 flex items-center gap-4">
+                <span class="number-bubble">16</span>
+                <span class="flex-1">
+                  <span class="block text-white font-bold">Building and Programming the Smart Robot</span>
+                  <span class="block text-gray-500 text-xs mt-1">Implementing the planned mission</span>
+                </span>
+                <i class="fa-solid fa-chevron-down lesson-chevron text-gray-500"></i>
+              </summary>
+              <div class="lesson-content p-5 sm:p-6 space-y-4">
+                <section><h4>Learning objective</h4><p>Build or configure a robot and implement the main program required for its planned mission.</p></section>
+                <section><h4>Key concepts</h4><ul><li>Robot assembly and component placement.</li><li>Sensor and motor connections.</li><li>Program structure and control logic.</li><li>Incremental testing.</li></ul></section>
+                <section><h4>Materials</h4><p>Robotics kits, sensors, motors, computers and project plans.</p></section>
+                <section><h4>Teacher preparation</h4><p>Check kits, batteries, cables and software. Organise components and confirm that each team has access to the hardware needed for its mission.</p></section>
+                <section><h4>Teacher demonstration</h4><p>Demonstrate a safe assembly and programming process. Encourage testing each main function before combining everything into the complete mission.</p></section>
+                <section><h4>Student activity</h4><p>Students assemble or configure their robots, create the main program and conduct initial tests.</p></section>
+                <section><h4>Expected output</h4><p>A working first version of the team's smart robot.</p></section>
+                <section><h4>Assessment</h4><p>Check component connections, program logic and progress towards the mission goal.</p></section>
+                <section><h4>Extension</h4><p>Improve a secondary behaviour or add a more challenging condition.</p></section>
+              </div>
+            </details>
+          </div>
+
+          <!-- WEEK 9 -->
+          <div class="space-y-4">
+            <p class="week-label">Week 9 · Testing and smart robotics showcase</p>
+
+            <details class="lesson-card glass-panel rounded-2xl overflow-hidden">
+              <summary class="p-5 flex items-center gap-4">
+                <span class="number-bubble">17</span>
+                <span class="flex-1">
+                  <span class="block text-white font-bold">Robot Testing, Debugging and Mission Improvement</span>
+                  <span class="block text-gray-500 text-xs mt-1">Refining robot performance through repeated trials</span>
+                </span>
+                <i class="fa-solid fa-chevron-down lesson-chevron text-gray-500"></i>
+              </summary>
+              <div class="lesson-content p-5 sm:p-6 space-y-4">
+                <section><h4>Learning objective</h4><p>Test a smart robot against its mission requirements and make improvements to its design or program.</p></section>
+                <section><h4>Key concepts</h4><ul><li>Testing and observation.</li><li>Identifying mechanical and programming errors.</li><li>Changing one variable at a time.</li><li>Recording results and improvements.</li></ul></section>
+                <section><h4>Materials</h4><p>Student robots, mission course, testing sheets and repair tools appropriate to the kit.</p></section>
+                <section><h4>Teacher preparation</h4><p>Prepare a controlled testing area and a simple checklist for each mission. Check that all equipment can be used safely.</p></section>
+                <section><h4>Teacher demonstration</h4><p>Model a test run, record what happened, identify one issue and make a single change. Show why repeated trials are important.</p></section>
+                <section><h4>Student activity</h4><p>Students test their robots, record outcomes and improve the program or physical design. Each team should complete at least one improvement cycle.</p></section>
+                <section><h4>Expected output</h4><p>A tested robot with an improvement record and mission results.</p></section>
+                <section><h4>Assessment</h4><p>Evaluate how students identify problems, explain changes and compare results across trials.</p></section>
+                <section><h4>Extension</h4><p>Challenge students to improve reliability across several repeated runs rather than succeeding only once.</p></section>
+              </div>
+            </details>
+
+            <details class="lesson-card glass-panel rounded-2xl overflow-hidden">
+              <summary class="p-5 flex items-center gap-4">
+                <span class="number-bubble">18</span>
+                <span class="flex-1">
+                  <span class="block text-white font-bold">Smart Robotics Mission Showcase</span>
+                  <span class="block text-gray-500 text-xs mt-1">Demonstrating robot capabilities and explaining design decisions</span>
+                </span>
+                <i class="fa-solid fa-chevron-down lesson-chevron text-gray-500"></i>
+              </summary>
+              <div class="lesson-content p-5 sm:p-6 space-y-4">
+                <section><h4>Learning objective</h4><p>Demonstrate a smart robotics project and explain how sensors, control logic and robot actions work together.</p></section>
+                <section><h4>Key concepts</h4><ul><li>Robot demonstration.</li><li>Explaining the design process.</li><li>Teamwork and communication.</li><li>Reflection and future improvements.</li></ul></section>
+                <section><h4>Materials</h4><p>Completed robots, mission course, display screen and student reflection sheets.</p></section>
+                <section><h4>Teacher preparation</h4><p>Organise a safe showcase area and set a fair presentation order. Ensure students have space to demonstrate robots without collisions or interference.</p></section>
+                <section><h4>Teacher demonstration</h4><p>Model a short project presentation covering the mission, components, sensor inputs, program decisions, challenges and improvements.</p></section>
+                <section><h4>Student activity</h4><p>Teams demonstrate their robots, explain their programming and share what they learned during testing.</p></section>
+                <section><h4>Expected output</h4><p>A completed robotics demonstration and a short project reflection.</p></section>
+                <section><h4>Assessment</h4><p>Use the module criteria to evaluate technical understanding, robot behaviour, problem-solving and communication.</p></section>
+                <section><h4>Extension</h4><p>Invite teams to propose a next-generation version of their robot with additional sensors or capabilities.</p></section>
+              </div>
+            </details>
+          </div>
+
+          <!-- LESSON STRUCTURE -->
+          <div class="glass-panel rounded-2xl p-6 sm:p-8">
+            <h2 class="text-xl font-bold text-white mb-4">Suggested lesson structure</h2>
+            <p class="text-gray-400 text-sm leading-relaxed mb-5">
+              The following 50-minute structure is a guide. Teachers can adapt timings to the equipment, complexity and practical needs of each lesson.
+            </p>
+
+            <div class="space-y-3">
+              <div class="flex justify-between gap-4 text-sm"><span class="text-gray-300">Warm-up and recap</span><span class="text-cyan-300 font-semibold">5 min</span></div>
+              <div class="h-2 rounded-full bg-gray-800 overflow-hidden"><div class="h-full bg-cyan-400 rounded-full" style="width:10%"></div></div>
+
+              <div class="flex justify-between gap-4 text-sm"><span class="text-gray-300">Introduce the concept</span><span class="text-cyan-300 font-semibold">8 min</span></div>
+              <div class="h-2 rounded-full bg-gray-800 overflow-hidden"><div class="h-full bg-cyan-400 rounded-full" style="width:16%"></div></div>
+
+              <div class="flex justify-between gap-4 text-sm"><span class="text-gray-300">Teacher demonstration</span><span class="text-cyan-300 font-semibold">12 min</span></div>
+              <div class="h-2 rounded-full bg-gray-800 overflow-hidden"><div class="h-full bg-indigo-400 rounded-full" style="width:24%"></div></div>
+
+              <div class="flex justify-between gap-4 text-sm"><span class="text-gray-300">Guided practical activity</span><span class="text-cyan-300 font-semibold">15 min</span></div>
+              <div class="h-2 rounded-full bg-gray-800 overflow-hidden"><div class="h-full bg-purple-400 rounded-full" style="width:30%"></div></div>
+
+              <div class="flex justify-between gap-4 text-sm"><span class="text-gray-300">Reflection and assessment</span><span class="text-cyan-300 font-semibold">5 min</span></div>
+              <div class="h-2 rounded-full bg-gray-800 overflow-hidden"><div class="h-full bg-indigo-400 rounded-full" style="width:10%"></div></div>
+
+              <div class="flex justify-between gap-4 text-sm"><span class="text-gray-300">Sharing and close</span><span class="text-cyan-300 font-semibold">5 min</span></div>
+              <div class="h-2 rounded-full bg-gray-800 overflow-hidden"><div class="h-full bg-purple-400 rounded-full" style="width:10%"></div></div>
+            </div>
+          </div>
+
+          <!-- ASSESSMENT -->
+          <div class="glass-panel rounded-2xl p-6 sm:p-8">
+            <h2 class="text-xl font-bold text-white mb-5">Assessment framework</h2>
+            <p class="text-gray-400 text-sm mb-5">Teachers can review student progress through practical demonstrations, observation and project work.</p>
+
+            <div class="space-y-4">
+              <div>
+                <h3 class="text-white font-semibold text-sm mb-2">Sensor understanding</h3>
+                <p class="text-gray-400 text-sm">Identifies sensors and explains what information they provide to a robot.</p>
+              </div>
+              <div class="border-t border-gray-800 pt-4">
+                <h3 class="text-white font-semibold text-sm mb-2">Programming and control logic</h3>
+                <p class="text-gray-400 text-sm">Uses conditions, loops and sensor readings to control robot behaviour.</p>
+              </div>
+              <div class="border-t border-gray-800 pt-4">
+                <h3 class="text-white font-semibold text-sm mb-2">Robot performance</h3>
+                <p class="text-gray-400 text-sm">Demonstrates a robot that performs its intended task with reasonable reliability.</p>
+              </div>
+              <div class="border-t border-gray-800 pt-4">
+                <h3 class="text-white font-semibold text-sm mb-2">Problem-solving and iteration</h3>
+                <p class="text-gray-400 text-sm">Identifies problems, tests changes and improves robot performance.</p>
+              </div>
+              <div class="border-t border-gray-800 pt-4">
+                <h3 class="text-white font-semibold text-sm mb-2">Teamwork and communication</h3>
+                <p class="text-gray-400 text-sm">Contributes to the project and explains how the robot works.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- COMPLETION -->
+          <div class="glass-panel rounded-2xl p-6 sm:p-8 border border-cyan-500/20">
+            <h2 class="text-xl font-bold text-white mb-4">Module completion criteria</h2>
+            <p class="text-gray-400 text-sm mb-4">By the end of this module, students should be able to:</p>
+            <ul class="space-y-3 text-sm text-gray-300">
+              <li class="flex gap-3"><i class="fa-solid fa-circle-check text-cyan-400 mt-1"></i>Identify common sensors and explain their role in a robot.</li>
+              <li class="flex gap-3"><i class="fa-solid fa-circle-check text-cyan-400 mt-1"></i>Write a program that uses sensor information to make decisions.</li>
+              <li class="flex gap-3"><i class="fa-solid fa-circle-check text-cyan-400 mt-1"></i>Demonstrate a robot that responds to its environment.</li>
+              <li class="flex gap-3"><i class="fa-solid fa-circle-check text-cyan-400 mt-1"></i>Test and improve a robot's behaviour.</li>
+              <li class="flex gap-3"><i class="fa-solid fa-circle-check text-cyan-400 mt-1"></i>Explain the design and operation of a smart robotics project.</li>
+            </ul>
+          </div>
+
+        </div>
+
+        <!-- SIDEBAR -->
         <aside class="space-y-6">
-          <div class="glass-panel rounded-2xl p-6"><h3 class="text-sm font-semibold text-gray-400 uppercase tracking-wide mb-3">Programme year</h3><p class="text-white font-bold text-lg">Year 2</p><p class="text-gray-400 text-sm mt-1">Invent, Innovate & Build</p></div>
-          <div class="glass-panel rounded-2xl p-6"><h3 class="text-sm font-semibold text-gray-400 uppercase tracking-wide mb-3">Tools & materials</h3><p class="text-gray-300 text-sm leading-relaxed">Advanced school robotics kits, sensors, PCs</p></div>
-          <div class="glass-panel rounded-2xl p-6 border border-cyan-500/20"><h3 class="text-sm font-semibold text-cyan-400 mb-2">For schools</h3><p class="text-gray-400 text-sm mb-4">Bring this module to your campus as part of our two-year school programme.</p><a href="../programs/robotics-training-with-school-partnerships.html" class="inline-flex items-center gap-2 text-sm font-semibold text-cyan-300 hover:text-cyan-200">School partnerships <i class="fa-solid fa-arrow-right"></i></a></div>
+
+          <div class="glass-panel rounded-2xl p-6">
+            <h3 class="text-sm font-semibold text-gray-400 uppercase tracking-wide mb-3">Programme year</h3>
+            <p class="text-white font-bold text-lg">Year 2</p>
+            <p class="text-gray-400 text-sm mt-1">Invent, Innovate & Build</p>
+            <div class="mt-4 pt-4 border-t border-gray-800">
+              <p class="text-xs text-gray-500">Module 7 of 8</p>
+              <div class="flex gap-1 mt-2">
+                <span class="h-1.5 flex-1 rounded bg-cyan-400"></span>
+                <span class="h-1.5 flex-1 rounded bg-cyan-400"></span>
+                <span class="h-1.5 flex-1 rounded bg-cyan-400"></span>
+                <span class="h-1.5 flex-1 rounded bg-cyan-400"></span>
+                <span class="h-1.5 flex-1 rounded bg-cyan-400"></span>
+                <span class="h-1.5 flex-1 rounded bg-cyan-400"></span>
+                <span class="h-1.5 flex-1 rounded bg-cyan-400"></span>
+                <span class="h-1.5 flex-1 rounded bg-gray-700"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-panel rounded-2xl p-6">
+            <h3 class="text-sm font-semibold text-gray-400 uppercase tracking-wide mb-4">Module at a glance</h3>
+            <div class="space-y-4">
+              <div class="flex items-center gap-3">
+                <i class="fa-regular fa-calendar text-cyan-400 w-5"></i>
+                <div><p class="text-white text-sm font-semibold">9 weeks</p><p class="text-gray-500 text-xs">Teaching duration</p></div>
+              </div>
+              <div class="flex items-center gap-3">
+                <i class="fa-solid fa-book-open text-cyan-400 w-5"></i>
+                <div><p class="text-white text-sm font-semibold">18 lessons</p><p class="text-gray-500 text-xs">Two lessons each week</p></div>
+              </div>
+              <div class="flex items-center gap-3">
+                <i class="fa-regular fa-clock text-cyan-400 w-5"></i>
+                <div><p class="text-white text-sm font-semibold">45–60 minutes</p><p class="text-gray-500 text-xs">Per lesson</p></div>
+              </div>
+              <div class="flex items-center gap-3">
+                <i class="fa-solid fa-child-reaching text-cyan-400 w-5"></i>
+                <div><p class="text-white text-sm font-semibold">Ages 8–12</p><p class="text-gray-500 text-xs">School learners</p></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-panel rounded-2xl p-6">
+            <h3 class="text-sm font-semibold text-gray-400 uppercase tracking-wide mb-3">Tools & materials</h3>
+            <ul class="space-y-3 text-gray-300 text-sm">
+              <li class="flex gap-2"><i class="fa-solid fa-robot text-cyan-400 mt-1"></i>Programmable robotics kits</li>
+              <li class="flex gap-2"><i class="fa-solid fa-microchip text-cyan-400 mt-1"></i>Distance, light and line sensors</li>
+              <li class="flex gap-2"><i class="fa-solid fa-gears text-cyan-400 mt-1"></i>Motors and mechanical parts</li>
+              <li class="flex gap-2"><i class="fa-solid fa-laptop text-cyan-400 mt-1"></i>Computers and coding software</li>
+              <li class="flex gap-2"><i class="fa-solid fa-route text-cyan-400 mt-1"></i>Testing tracks and challenge materials</li>
+            </ul>
+            <p class="text-gray-500 text-xs mt-4 leading-relaxed">Exact hardware depends on the school's selected robotics kit. Activities can be adapted to available components or simulations.</p>
+          </div>
+
+          <div class="glass-panel rounded-2xl p-6">
+            <h3 class="text-sm font-semibold text-gray-400 uppercase tracking-wide mb-3">Teaching approach</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">
+              Use a practical, demonstration-led approach. Begin with individual sensor activities, then combine sensors and control logic in progressively more challenging robot missions. Encourage students to test and improve their designs rather than expecting every robot to work perfectly on the first attempt.
+            </p>
+          </div>
+
+          <div class="glass-panel rounded-2xl p-6">
+            <h3 class="text-sm font-semibold text-gray-400 uppercase tracking-wide mb-3">Robotics safety</h3>
+            <ul class="space-y-2 text-gray-400 text-sm">
+              <li><i class="fa-solid fa-shield-halved text-cyan-400 mr-2"></i>Use only teacher-approved equipment.</li>
+              <li><i class="fa-solid fa-shield-halved text-cyan-400 mr-2"></i>Keep testing areas clear.</li>
+              <li><i class="fa-solid fa-shield-halved text-cyan-400 mr-2"></i>Disconnect power before changing hardware connections.</li>
+              <li><i class="fa-solid fa-shield-halved text-cyan-400 mr-2"></i>Keep hands clear of moving parts.</li>
+            </ul>
+          </div>
+
+          <div class="glass-panel rounded-2xl p-6 border border-cyan-500/20">
+            <h3 class="text-sm font-semibold text-cyan-400 mb-2">For schools</h3>
+            <p class="text-gray-400 text-sm mb-4 leading-relaxed">
+              Bring the two-year AI & Robotics Club school programme to your campus. AIR Club trains educators and provides curriculum resources for school-led delivery.
+            </p>
+            <a href="../programs/robotics-training-with-school-partnerships.html" class="inline-flex items-center gap-2 text-sm font-semibold text-cyan-300 hover:text-cyan-200">
+              School partnerships <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+
+          <div class="glass-panel rounded-2xl p-6">
+            <h3 class="text-sm font-semibold text-gray-400 uppercase tracking-wide mb-3">Next learning step</h3>
+            <p class="text-white font-semibold mb-2">Module 8: Young Innovators & Integrated Projects</p>
+            <p class="text-gray-400 text-sm leading-relaxed">
+              Students bring together their learning from the full two-year programme to plan, build and present an integrated innovation project.
+            </p>
+          </div>
+
         </aside>
       </div>
-    </section>
-    <section class="py-8 border-t border-gray-800/80">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
-        <a href="module-6-advanced-coding-apps.html" class="text-sm text-gray-400 hover:text-cyan-300"><i class="fa-solid fa-arrow-left mr-1"></i> Module 6</a>
-        <a href="index.html" class="text-sm text-gray-500 hover:text-gray-300">All modules</a>
-        <a href="module-8-young-innovators.html" class="text-sm text-gray-400 hover:text-cyan-300">Module 8 <i class="fa-solid fa-arrow-right ml-1"></i></a>
-      </div>
-    </section>
-  </main>
-  <div id="site-prefooter"></div>
-  <div id="site-footer"></div>
-  <script src="../header.js"></script>
-  <script src="../prefooter.js"></script>
-  <script src="../footer.js"></script>
+    </div>
+  </section>
+
+  <!-- MODULE NAVIGATION -->
+  <section class="py-8 border-t border-gray-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center gap-4">
+      <a href="module-6-advanced-coding-apps.html" class="text-sm text-gray-400 hover:text-cyan-300">
+        <i class="fa-solid fa-arrow-left mr-1"></i> Module 6
+      </a>
+      <a href="index.html" class="text-sm text-gray-500 hover:text-gray-300">All modules</a>
+      <a href="module-8-young-innovators.html" class="text-sm text-gray-400 hover:text-cyan-300">
+        Module 8 <i class="fa-solid fa-arrow-right ml-1"></i>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<div id="site-prefooter"></div>
+<div id="site-footer"></div>
+
+<script src="../header.js"></script>
+<script src="../prefooter.js"></script>
+<script src="../footer.js"></script>
+
 </body>
 </html>
+```
