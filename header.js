@@ -18,6 +18,7 @@ document.addEventListener("DOMContentLoaded", function () {
   var productsUrl = base + "products.html";
 
   var programs = [
+    { label: "School Curriculum (Ages 8–12)", href: base + "school-programme/index.html" },
     { label: "Workshops & Courses", href: base + "programs/ai-robotics-workshops-and-courses-for-kids.html" },
     { label: "Online Courses", href: base + "programs/online-ai-and-online-robotics-courses.html" },
     { label: "Advanced Trainings", href: base + "programs/advanced-ai-and-robotics-trainings.html" },
