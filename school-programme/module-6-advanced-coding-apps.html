@@ -1,82 +1,985 @@
+```html
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth h-full">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>Advanced Coding & Apps | School Programme Year 2 | AI & Robotics Club</title>
-  <meta name="description" content="Advanced Coding & Apps — Year 2 school programme module. Structured programming and app-style interactive projects.">
+  <meta name="description" content="Module 6: Advanced Coding & Apps. A practical 9-week programme for ages 8–12 covering structured programming, variables, functions, events, user interfaces and interactive app-style projects.">
   <link rel="canonical" href="https://aiandroboticsclub.com/school-programme/module-6-advanced-coding-apps.html">
+  <meta property="og:title" content="Module 6: Advanced Coding & Apps | AI & Robotics Club">
+  <meta property="og:description" content="Help young learners develop structured coding skills and build interactive digital projects.">
+  <meta property="og:type" content="website">
+
   <link rel="icon" type="image/webp" href="../images/airlogo.webp">
   <link rel="stylesheet" href="../style.css">
+
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>tailwind.config={darkMode:'class',theme:{extend:{colors:{brand:{cyan:'#00F0FF',indigo:'#6366F1',purple:'#A855F7',dark:'#060913',card:'#0F172A'}},fontFamily:{sans:['Inter','sans-serif']}}}}</script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              cyan: '#00F0FF',
+              indigo: '#6366F1',
+              purple: '#A855F7',
+              dark: '#060913',
+              card: '#0F172A'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <style>body.bg-grid-pattern{font-family:'Inter',sans-serif;background-color:#060913;color:#F3F4F6;overflow-x:hidden}.glass-panel{background:rgba(15,23,42,.65);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.08)}.gradient-text{background:linear-gradient(135deg,#00F0FF 0%,#A855F7 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}.bg-grid-pattern{background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);background-size:32px 32px}</style>
+
+  <style>
+    body.bg-grid-pattern {
+      font-family: 'Inter', sans-serif;
+      background-color: #060913;
+      color: #F3F4F6;
+      overflow-x: hidden;
+    }
+
+    .glass-panel {
+      background: rgba(15, 23, 42, .65);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, .08);
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #00F0FF 0%, #A855F7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .bg-grid-pattern {
+      background-image: radial-gradient(rgba(255,255,255,.08) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+
+    .lesson-card {
+      scroll-margin-top: 100px;
+    }
+
+    .lesson-card summary {
+      list-style: none;
+      cursor: pointer;
+    }
+
+    .lesson-card summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .lesson-card[open] .lesson-chevron {
+      transform: rotate(180deg);
+    }
+
+    .lesson-chevron {
+      transition: transform .2s ease;
+    }
+
+    .lesson-content {
+      border-top: 1px solid rgba(255,255,255,.08);
+    }
+
+    .lesson-content h4 {
+      color: #67e8f9;
+      font-weight: 700;
+      font-size: .9rem;
+      margin-bottom: .4rem;
+    }
+
+    .lesson-content p,
+    .lesson-content li {
+      color: #cbd5e1;
+      font-size: .875rem;
+      line-height: 1.7;
+    }
+
+    .lesson-content ul {
+      padding-left: 1.2rem;
+      list-style: disc;
+    }
+
+    .lesson-content section + section {
+      margin-top: 1.2rem;
+    }
+
+    .module-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .week-label {
+      color: #a5b4fc;
+      font-size: .75rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .number-bubble {
+      width: 2.1rem;
+      height: 2.1rem;
+      min-width: 2.1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: .7rem;
+      background: rgba(6,182,212,.12);
+      color: #67e8f9;
+      border: 1px solid rgba(34,211,238,.2);
+      font-size: .8rem;
+      font-weight: 800;
+    }
+
+    @media print {
+      body {
+        background: white !important;
+        color: black !important;
+      }
+      .glass-panel {
+        background: white !important;
+        color: black !important;
+        border: 1px solid #ddd !important;
+      }
+      .lesson-content p,
+      .lesson-content li {
+        color: #333 !important;
+      }
+    }
+  </style>
 </head>
+
 <body class="bg-grid-pattern min-h-screen flex flex-col selection:bg-cyan-500 selection:text-black">
-  <div id="site-header"></div>
-  <main class="flex-grow">
-    <section class="relative py-12 lg:py-16 border-b border-gray-800/80">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <nav class="flex flex-wrap gap-2 mb-8" aria-label="Module navigation">
-          <a href="module-1-digital-explorers.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M1</a>
-          <a href="module-2-creative-coding-mblock.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M2</a>
-          <a href="module-3-engineering-3d-design.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M3</a>
-          <a href="module-4-robotics-electronics.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M4</a>
-          <a href="module-5-artificial-intelligence.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M5</a>
-          <a href="module-6-advanced-coding-apps.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-cyan-400 text-cyan-300 bg-cyan-500/10">M6</a>
-          <a href="module-7-smart-robotics.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M7</a>
-          <a href="module-8-young-innovators.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M8</a>
-        </nav>
-        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-panel border border-purple-500/30 text-purple-400 text-xs sm:text-sm font-semibold mb-5"><i class="fa-solid fa-mobile-screen-button"></i> Year 2 · Module 6 · Invent, Innovate & Build</div>
-        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white mb-4 leading-tight">Module 6: <span class="gradient-text">Advanced Coding & Apps</span></h1>
-        <p class="text-gray-400 text-base sm:text-lg leading-relaxed max-w-3xl">Students level up from blocks toward text coding and app-style projects—building more complex logic, interfaces and interactive experiences.</p>
-      </div>
-    </section>
-    <section class="py-12 lg:py-16">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <div class="lg:col-span-2 space-y-8">
-          <div class="glass-panel rounded-2xl p-6 sm:p-8">
-            <h2 class="text-xl font-bold text-white mb-4">Learning outcomes</h2>
-            <ul class="space-y-3 text-gray-300 text-sm sm:text-base">
-              <li class="flex gap-3"><i class="fa-solid fa-check text-cyan-400 mt-1"></i><span>Write structured programs with clearer logic</span></li>
-              <li class="flex gap-3"><i class="fa-solid fa-check text-cyan-400 mt-1"></i><span>Design simple interactive app-style projects</span></li>
-              <li class="flex gap-3"><i class="fa-solid fa-check text-cyan-400 mt-1"></i><span>Use variables, functions and events effectively</span></li>
-              <li class="flex gap-3"><i class="fa-solid fa-check text-cyan-400 mt-1"></i><span>Plan, build and present a personal coding project</span></li>
-            </ul>
+
+<div id="site-header"></div>
+
+<main class="flex-grow">
+
+  <!-- MODULE NAVIGATION -->
+  <section class="relative py-10 lg:py-14 border-b border-gray-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <nav class="flex flex-wrap gap-2 mb-9" aria-label="Module navigation">
+        <a href="module-1-digital-explorers.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M1</a>
+        <a href="module-2-creative-coding-mblock.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M2</a>
+        <a href="module-3-engineering-3d-design.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M3</a>
+        <a href="module-4-robotics-electronics.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M4</a>
+        <a href="module-5-artificial-intelligence.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M5</a>
+        <a href="module-6-advanced-coding-apps.html" aria-current="page" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-cyan-400 text-cyan-300 bg-cyan-500/10">M6</a>
+        <a href="module-7-smart-robotics.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M7</a>
+        <a href="module-8-young-innovators.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M8</a>
+      </nav>
+
+      <div class="grid lg:grid-cols-2 gap-10 items-center">
+
+        <div>
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-panel border border-purple-500/30 text-purple-400 text-xs sm:text-sm font-semibold mb-5">
+            <i class="fa-solid fa-code"></i>
+            Year 2 · Module 6 · Invent, Innovate & Build
           </div>
-          <div class="glass-panel rounded-2xl p-6 sm:p-8">
-            <h2 class="text-xl font-bold text-white mb-4">Topics covered</h2>
-            <div class="flex flex-wrap gap-2">
-              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-cyan-950/50 border border-cyan-800/40 text-cyan-300">Structured programming</span>
-              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-cyan-950/50 border border-cyan-800/40 text-cyan-300">UI & interaction</span>
-              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-cyan-950/50 border border-cyan-800/40 text-cyan-300">Project planning</span>
-              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-cyan-950/50 border border-cyan-800/40 text-cyan-300">Debugging & iteration</span>
+
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white mb-5 leading-tight">
+            Module 6:
+            <span class="gradient-text">Advanced Coding & Apps</span>
+          </h1>
+
+          <p class="text-gray-400 text-base sm:text-lg leading-relaxed mb-6">
+            Move beyond basic coding and discover how digital applications are designed and built. Students develop structured programming skills, work with variables and functions, design interactive interfaces and create their own app-style projects.
+          </p>
+
+          <div class="flex flex-wrap gap-3 text-xs sm:text-sm">
+            <span class="px-3 py-2 rounded-lg glass-panel text-cyan-300"><i class="fa-solid fa-calendar-days mr-2"></i>9 Teaching Weeks</span>
+            <span class="px-3 py-2 rounded-lg glass-panel text-cyan-300"><i class="fa-solid fa-book-open mr-2"></i>18 Lessons</span>
+            <span class="px-3 py-2 rounded-lg glass-panel text-cyan-300"><i class="fa-solid fa-clock mr-2"></i>45–60 Min Each</span>
+          </div>
+        </div>
+
+        <div class="relative">
+          <div class="absolute -inset-3 bg-gradient-to-r from-cyan-500/20 to-purple-500/20 rounded-3xl blur-2xl"></div>
+          <div class="relative rounded-2xl overflow-hidden border border-white/10 shadow-2xl">
+            <img
+              src="../images/42.webp"
+              alt="Advanced coding and interactive app development learning"
+              class="w-full h-72 sm:h-96 object-cover"
+              loading="lazy">
+            <div class="absolute inset-0 bg-gradient-to-t from-gray-950/80 via-transparent to-transparent"></div>
+            <div class="absolute bottom-5 left-5 right-5">
+              <p class="text-white font-bold text-lg">Think. Code. Create.</p>
+              <p class="text-gray-300 text-sm">Turning ideas into interactive digital experiences.</p>
             </div>
           </div>
         </div>
+
+      </div>
+
+      <div class="mt-9 glass-panel rounded-2xl p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row gap-4 items-start">
+          <div class="w-11 h-11 rounded-xl bg-cyan-500/10 flex items-center justify-center text-cyan-300 text-xl shrink-0">
+            <i class="fa-solid fa-graduation-cap"></i>
+          </div>
+          <div>
+            <h2 class="text-white font-bold mb-1">A teacher-led school programme</h2>
+            <p class="text-gray-400 text-sm leading-relaxed">
+              AI & Robotics Club provides the curriculum and professional educator training. Trained school teachers deliver the lessons, while each school manages its own classrooms, devices and student activities. This digital curriculum is openly accessible and does not require a student or school account.
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <section class="py-12 lg:py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+        <div class="lg:col-span-2 space-y-8">
+
+          <!-- OVERVIEW -->
+          <div class="glass-panel rounded-2xl p-6 sm:p-8">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-10 h-10 rounded-xl bg-cyan-500/10 flex items-center justify-center text-cyan-300">
+                <i class="fa-solid fa-bullseye"></i>
+              </div>
+              <h2 class="text-xl font-bold text-white">Module overview</h2>
+            </div>
+
+            <p class="text-gray-300 text-sm sm:text-base leading-relaxed mb-4">
+              In this module, students progress from introductory block-based coding towards more organised and structured programming. They learn to break a project into smaller tasks, manage information using variables, reuse instructions through functions and respond to user actions through events.
+            </p>
+
+            <p class="text-gray-400 text-sm leading-relaxed">
+              Students also explore the design of simple app-style interfaces. They plan screens, buttons, menus and user interactions, then build and test a working digital project using age-appropriate school-approved coding platforms.
+            </p>
+          </div>
+
+          <!-- OUTCOMES -->
+          <div class="glass-panel rounded-2xl p-6 sm:p-8">
+            <h2 class="text-xl font-bold text-white mb-5">Learning outcomes</h2>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div class="flex gap-3">
+                <i class="fa-solid fa-check-circle text-cyan-400 mt-1"></i>
+                <p class="text-gray-300 text-sm">Write structured programs using sequence, selection and repetition.</p>
+              </div>
+              <div class="flex gap-3">
+                <i class="fa-solid fa-check-circle text-cyan-400 mt-1"></i>
+                <p class="text-gray-300 text-sm">Use variables to store and update information.</p>
+              </div>
+              <div class="flex gap-3">
+                <i class="fa-solid fa-check-circle text-cyan-400 mt-1"></i>
+                <p class="text-gray-300 text-sm">Create and reuse simple functions or custom blocks.</p>
+              </div>
+              <div class="flex gap-3">
+                <i class="fa-solid fa-check-circle text-cyan-400 mt-1"></i>
+                <p class="text-gray-300 text-sm">Understand events and user interaction in digital projects.</p>
+              </div>
+              <div class="flex gap-3">
+                <i class="fa-solid fa-check-circle text-cyan-400 mt-1"></i>
+                <p class="text-gray-300 text-sm">Plan simple screens and app-style user interfaces.</p>
+              </div>
+              <div class="flex gap-3">
+                <i class="fa-solid fa-check-circle text-cyan-400 mt-1"></i>
+                <p class="text-gray-300 text-sm">Test, debug, improve and present a personal coding project.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- TOPICS -->
+          <div class="glass-panel rounded-2xl p-6 sm:p-8">
+            <h2 class="text-xl font-bold text-white mb-5">Topics covered</h2>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-2 rounded-full text-xs font-semibold bg-cyan-950/50 border border-cyan-800/40 text-cyan-300">Structured programming</span>
+              <span class="px-3 py-2 rounded-full text-xs font-semibold bg-cyan-950/50 border border-cyan-800/40 text-cyan-300">Variables & data</span>
+              <span class="px-3 py-2 rounded-full text-xs font-semibold bg-cyan-950/50 border border-cyan-800/40 text-cyan-300">Functions & reusable code</span>
+              <span class="px-3 py-2 rounded-full text-xs font-semibold bg-cyan-950/50 border border-cyan-800/40 text-cyan-300">Events & interaction</span>
+              <span class="px-3 py-2 rounded-full text-xs font-semibold bg-cyan-950/50 border border-cyan-800/40 text-cyan-300">User interface design</span>
+              <span class="px-3 py-2 rounded-full text-xs font-semibold bg-cyan-950/50 border border-cyan-800/40 text-cyan-300">App-style projects</span>
+              <span class="px-3 py-2 rounded-full text-xs font-semibold bg-cyan-950/50 border border-cyan-800/40 text-cyan-300">Debugging & testing</span>
+            </div>
+          </div>
+
+          <!-- LEARNING METHOD -->
+          <div class="glass-panel rounded-2xl p-6 sm:p-8">
+            <h2 class="text-xl font-bold text-white mb-5">How students will learn</h2>
+
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <div class="text-cyan-300 text-2xl mb-2"><i class="fa-solid fa-person-chalkboard"></i></div>
+                <h3 class="text-white font-semibold mb-2">Teacher demonstration</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">Teachers introduce coding concepts with projected demonstrations and short guided examples.</p>
+              </div>
+              <div>
+                <div class="text-cyan-300 text-2xl mb-2"><i class="fa-solid fa-laptop-code"></i></div>
+                <h3 class="text-white font-semibold mb-2">Hands-on coding</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">Students build small programs, test their logic and gradually develop more complete projects.</p>
+              </div>
+              <div>
+                <div class="text-cyan-300 text-2xl mb-2"><i class="fa-solid fa-users"></i></div>
+                <h3 class="text-white font-semibold mb-2">Collaborative learning</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">Pairs and small groups discuss ideas, review interfaces and help each other solve problems.</p>
+              </div>
+              <div>
+                <div class="text-cyan-300 text-2xl mb-2"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+                <h3 class="text-white font-semibold mb-2">Build and improve</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">Students test their projects, identify bugs and improve their work through iteration.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- LESSON PLAN INTRO -->
+          <div class="pt-4" id="lesson-plan">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+              <div>
+                <p class="week-label mb-2">The teaching sequence</p>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-white">9-Week Lesson Plan</h2>
+                <p class="text-gray-400 text-sm mt-2">18 lessons · 2 lessons per week · 45–60 minutes per lesson</p>
+              </div>
+              <div class="flex gap-2">
+                <button type="button" onclick="document.querySelectorAll('.lesson-card').forEach(x=>x.open=true)" class="text-xs font-semibold px-3 py-2 rounded-lg border border-gray-700 text-cyan-300 hover:border-cyan-500">Expand all</button>
+                <button type="button" onclick="document.querySelectorAll('.lesson-card').forEach(x=>x.open=false)" class="text-xs font-semibold px-3 py-2 rounded-lg border border-gray-700 text-gray-400 hover:border-gray-500">Collapse all</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- WEEK 1 -->
+          <div class="space-y-4">
+            <p class="week-label">Week 1 · Building stronger coding foundations</p>
+
+            <details class="lesson-card glass-panel rounded-2xl overflow-hidden">
+              <summary class="p-5 flex items-center gap-4">
+                <span class="number-bubble">01</span>
+                <span class="flex-1">
+                  <span class="block text-white font-bold">From Block Coding to Structured Programming</span>
+                  <span class="block text-gray-500 text-xs mt-1">Understanding program structure and logical organisation</span>
+                </span>
+                <i class="fa-solid fa-chevron-down lesson-chevron text-gray-500"></i>
+              </summary>
+              <div class="lesson-content p-5 sm:p-6 space-y-4">
+                <section><h4>Learning objective</h4><p>Recognise how a program is organised and understand how previously learned block-coding concepts can be used to build more complex projects.</p></section>
+                <section><h4>Key concepts</h4><ul><li>Instructions and program structure.</li><li>Sequence, selection and repetition.</li><li>Breaking a large task into smaller steps.</li><li>Readable and organised code.</li></ul></section>
+                <section><h4>Materials</h4><p>Computer or tablet, projector, mBlock or another approved coding environment, paper and pencils.</p></section>
+                <section><h4>Teacher preparation</h4><p>Prepare a short familiar block-based program and a second version organised into clearly labelled sections. Check the selected platform is available on classroom devices.</p></section>
+                <section><h4>Teacher demonstration</h4><p>Show how a simple character animation or quiz is built from individual instructions. Discuss why arranging instructions in a clear order makes a program easier to understand and improve.</p></section>
+                <section><h4>Student activity</h4><p>Students examine a short sample program, arrange mixed-up instructions into a logical sequence and improve the organisation of a simple project.</p></section>
+                <section><h4>Expected output</h4><p>A correctly ordered program plan or a small, organised coding project.</p></section>
+                <section><h4>Assessment</h4><p>Can the student explain the order of instructions and identify how a program can be divided into smaller tasks?</p></section>
+                <section><h4>Extension</h4><p>Ask students to draw a flowchart showing the steps their program follows.</p></section>
+              </div>
+            </details>
+
+            <details class="lesson-card glass-panel rounded-2xl overflow-hidden">
+              <summary class="p-5 flex items-center gap-4">
+                <span class="number-bubble">02</span>
+                <span class="flex-1">
+                  <span class="block text-white font-bold">Algorithms, Decisions and Repetition</span>
+                  <span class="block text-gray-500 text-xs mt-1">Planning program logic before writing code</span>
+                </span>
+                <i class="fa-solid fa-chevron-down lesson-chevron text-gray-500"></i>
+              </summary>
+              <div class="lesson-content p-5 sm:p-6 space-y-4">
+                <section><h4>Learning objective</h4><p>Use simple algorithms, decisions and loops to describe how a program should behave.</p></section>
+                <section><h4>Key concepts</h4><ul><li>Algorithms and step-by-step instructions.</li><li>If/then decisions.</li><li>Repeating instructions with loops.</li><li>Flowcharts and pseudocode.</li></ul></section>
+                <section><h4>Materials</h4><p>Instruction cards, flowchart paper, markers and coding devices.</p></section>
+                <section><h4>Teacher preparation</h4><p>Prepare a familiar challenge such as a number guessing game or a character navigating a simple maze.</p></section>
+                <section><h4>Teacher demonstration</h4><p>Model an algorithm and show how a decision changes the next action. Demonstrate how a loop repeats a group of instructions instead of writing them repeatedly.</p></section>
+                <section><h4>Student activity</h4><p>Students create a flowchart for a simple interactive challenge, then implement part of the logic in their coding environment.</p></section>
+                <section><h4>Expected output</h4><p>A flowchart and a small program using at least one decision or loop.</p></section>
+                <section><h4>Assessment</h4><p>Students identify the decision point and explain what happens when the condition is true or false.</p></section>
+                <section><h4>Extension</h4><p>Add a second decision or a loop to make the program more interactive.</p></section>
+              </div>
+            </details>
+          </div>
+
+          <!-- WEEK 2 -->
+          <div class="space-y-4">
+            <p class="week-label">Week 2 · Working with variables and information</p>
+
+            <details class="lesson-card glass-panel rounded-2xl overflow-hidden">
+              <summary class="p-5 flex items-center gap-4">
+                <span class="number-bubble">03</span>
+                <span class="flex-1">
+                  <span class="block text-white font-bold">Introduction to Variables</span>
+                  <span class="block text-gray-500 text-xs mt-1">Storing and changing information in a program</span>
+                </span>
+                <i class="fa-solid fa-chevron-down lesson-chevron text-gray-500"></i>
+              </summary>
+              <div class="lesson-content p-5 sm:p-6 space-y-4">
+                <section><h4>Learning objective</h4><p>Understand that a variable is a named place in a program where information can be stored and updated.</p></section>
+                <section><h4>Key concepts</h4><ul><li>What a variable represents.</li><li>Variable names and values.</li><li>Numbers and simple text values.</li><li>Updating a stored value.</li></ul></section>
+                <section><h4>Materials</h4><p>Small containers or labelled cards, computer and coding platform.</p></section>
+                <section><h4>Teacher preparation</h4><p>Prepare a demonstration using a score variable and a counter variable.</p></section>
+                <section><h4>Teacher demonstration</h4><p>Compare a variable to a labelled container. Demonstrate creating a score variable, setting its starting value and increasing it when a character collects an object.</p></section>
+                <section><h4>Student activity</h4><p>Students create a simple score or counter program. They change the variable and observe how the displayed value changes.</p></section>
+                <section><h4>Expected output</h4><p>A small program that stores and updates at least one variable.</p></section>
+                <section><h4>Assessment</h4><p>Can students explain what their variable stores and when its value changes?</p></section>
+                <section><h4>Extension</h4><p>Introduce two variables, such as score and lives, in a simple game.</p></section>
+              </div>
+            </details>
+
+            <details class="lesson-card glass-panel rounded-2xl overflow-hidden">
+              <summary class="p-5 flex items-center gap-4">
+                <span class="number-bubble">04</span>
+                <span class="flex-1">
+                  <span class="block text-white font-bold">Using Variables in Games and Interactive Projects</span>
+                  <span class="block text-gray-500 text-xs mt-1">Score, timers, counters and simple data</span>
+                </span>
+                <i class="fa-solid fa-chevron-down lesson-chevron text-gray-500"></i>
+              </summary>
+              <div class="lesson-content p-5 sm:p-6 space-y-4">
+                <section><h4>Learning objective</h4><p>Apply variables to manage information and create meaningful interactions in a project.</p></section>
+                <section><h4>Key concepts</h4><ul><li>Increasing and decreasing values.</li><li>Resetting variables.</li><li>Using variables in conditions.</li><li>Displaying scores and progress.</li></ul></section>
+                <section><h4>Materials</h4><p>Computers, coding platform, sample game project and planning sheet.</p></section>
+                <section><h4>Teacher preparation</h4><p>Prepare a simple collection game or quiz with a score counter.</p></section>
+                <section><h4>Teacher demonstration</h4><p>Show how an event changes a score variable. Demonstrate resetting the score at the beginning and using a condition to display a success message.</p></section>
+                <section><h4>Student activity</h4><p>Students develop a short quiz or collection game with a working score, a start action and a finish condition.</p></section>
+                <section><h4>Expected output</h4><p>An interactive project that uses variables to track progress.</p></section>
+                <section><h4>Assessment</h4><p>Check that the variable updates correctly and resets when the project restarts.</p></section>
+                <section><h4>Extension</h4><p>Add a countdown timer or a second level with a different target score.</p></section>
+              </div>
+            </details>
+          </div>
+
+          <!-- WEEK 3 -->
+          <div class="space-y-4">
+            <p class="week-label">Week 3 · Functions and reusable code</p>
+
+            <details class="lesson-card glass-panel rounded-2xl overflow-hidden">
+              <summary class="p-5 flex items-center gap-4">
+                <span class="number-bubble">05</span>
+                <span class="flex-1">
+                  <span class="block text-white font-bold">Functions and Reusable Instructions</span>
+                  <span class="block text-gray-500 text-xs mt-1">Organising code into meaningful groups</span>
+                </span>
+                <i class="fa-solid fa-chevron-down lesson-chevron text-gray-500"></i>
+              </summary>
+              <div class="lesson-content p-5 sm:p-6 space-y-4">
+                <section><h4>Learning objective</h4><p>Understand why programmers group instructions into reusable functions or custom blocks.</p></section>
+                <section><h4>Key concepts</h4><ul><li>What a function does.</li><li>Reusable instructions.</li><li>Giving functions clear names.</li><li>Calling a function when needed.</li></ul></section>
+                <section><h4>Materials</h4><p>Computers, coding platform and a simple repeated-action project.</p></section>
+                <section><h4>Teacher preparation</h4><p>Prepare a project with repeated instructions, such as a character performing the same movement several times.</p></section>
+                <section><h4>Teacher demonstration</h4><p>Show how repeated instructions can be grouped into a custom block or function. Compare the original long program with the shorter organised version.</p></section>
+                <section><h4>Student activity</h4><p>Students identify repeated instructions in a sample project and replace them with a reusable function or custom block.</p></section>
+                <section><h4>Expected output</h4><p>A program that uses at least one clearly named reusable function or custom block.</p></section>
+                <section><h4>Assessment</h4><p>Ask students to explain what their function does and where it is called.</p></section>
+                <section><h4>Extension</h4><p>Build a second function that performs a different action in the same project.</p></section>
+              </div>
+            </details>
+
+            <details class="lesson-card glass-panel rounded-2xl overflow-hidden">
+              <summary class="p-5 flex items-center gap-4">
+                <span class="number-bubble">06</span>
+                <span class="flex-1">
+                  <span class="block text-white font-bold">Events, Messages and Multiple Characters</span>
+                  <span class="block text-gray-500 text-xs mt-1">Coordinating different parts of a program</span>
+                </span>
+                <i class="fa-solid fa-chevron-down lesson-chevron text-gray-500"></i>
+              </summary>
+              <div class="lesson-content p-5 sm:p-6 space-y-4">
+                <section><h4>Learning objective</h4><p>Use events and messages to coordinate actions between different objects or parts of a program.</p></section>
+                <section><h4>Key concepts</h4><ul><li>Event-driven programming.</li><li>Broadcasting and receiving messages.</li><li>Multiple sprites or objects.</li><li>Coordinating actions.</li></ul></section>
+                <section><h4>Materials</h4><p>Computers, coding environment and sample multi-character project.</p></section>
+                <section><h4>Teacher preparation</h4><p>Prepare a simple scene with two characters that respond to a shared event or message.</p></section>
+                <section><h4>Teacher demonstration</h4><p>Demonstrate how one character sends a message and another responds. Explain how events can coordinate a sequence without placing every instruction in one long script.</p></section>
+                <section><h4>Student activity</h4><p>Students create a short animated scene in which two characters respond to events and messages.</p></section>
+                <section><h4>Expected output</h4><p>A multi-character animation or interactive scene using events.</p></section>
+                <section><h4>Assessment</h4><p>Students explain which event starts an action and how the second character receives the message.</p></section>
+                <section><h4>Extension</h4><p>Add a third character or a second message to create a coordinated sequence.</p></section>
+              </div>
+            </details>
+          </div>
+
+          <!-- WEEK 4 -->
+          <div class="space-y-4">
+            <p class="week-label">Week 4 · Introducing text-based coding</p>
+
+            <details class="lesson-card glass-panel rounded-2xl overflow-hidden">
+              <summary class="p-5 flex items-center gap-4">
+                <span class="number-bubble">07</span>
+                <span class="flex-1">
+                  <span class="block text-white font-bold">Introduction to Text-Based Coding</span>
+                  <span class="block text-gray-500 text-xs mt-1">Understanding commands and basic syntax</span>
+                </span>
+                <i class="fa-solid fa-chevron-down lesson-chevron text-gray-500"></i>
+              </summary>
+              <div class="lesson-content p-5 sm:p-6 space-y-4">
+                <section><h4>Learning objective</h4><p>Explore how text-based programming represents instructions and how it relates to familiar block-based coding.</p></section>
+                <section><h4>Key concepts</h4><ul><li>Text coding and programming languages.</li><li>Commands and syntax.</li><li>Indentation and readable code.</li><li>Comparing blocks with text instructions.</li></ul></section>
+                <section><h4>Materials</h4><p>Teacher-selected beginner coding platform, computers and projector.</p></section>
+                <section><h4>Teacher preparation</h4><p>Choose a beginner-friendly text coding environment that is appropriate for the school's age group and device policy. Prepare a few short examples.</p></section>
+                <section><h4>Teacher demonstration</h4><p>Compare a familiar block sequence with its text-code equivalent. Explain that small differences in spelling, symbols or indentation can affect how some programming languages interpret instructions.</p></section>
+                <section><h4>Student activity</h4><p>Students follow a guided example to display a message, change a value or perform a simple action in the selected environment.</p></section>
+                <section><h4>Expected output</h4><p>A short text-based program or a guided exercise completed with teacher support.</p></section>
+                <section><h4>Assessment</h4><p>Students identify the command used and explain one difference between block and text coding.</p></section>
+                <section><h4>Extension</h4><p>Change a message or variable value and observe the result.</p></section>
+              </div>
+            </details>
+
+            <details class="lesson-card glass-panel rounded-2xl overflow-hidden">
+              <summary class="p-5 flex items-center gap-4">
+                <span class="number-bubble">08</span>
+                <span class="flex-1">
+                  <span class="block text-white font-bold">Simple Text Programs and Debugging</span>
+                  <span class="block text-gray-500 text-xs mt-1">Finding and correcting basic coding errors</span>
+                </span>
+                <i class="fa-solid fa-chevron-down lesson-chevron text-gray-500"></i>
+              </summary>
+              <div class="lesson-content p-5 sm:p-6 space-y-4">
+                <section><h4>Learning objective</h4><p>Write and test a short text-based program while learning a simple method for identifying errors.</p></section>
+                <section><h4>Key concepts</h4><ul><li>Syntax and logic errors.</li><li>Reading error messages.</li><li>Testing one change at a time.</li><li>Using comments or clear names.</li></ul></section>
+                <section><h4>Materials</h4><p>Computers, approved coding environment and prepared example programs.</p></section>
+                <section><h4>Teacher preparation</h4><p>Prepare a working program and a few intentionally incorrect examples for demonstration.</p></section>
+                <section><h4>Teacher demonstration</h4><p>Show how a missing symbol or incorrectly named variable can cause a program to fail. Demonstrate reading the error and correcting one issue at a time.</p></section>
+                <section><h4>Student activity</h4><p>Students repair a short example and make one modification to produce a different result.</p></section>
+                <section><h4>Expected output</h4><p>A working short program and a brief record of at least one corrected error.</p></section>
+                <section><h4>Assessment</h4><p>Observe whether students can identify an error, make a correction and test the result.</p></section>
+                <section><h4>Extension</h4><p>Ask students to create a small error challenge for a classmate to solve.</p></section>
+              </div>
+            </details>
+          </div>
+
+          <!-- WEEK 5 -->
+          <div class="space-y-4">
+            <p class="week-label">Week 5 · Designing app interfaces</p>
+
+            <details class="lesson-card glass-panel rounded-2xl overflow-hidden">
+              <summary class="p-5 flex items-center gap-4">
+                <span class="number-bubble">09</span>
+                <span class="flex-1">
+                  <span class="block text-white font-bold">What Makes a Good App? User Interface Design</span>
+                  <span class="block text-gray-500 text-xs mt-1">Screens, buttons, menus and user experience</span>
+                </span>
+                <i class="fa-solid fa-chevron-down lesson-chevron text-gray-500"></i>
+              </summary>
+              <div class="lesson-content p-5 sm:p-6 space-y-4">
+                <section><h4>Learning objective</h4><p>Identify the main parts of a simple app interface and explain how design helps people use a digital product.</p></section>
+                <section><h4>Key concepts</h4><ul><li>User interface (UI).</li><li>Buttons, icons, labels and menus.</li><li>Navigation and screen layout.</li><li>Readable and accessible design.</li></ul></section>
+                <section><h4>Materials</h4><p>Paper, pencils, sample app screenshots selected by the teacher and computers or tablets.</p></section>
+                <section><h4>Teacher preparation</h4><p>Select age-appropriate examples of familiar apps or educational interfaces. Avoid showing student personal accounts or private information.</p></section>
+                <section><h4>Teacher demonstration</h4><p>Discuss how a user understands what to do on a screen. Demonstrate how clear labels, consistent buttons and simple navigation improve usability.</p></section>
+                <section><h4>Student activity</h4><p>Students examine an example interface and sketch a simple home screen for an imaginary educational app.</p></section>
+                <section><h4>Expected output</h4><p>A labelled app home-screen sketch showing key interface elements.</p></section>
+                <section><h4>Assessment</h4><p>Can students identify the purpose of the main screen elements and explain how a user navigates?</p></section>
+                <section><h4>Extension</h4><p>Design a second screen and show how a user moves between the two screens.</p></section>
+              </div>
+            </details>
+
+            <details class="lesson-card glass-panel rounded-2xl overflow-hidden">
+              <summary class="p-5 flex items-center gap-4">
+                <span class="number-bubble">10</span>
+                <span class="flex-1">
+                  <span class="block text-white font-bold">Planning App Screens and User Journeys</span>
+                  <span class="block text-gray-500 text-xs mt-1">Mapping how people interact with an application</span>
+                </span>
+                <i class="fa-solid fa-chevron-down lesson-chevron text-gray-500"></i>
+              </summary>
+              <div class="lesson-content p-5 sm:p-6 space-y-4">
+                <section><h4>Learning objective</h4><p>Plan a simple application by organising screens and mapping the steps a user follows.</p></section>
+                <section><h4>Key concepts</h4><ul><li>Wireframes and screen planning.</li><li>Navigation flow.</li><li>User actions and responses.</li><li>Consistency across screens.</li></ul></section>
+                <section><h4>Materials</h4><p>App planning sheets, pencils, markers and a projector.</p></section>
+                <section><h4>Teacher preparation</h4><p>Prepare a simple example such as a classroom quiz app, reading tracker or recycling information app.</p></section>
+                <section><h4>Teacher demonstration</h4><p>Show how a user moves from a home screen to an activity screen and then to a results screen. Explain how arrows and labels can describe navigation.</p></section>
+                <section><h4>Student activity</h4><p>Students plan two or three connected screens for their own app idea and draw the navigation flow between them.</p></section>
+                <section><h4>Expected output</h4><p>A simple wireframe and user-flow diagram.</p></section>
+                <section><h4>Assessment</h4><p>Check whether the screens have a clear purpose and whether the user can understand how to move between them.</p></section>
+                <section><h4>Extension</h4><p>Ask students to add a help screen or a settings screen.</p></section>
+              </div>
+            </details>
+          </div>
+
+          <!-- WEEK 6 -->
+          <div class="space-y-4">
+            <p class="week-label">Week 6 · Interactive application development</p>
+
+            <details class="lesson-card glass-panel rounded-2xl overflow-hidden">
+              <summary class="p-5 flex items-center gap-4">
+                <span class="number-bubble">11</span>
+                <span class="flex-1">
+                  <span class="block text-white font-bold">Creating Buttons and Interactive Elements</span>
+                  <span class="block text-gray-500 text-xs mt-1">Connecting interface actions to program logic</span>
+                </span>
+                <i class="fa-solid fa-chevron-down lesson-chevron text-gray-500"></i>
+              </summary>
+              <div class="lesson-content p-5 sm:p-6 space-y-4">
+                <section><h4>Learning objective</h4><p>Create interactive elements that respond to user actions.</p></section>
+                <section><h4>Key concepts</h4><ul><li>Button actions and click events.</li><li>Input and output.</li><li>Screen changes and responses.</li><li>Feedback messages.</li></ul></section>
+                <section><h4>Materials</h4><p>Computers or tablets, approved app-building or coding environment and interface sketches.</p></section>
+                <section><h4>Teacher preparation</h4><p>Choose a platform that allows students to build a simple interactive screen without requiring public publishing or personal accounts.</p></section>
+                <section><h4>Teacher demonstration</h4><p>Demonstrate a button that starts an activity, changes a screen or displays a message. Explain the connection between a user event and the program response.</p></section>
+                <section><h4>Student activity</h4><p>Students build a simple screen with at least two interactive elements and test the actions.</p></section>
+                <section><h4>Expected output</h4><p>A working interface with interactive buttons or controls.</p></section>
+                <section><h4>Assessment</h4><p>Check whether each interactive element produces the intended response.</p></section>
+                <section><h4>Extension</h4><p>Add a confirmation message or a back button to improve navigation.</p></section>
+              </div>
+            </details>
+
+            <details class="lesson-card glass-panel rounded-2xl overflow-hidden">
+              <summary class="p-5 flex items-center gap-4">
+                <span class="number-bubble">12</span>
+                <span class="flex-1">
+                  <span class="block text-white font-bold">Building a Simple Quiz or Learning App</span>
+                  <span class="block text-gray-500 text-xs mt-1">Combining screens, questions and program logic</span>
+                </span>
+                <i class="fa-solid fa-chevron-down lesson-chevron text-gray-500"></i>
+              </summary>
+              <div class="lesson-content p-5 sm:p-6 space-y-4">
+                <section><h4>Learning objective</h4><p>Combine interface elements, variables, conditions and events to create a simple educational application.</p></section>
+                <section><h4>Key concepts</h4><ul><li>Questions and answer choices.</li><li>Checking responses.</li><li>Score variables.</li><li>Feedback and results screens.</li></ul></section>
+                <section><h4>Materials</h4><p>Computers, coding platform, app wireframes and teacher-prepared sample questions.</p></section>
+                <section><h4>Teacher preparation</h4><p>Prepare a simple quiz example with a small number of questions and clear answer choices.</p></section>
+                <section><h4>Teacher demonstration</h4><p>Show how an answer is checked, how a score is updated and how feedback is displayed. Explain how the interface and program logic work together.</p></section>
+                <section><h4>Student activity</h4><p>Students create a short quiz or learning activity with questions, answer choices and a results message.</p></section>
+                <section><h4>Expected output</h4><p>A basic working educational app or quiz prototype.</p></section>
+                <section><h4>Assessment</h4><p>Test whether the app responds correctly to different answers and displays the correct feedback.</p></section>
+                <section><h4>Extension</h4><p>Add more questions, a score summary or a restart option.</p></section>
+              </div>
+            </details>
+          </div>
+
+          <!-- WEEK 7 -->
+          <div class="space-y-4">
+            <p class="week-label">Week 7 · Data, testing and improvement</p>
+
+            <details class="lesson-card glass-panel rounded-2xl overflow-hidden">
+              <summary class="p-5 flex items-center gap-4">
+                <span class="number-bubble">13</span>
+                <span class="flex-1">
+                  <span class="block text-white font-bold">Working with Lists and Collections of Information</span>
+                  <span class="block text-gray-500 text-xs mt-1">Organising related information in a program</span>
+                </span>
+                <i class="fa-solid fa-chevron-down lesson-chevron text-gray-500"></i>
+              </summary>
+              <div class="lesson-content p-5 sm:p-6 space-y-4">
+                <section><h4>Learning objective</h4><p>Understand how a list or collection can store related items and support more organised programs.</p></section>
+                <section><h4>Key concepts</h4><ul><li>Lists and collections.</li><li>Adding and removing items.</li><li>Reading items from a list.</li><li>Organising information.</li></ul></section>
+                <section><h4>Materials</h4><p>Computers, approved coding platform, item cards and sample data.</p></section>
+                <section><h4>Teacher preparation</h4><p>Prepare a simple list example, such as a collection of quiz questions, classroom resources or favourite books using fictional sample entries.</p></section>
+                <section><h4>Teacher demonstration</h4><p>Show how related information can be stored in a list and accessed one item at a time. Explain that lists help manage groups of related values.</p></section>
+                <section><h4>Student activity</h4><p>Students create a small list and build a program that displays or uses its items.</p></section>
+                <section><h4>Expected output</h4><p>A small program that stores and uses a collection of information.</p></section>
+                <section><h4>Assessment</h4><p>Students explain what their list contains and demonstrate adding or retrieving an item.</p></section>
+                <section><h4>Extension</h4><p>Use a list to store several quiz questions or items in a simple game.</p></section>
+              </div>
+            </details>
+
+            <details class="lesson-card glass-panel rounded-2xl overflow-hidden">
+              <summary class="p-5 flex items-center gap-4">
+                <span class="number-bubble">14</span>
+                <span class="flex-1">
+                  <span class="block text-white font-bold">Testing, Debugging and Improving User Experience</span>
+                  <span class="block text-gray-500 text-xs mt-1">Making a project more reliable and easier to use</span>
+                </span>
+                <i class="fa-solid fa-chevron-down lesson-chevron text-gray-500"></i>
+              </summary>
+              <div class="lesson-content p-5 sm:p-6 space-y-4">
+                <section><h4>Learning objective</h4><p>Test a project systematically, identify problems and improve both its functionality and usability.</p></section>
+                <section><h4>Key concepts</h4><ul><li>Testing expected and unexpected actions.</li><li>Finding logic and interface problems.</li><li>Recording bugs.</li><li>Improving clarity and accessibility.</li></ul></section>
+                <section><h4>Materials</h4><p>Student projects, testing checklist and peer review sheets.</p></section>
+                <section><h4>Teacher preparation</h4><p>Prepare a testing checklist covering buttons, navigation, messages, scores and restart behaviour.</p></section>
+                <section><h4>Teacher demonstration</h4><p>Model how to test a project using different user actions. Demonstrate how to record a problem, make a change and test again.</p></section>
+                <section><h4>Student activity</h4><p>Students test their own projects and exchange projects with a partner for feedback. They identify at least one improvement.</p></section>
+                <section><h4>Expected output</h4><p>A tested project with at least one documented improvement.</p></section>
+                <section><h4>Assessment</h4><p>Evaluate whether students can describe a problem, explain their change and demonstrate the improved result.</p></section>
+                <section><h4>Extension</h4><p>Ask students to test their project with a new user who has not seen it before.</p></section>
+              </div>
+            </details>
+          </div>
+
+          <!-- WEEK 8 -->
+          <div class="space-y-4">
+            <p class="week-label">Week 8 · Project planning and development</p>
+
+            <details class="lesson-card glass-panel rounded-2xl overflow-hidden">
+              <summary class="p-5 flex items-center gap-4">
+                <span class="number-bubble">15</span>
+                <span class="flex-1">
+                  <span class="block text-white font-bold">Planning the Final App Project</span>
+                  <span class="block text-gray-500 text-xs mt-1">Turning an idea into a development plan</span>
+                </span>
+                <i class="fa-solid fa-chevron-down lesson-chevron text-gray-500"></i>
+              </summary>
+              <div class="lesson-content p-5 sm:p-6 space-y-4">
+                <section><h4>Learning objective</h4><p>Choose a suitable app idea and prepare a clear plan for developing it.</p></section>
+                <section><h4>Key concepts</h4><ul><li>Identifying a user need.</li><li>Defining the purpose of an app.</li><li>Planning features and screens.</li><li>Breaking work into manageable tasks.</li></ul></section>
+                <section><h4>Materials</h4><p>Project planning template, paper, pencils and computers.</p></section>
+                <section><h4>Teacher preparation</h4><p>Prepare a list of safe, age-appropriate project ideas, such as a quiz app, recycling guide, reading tracker or classroom helper.</p></section>
+                <section><h4>Teacher demonstration</h4><p>Model how to define a problem, identify a user, select a few useful features and sketch a basic screen layout.</p></section>
+                <section><h4>Student activity</h4><p>Students select an idea individually or in small teams and prepare a project plan with a purpose, features, screen sketches and task list.</p></section>
+                <section><h4>Expected output</h4><p>A project proposal and simple interface plan.</p></section>
+                <section><h4>Assessment</h4><p>Check that the project has a clear purpose and achievable features for the available time and equipment.</p></section>
+                <section><h4>Extension</h4><p>Students identify one feature they could add if they had more development time.</p></section>
+              </div>
+            </details>
+
+            <details class="lesson-card glass-panel rounded-2xl overflow-hidden">
+              <summary class="p-5 flex items-center gap-4">
+                <span class="number-bubble">16</span>
+                <span class="flex-1">
+                  <span class="block text-white font-bold">Developing the Final App Project</span>
+                  <span class="block text-gray-500 text-xs mt-1">Building the main features and interactions</span>
+                </span>
+                <i class="fa-solid fa-chevron-down lesson-chevron text-gray-500"></i>
+              </summary>
+              <div class="lesson-content p-5 sm:p-6 space-y-4">
+                <section><h4>Learning objective</h4><p>Begin implementing the planned project by creating its main screens, controls and program logic.</p></section>
+                <section><h4>Key concepts</h4><ul><li>Implementing planned features.</li><li>Organising code and screens.</li><li>Variables and events.</li><li>Managing development time.</li></ul></section>
+                <section><h4>Materials</h4><p>Computers or tablets, approved coding platform and project plans.</p></section>
+                <section><h4>Teacher preparation</h4><p>Ensure students can access the selected platform. Prepare a basic working example and a checklist of minimum project features.</p></section>
+                <section><h4>Teacher demonstration</h4><p>Demonstrate how to begin with the most important feature rather than trying to build every feature at once. Model testing after each major change.</p></section>
+                <section><h4>Student activity</h4><p>Students build the first working version of their app. The teacher supports debugging and helps students keep the project within scope.</p></section>
+                <section><h4>Expected output</h4><p>A first working version of the student's app project.</p></section>
+                <section><h4>Assessment</h4><p>Check progress against the project plan and confirm that the main interaction works.</p></section>
+                <section><h4>Extension</h4><p>Students add a secondary feature or improve the interface design.</p></section>
+              </div>
+            </details>
+          </div>
+
+          <!-- WEEK 9 -->
+          <div class="space-y-4">
+            <p class="week-label">Week 9 · Showcase and reflection</p>
+
+            <details class="lesson-card glass-panel rounded-2xl overflow-hidden">
+              <summary class="p-5 flex items-center gap-4">
+                <span class="number-bubble">17</span>
+                <span class="flex-1">
+                  <span class="block text-white font-bold">Final Testing and Project Refinement</span>
+                  <span class="block text-gray-500 text-xs mt-1">Preparing a reliable project for presentation</span>
+                </span>
+                <i class="fa-solid fa-chevron-down lesson-chevron text-gray-500"></i>
+              </summary>
+              <div class="lesson-content p-5 sm:p-6 space-y-4">
+                <section><h4>Learning objective</h4><p>Complete the main project features, test the application and prepare a clear demonstration.</p></section>
+                <section><h4>Key concepts</h4><ul><li>Final debugging.</li><li>Interface consistency.</li><li>Testing different user actions.</li><li>Project documentation and presentation.</li></ul></section>
+                <section><h4>Materials</h4><p>Student projects, testing checklist, presentation notes and projector.</p></section>
+                <section><h4>Teacher preparation</h4><p>Prepare a simple project review checklist and organise a presentation order for the next lesson.</p></section>
+                <section><h4>Teacher demonstration</h4><p>Show how to conduct a final test from the user's point of view, including opening the project, using its features and restarting it.</p></section>
+                <section><h4>Student activity</h4><p>Students complete final improvements, prepare a short explanation of their app and practise demonstrating its main features.</p></section>
+                <section><h4>Expected output</h4><p>A completed app-style project ready for presentation.</p></section>
+                <section><h4>Assessment</h4><p>Review functionality, project completeness, code organisation and ability to explain the design.</p></section>
+                <section><h4>Extension</h4><p>Students prepare a one-page project poster explaining the problem their app addresses.</p></section>
+              </div>
+            </details>
+
+            <details class="lesson-card glass-panel rounded-2xl overflow-hidden">
+              <summary class="p-5 flex items-center gap-4">
+                <span class="number-bubble">18</span>
+                <span class="flex-1">
+                  <span class="block text-white font-bold">Young App Creators Showcase</span>
+                  <span class="block text-gray-500 text-xs mt-1">Presenting projects and reflecting on learning</span>
+                </span>
+                <i class="fa-solid fa-chevron-down lesson-chevron text-gray-500"></i>
+              </summary>
+              <div class="lesson-content p-5 sm:p-6 space-y-4">
+                <section><h4>Learning objective</h4><p>Present a completed project, explain its main programming ideas and reflect on the development process.</p></section>
+                <section><h4>Key concepts</h4><ul><li>Explaining a digital product.</li><li>Demonstrating features.</li><li>Giving and receiving constructive feedback.</li><li>Reflecting on coding skills and next steps.</li></ul></section>
+                <section><h4>Materials</h4><p>Student projects, presentation screen, peer feedback sheets and certificates or achievement records if provided by the school.</p></section>
+                <section><h4>Teacher preparation</h4><p>Arrange a classroom showcase. Ensure projects can be demonstrated safely without exposing private student information or publishing work without permission.</p></section>
+                <section><h4>Teacher demonstration</h4><p>Model a short project presentation covering the idea, intended user, main features, programming concepts and one challenge overcome.</p></section>
+                <section><h4>Student activity</h4><p>Students demonstrate their apps, explain how they work and share one improvement they would make in the future.</p></section>
+                <section><h4>Expected output</h4><p>A presented app-style project and a short reflection on learning.</p></section>
+                <section><h4>Assessment</h4><p>Use the module assessment criteria to evaluate programming, functionality, design, problem-solving and presentation.</p></section>
+                <section><h4>Extension</h4><p>Invite students to propose a new feature or explain how their app could be developed further in a future project.</p></section>
+              </div>
+            </details>
+          </div>
+
+          <!-- CLASS STRUCTURE -->
+          <div class="glass-panel rounded-2xl p-6 sm:p-8">
+            <h2 class="text-xl font-bold text-white mb-4">Suggested lesson structure</h2>
+            <p class="text-gray-400 text-sm leading-relaxed mb-5">
+              Each lesson can be adapted to the school's timetable. The following is a suggested 50-minute structure.
+            </p>
+
+            <div class="space-y-3">
+              <div class="flex justify-between gap-4 text-sm"><span class="text-gray-300">Warm-up and recap</span><span class="text-cyan-300 font-semibold">5 min</span></div>
+              <div class="h-2 rounded-full bg-gray-800 overflow-hidden"><div class="h-full bg-cyan-400 rounded-full" style="width:10%"></div></div>
+
+              <div class="flex justify-between gap-4 text-sm"><span class="text-gray-300">Introduce the concept</span><span class="text-cyan-300 font-semibold">8 min</span></div>
+              <div class="h-2 rounded-full bg-gray-800 overflow-hidden"><div class="h-full bg-cyan-400 rounded-full" style="width:16%"></div></div>
+
+              <div class="flex justify-between gap-4 text-sm"><span class="text-gray-300">Teacher demonstration</span><span class="text-cyan-300 font-semibold">12 min</span></div>
+              <div class="h-2 rounded-full bg-gray-800 overflow-hidden"><div class="h-full bg-indigo-400 rounded-full" style="width:24%"></div></div>
+
+              <div class="flex justify-between gap-4 text-sm"><span class="text-gray-300">Guided student activity</span><span class="text-cyan-300 font-semibold">15 min</span></div>
+              <div class="h-2 rounded-full bg-gray-800 overflow-hidden"><div class="h-full bg-purple-400 rounded-full" style="width:30%"></div></div>
+
+              <div class="flex justify-between gap-4 text-sm"><span class="text-gray-300">Reflection and assessment</span><span class="text-cyan-300 font-semibold">5 min</span></div>
+              <div class="h-2 rounded-full bg-gray-800 overflow-hidden"><div class="h-full bg-indigo-400 rounded-full" style="width:10%"></div></div>
+
+              <div class="flex justify-between gap-4 text-sm"><span class="text-gray-300">Sharing and close</span><span class="text-cyan-300 font-semibold">5 min</span></div>
+              <div class="h-2 rounded-full bg-gray-800 overflow-hidden"><div class="h-full bg-purple-400 rounded-full" style="width:10%"></div></div>
+            </div>
+          </div>
+
+          <!-- ASSESSMENT -->
+          <div class="glass-panel rounded-2xl p-6 sm:p-8">
+            <h2 class="text-xl font-bold text-white mb-5">Assessment framework</h2>
+            <p class="text-gray-400 text-sm mb-5">Teachers can use the following areas to review student progress throughout the module.</p>
+
+            <div class="space-y-4">
+              <div>
+                <div class="flex justify-between text-sm mb-2"><span class="text-white font-semibold">Programming concepts</span><span class="text-gray-500">Understanding</span></div>
+                <p class="text-gray-400 text-sm">Uses sequence, conditions, loops, variables and functions appropriately.</p>
+              </div>
+              <div class="border-t border-gray-800 pt-4">
+                <div class="flex justify-between text-sm mb-2"><span class="text-white font-semibold">Project functionality</span><span class="text-gray-500">Application</span></div>
+                <p class="text-gray-400 text-sm">Creates working interactions and demonstrates the main project features.</p>
+              </div>
+              <div class="border-t border-gray-800 pt-4">
+                <div class="flex justify-between text-sm mb-2"><span class="text-white font-semibold">Problem-solving</span><span class="text-gray-500">Process</span></div>
+                <p class="text-gray-400 text-sm">Tests, identifies errors and makes meaningful improvements.</p>
+              </div>
+              <div class="border-t border-gray-800 pt-4">
+                <div class="flex justify-between text-sm mb-2"><span class="text-white font-semibold">Interface and design</span><span class="text-gray-500">Creativity</span></div>
+                <p class="text-gray-400 text-sm">Creates a clear, understandable interface that supports the intended user.</p>
+              </div>
+              <div class="border-t border-gray-800 pt-4">
+                <div class="flex justify-between text-sm mb-2"><span class="text-white font-semibold">Communication</span><span class="text-gray-500">Presentation</span></div>
+                <p class="text-gray-400 text-sm">Explains the project, demonstrates its features and reflects on learning.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- COMPLETION -->
+          <div class="glass-panel rounded-2xl p-6 sm:p-8 border border-cyan-500/20">
+            <h2 class="text-xl font-bold text-white mb-4">Module completion criteria</h2>
+            <p class="text-gray-400 text-sm mb-4">By the end of this module, students should be able to:</p>
+            <ul class="space-y-3 text-sm text-gray-300">
+              <li class="flex gap-3"><i class="fa-solid fa-circle-check text-cyan-400 mt-1"></i>Explain the purpose of variables, functions and events.</li>
+              <li class="flex gap-3"><i class="fa-solid fa-circle-check text-cyan-400 mt-1"></i>Build a structured program using appropriate logic.</li>
+              <li class="flex gap-3"><i class="fa-solid fa-circle-check text-cyan-400 mt-1"></i>Design a basic interface with meaningful user interactions.</li>
+              <li class="flex gap-3"><i class="fa-solid fa-circle-check text-cyan-400 mt-1"></i>Develop and test a simple app-style project.</li>
+              <li class="flex gap-3"><i class="fa-solid fa-circle-check text-cyan-400 mt-1"></i>Present their work and explain how it was created.</li>
+            </ul>
+          </div>
+
+        </div>
+
+        <!-- SIDEBAR -->
         <aside class="space-y-6">
-          <div class="glass-panel rounded-2xl p-6"><h3 class="text-sm font-semibold text-gray-400 uppercase tracking-wide mb-3">Programme year</h3><p class="text-white font-bold text-lg">Year 2</p><p class="text-gray-400 text-sm mt-1">Invent, Innovate & Build</p></div>
-          <div class="glass-panel rounded-2xl p-6"><h3 class="text-sm font-semibold text-gray-400 uppercase tracking-wide mb-3">Tools & materials</h3><p class="text-gray-300 text-sm leading-relaxed">Coding platforms suitable for schools, PCs / tablets</p></div>
-          <div class="glass-panel rounded-2xl p-6 border border-cyan-500/20"><h3 class="text-sm font-semibold text-cyan-400 mb-2">For schools</h3><p class="text-gray-400 text-sm mb-4">Bring this module to your campus as part of our two-year school programme.</p><a href="../programs/robotics-training-with-school-partnerships.html" class="inline-flex items-center gap-2 text-sm font-semibold text-cyan-300 hover:text-cyan-200">School partnerships <i class="fa-solid fa-arrow-right"></i></a></div>
+
+          <div class="glass-panel rounded-2xl p-6">
+            <h3 class="text-sm font-semibold text-gray-400 uppercase tracking-wide mb-3">Programme year</h3>
+            <p class="text-white font-bold text-lg">Year 2</p>
+            <p class="text-gray-400 text-sm mt-1">Invent, Innovate & Build</p>
+            <div class="mt-4 pt-4 border-t border-gray-800">
+              <p class="text-xs text-gray-500">Module 6 of 8</p>
+              <div class="flex gap-1 mt-2">
+                <span class="h-1.5 flex-1 rounded bg-cyan-400"></span>
+                <span class="h-1.5 flex-1 rounded bg-cyan-400"></span>
+                <span class="h-1.5 flex-1 rounded bg-cyan-400"></span>
+                <span class="h-1.5 flex-1 rounded bg-cyan-400"></span>
+                <span class="h-1.5 flex-1 rounded bg-cyan-400"></span>
+                <span class="h-1.5 flex-1 rounded bg-cyan-400"></span>
+                <span class="h-1.5 flex-1 rounded bg-gray-700"></span>
+                <span class="h-1.5 flex-1 rounded bg-gray-700"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-panel rounded-2xl p-6">
+            <h3 class="text-sm font-semibold text-gray-400 uppercase tracking-wide mb-4">Module at a glance</h3>
+            <div class="space-y-4">
+              <div class="flex items-center gap-3">
+                <i class="fa-regular fa-calendar text-cyan-400 w-5"></i>
+                <div><p class="text-white text-sm font-semibold">9 weeks</p><p class="text-gray-500 text-xs">Teaching duration</p></div>
+              </div>
+              <div class="flex items-center gap-3">
+                <i class="fa-solid fa-book-open text-cyan-400 w-5"></i>
+                <div><p class="text-white text-sm font-semibold">18 lessons</p><p class="text-gray-500 text-xs">Two lessons each week</p></div>
+              </div>
+              <div class="flex items-center gap-3">
+                <i class="fa-regular fa-clock text-cyan-400 w-5"></i>
+                <div><p class="text-white text-sm font-semibold">45–60 minutes</p><p class="text-gray-500 text-xs">Per lesson</p></div>
+              </div>
+              <div class="flex items-center gap-3">
+                <i class="fa-solid fa-child-reaching text-cyan-400 w-5"></i>
+                <div><p class="text-white text-sm font-semibold">Ages 8–12</p><p class="text-gray-500 text-xs">School learners</p></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-panel rounded-2xl p-6">
+            <h3 class="text-sm font-semibold text-gray-400 uppercase tracking-wide mb-3">Tools & materials</h3>
+            <ul class="space-y-3 text-gray-300 text-sm">
+              <li class="flex gap-2"><i class="fa-solid fa-laptop text-cyan-400 mt-1"></i>Computers or tablets</li>
+              <li class="flex gap-2"><i class="fa-solid fa-code text-cyan-400 mt-1"></i>mBlock and suitable coding platforms</li>
+              <li class="flex gap-2"><i class="fa-solid fa-display text-cyan-400 mt-1"></i>Projector or shared display</li>
+              <li class="flex gap-2"><i class="fa-solid fa-pen-ruler text-cyan-400 mt-1"></i>Paper and interface planning sheets</li>
+              <li class="flex gap-2"><i class="fa-solid fa-clipboard-check text-cyan-400 mt-1"></i>Testing and assessment checklists</li>
+            </ul>
+            <p class="text-gray-500 text-xs mt-4 leading-relaxed">Use school-approved platforms. No public app publishing or personal student accounts are required for this module.</p>
+          </div>
+
+          <div class="glass-panel rounded-2xl p-6">
+            <h3 class="text-sm font-semibold text-gray-400 uppercase tracking-wide mb-3">Teaching approach</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">
+              Begin with block-based coding experience from earlier modules. Introduce text coding gradually where appropriate. Platform choice should reflect school device availability, student readiness and school policies.
+            </p>
+          </div>
+
+          <div class="glass-panel rounded-2xl p-6 border border-cyan-500/20">
+            <h3 class="text-sm font-semibold text-cyan-400 mb-2">For schools</h3>
+            <p class="text-gray-400 text-sm mb-4 leading-relaxed">
+              Bring the two-year AI & Robotics Club school programme to your campus. AIR Club trains educators and provides curriculum resources for school-led delivery.
+            </p>
+            <a href="../programs/robotics-training-with-school-partnerships.html" class="inline-flex items-center gap-2 text-sm font-semibold text-cyan-300 hover:text-cyan-200">
+              School partnerships <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+
+          <div class="glass-panel rounded-2xl p-6">
+            <h3 class="text-sm font-semibold text-gray-400 uppercase tracking-wide mb-3">Next learning step</h3>
+            <p class="text-white font-semibold mb-2">Module 7: Smart Robotics & Automation</p>
+            <p class="text-gray-400 text-sm leading-relaxed">
+              Students will apply their coding knowledge to connected devices, sensors, robotic behaviours and automated systems.
+            </p>
+          </div>
+
         </aside>
       </div>
-    </section>
-    <section class="py-8 border-t border-gray-800/80">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
-        <a href="module-5-artificial-intelligence.html" class="text-sm text-gray-400 hover:text-cyan-300"><i class="fa-solid fa-arrow-left mr-1"></i> Module 5</a>
-        <a href="index.html" class="text-sm text-gray-500 hover:text-gray-300">All modules</a>
-        <a href="module-7-smart-robotics.html" class="text-sm text-gray-400 hover:text-cyan-300">Module 7 <i class="fa-solid fa-arrow-right ml-1"></i></a>
-      </div>
-    </section>
-  </main>
-  <div id="site-prefooter"></div>
-  <div id="site-footer"></div>
-  <script src="../header.js"></script>
-  <script src="../prefooter.js"></script>
-  <script src="../footer.js"></script>
+    </div>
+  </section>
+
+  <!-- MODULE NAVIGATION -->
+  <section class="py-8 border-t border-gray-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center gap-4">
+      <a href="module-5-artificial-intelligence.html" class="text-sm text-gray-400 hover:text-cyan-300">
+        <i class="fa-solid fa-arrow-left mr-1"></i> Module 5
+      </a>
+      <a href="index.html" class="text-sm text-gray-500 hover:text-gray-300">All modules</a>
+      <a href="module-7-smart-robotics.html" class="text-sm text-gray-400 hover:text-cyan-300">
+        Module 7 <i class="fa-solid fa-arrow-right ml-1"></i>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<div id="site-prefooter"></div>
+<div id="site-footer"></div>
+
+<script src="../header.js"></script>
+<script src="../prefooter.js"></script>
+<script src="../footer.js"></script>
+
 </body>
 </html>
+```
