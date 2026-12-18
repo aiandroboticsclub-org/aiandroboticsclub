@@ -1,82 +1,929 @@
+```html
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth h-full">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Artificial Intelligence | School Programme Year 2 | AI & Robotics Club</title>
-  <meta name="description" content="Artificial Intelligence — Year 2 school programme module. Age-appropriate AI concepts, experiments and responsible use.">
+  <meta name="description" content="Year 2 Artificial Intelligence module for ages 8–12. Explore AI, machine learning concepts, pattern recognition, image and language systems, and responsible AI through 18 practical lessons.">
   <link rel="canonical" href="https://aiandroboticsclub.com/school-programme/module-5-artificial-intelligence.html">
+  <meta property="og:title" content="Module 5: Artificial Intelligence | AI & Robotics Club">
+  <meta property="og:description" content="An age-appropriate introduction to AI, machine learning, pattern recognition and responsible technology.">
+  <meta property="og:url" content="https://aiandroboticsclub.com/school-programme/module-5-artificial-intelligence.html">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://aiandroboticsclub.com/images/airlogo.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Module 5: Artificial Intelligence">
+  <meta name="twitter:description" content="Discover how AI recognises patterns, works with images and language, and why responsible use matters.">
   <link rel="icon" type="image/webp" href="../images/airlogo.webp">
   <link rel="stylesheet" href="../style.css">
+
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>tailwind.config={darkMode:'class',theme:{extend:{colors:{brand:{cyan:'#00F0FF',indigo:'#6366F1',purple:'#A855F7',dark:'#060913',card:'#0F172A'}},fontFamily:{sans:['Inter','sans-serif']}}}}</script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              cyan: '#00F0FF',
+              indigo: '#6366F1',
+              purple: '#A855F7',
+              dark: '#060913',
+              card: '#0F172A'
+            }
+          },
+          fontFamily: { sans: ['Inter', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <style>body.bg-grid-pattern{font-family:'Inter',sans-serif;background-color:#060913;color:#F3F4F6;overflow-x:hidden}.glass-panel{background:rgba(15,23,42,.65);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.08)}.gradient-text{background:linear-gradient(135deg,#00F0FF 0%,#A855F7 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}.bg-grid-pattern{background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);background-size:32px 32px}</style>
+
+  <style>
+    body.bg-grid-pattern {
+      font-family: 'Inter', sans-serif;
+      background-color: #060913;
+      color: #F3F4F6;
+      overflow-x: hidden;
+    }
+    .glass-panel {
+      background: rgba(15,23,42,.68);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,.08);
+    }
+    .gradient-text {
+      background: linear-gradient(135deg,#00F0FF 0%,#A855F7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .bg-grid-pattern {
+      background-image: radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);
+      background-size: 32px 32px;
+    }
+    .lesson-card {
+      background: rgba(15,23,42,.72);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 1rem;
+      overflow: hidden;
+      transition: border-color .2s ease, transform .2s ease;
+    }
+    .lesson-card:hover {
+      border-color: rgba(168,85,247,.4);
+      transform: translateY(-2px);
+    }
+    .lesson-card summary {
+      cursor: pointer;
+      list-style: none;
+    }
+    .lesson-card summary::-webkit-details-marker { display: none; }
+    .lesson-card summary .chevron { transition: transform .2s ease; }
+    .lesson-card[open] summary .chevron { transform: rotate(180deg); }
+    .lesson-content { border-top: 1px solid rgba(255,255,255,.08); }
+    .lesson-content h4 {
+      color: #c4b5fd;
+      font-size: .82rem;
+      font-weight: 700;
+      margin: 1rem 0 .35rem;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+    .lesson-content p, .lesson-content li {
+      color: #cbd5e1;
+      font-size: .88rem;
+      line-height: 1.7;
+    }
+    .lesson-content ul { padding-left: 1.15rem; list-style: disc; }
+    .lesson-content li { margin: .2rem 0; }
+    .week-label {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      color: #c4b5fd;
+      font-size: .75rem;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    .stat-card {
+      background: rgba(15,23,42,.7);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: .9rem;
+      padding: .85rem 1rem;
+    }
+    .section-anchor { scroll-margin-top: 100px; }
+  </style>
 </head>
-<body class="bg-grid-pattern min-h-screen flex flex-col selection:bg-cyan-500 selection:text-black">
+
+<body class="bg-grid-pattern min-h-screen flex flex-col selection:bg-purple-500 selection:text-black">
   <div id="site-header"></div>
+
   <main class="flex-grow">
-    <section class="relative py-12 lg:py-16 border-b border-gray-800/80">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- HERO -->
+    <section class="relative py-12 lg:py-16 border-b border-gray-800/80 overflow-hidden">
+      <div class="absolute -top-24 right-0 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+
         <nav class="flex flex-wrap gap-2 mb-8" aria-label="Module navigation">
           <a href="module-1-digital-explorers.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M1</a>
           <a href="module-2-creative-coding-mblock.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M2</a>
           <a href="module-3-engineering-3d-design.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M3</a>
           <a href="module-4-robotics-electronics.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M4</a>
-          <a href="module-5-artificial-intelligence.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-cyan-400 text-cyan-300 bg-cyan-500/10">M5</a>
+          <a href="module-5-artificial-intelligence.html" aria-current="page" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-purple-400 text-purple-300 bg-purple-500/10">M5</a>
           <a href="module-6-advanced-coding-apps.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M6</a>
           <a href="module-7-smart-robotics.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M7</a>
           <a href="module-8-young-innovators.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M8</a>
         </nav>
-        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-panel border border-purple-500/30 text-purple-400 text-xs sm:text-sm font-semibold mb-5"><i class="fa-solid fa-brain"></i> Year 2 · Module 5 · Invent, Innovate & Build</div>
-        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white mb-4 leading-tight">Module 5: <span class="gradient-text">Artificial Intelligence</span></h1>
-        <p class="text-gray-400 text-base sm:text-lg leading-relaxed max-w-3xl">An age-appropriate introduction to AI concepts—pattern recognition, machine learning ideas, ethical use and practical experiments with vision and language tools.</p>
-      </div>
-    </section>
-    <section class="py-12 lg:py-16">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <div class="lg:col-span-2 space-y-8">
-          <div class="glass-panel rounded-2xl p-6 sm:p-8">
-            <h2 class="text-xl font-bold text-white mb-4">Learning outcomes</h2>
-            <ul class="space-y-3 text-gray-300 text-sm sm:text-base">
-              <li class="flex gap-3"><i class="fa-solid fa-check text-cyan-400 mt-1"></i><span>Explain AI in simple, accurate terms</span></li>
-              <li class="flex gap-3"><i class="fa-solid fa-check text-cyan-400 mt-1"></i><span>Explore pattern recognition and classification activities</span></li>
-              <li class="flex gap-3"><i class="fa-solid fa-check text-cyan-400 mt-1"></i><span>Use beginner-friendly AI tools for projects</span></li>
-              <li class="flex gap-3"><i class="fa-solid fa-check text-cyan-400 mt-1"></i><span>Discuss fairness, privacy and responsible AI use</span></li>
-            </ul>
+
+        <div class="grid lg:grid-cols-2 gap-10 items-center">
+          <div>
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-panel border border-purple-500/30 text-purple-300 text-xs sm:text-sm font-semibold mb-5">
+              <i class="fa-solid fa-brain"></i>
+              Year 2 · Module 5 · Invent, Innovate & Build
+            </div>
+
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white mb-5 leading-tight">
+              Module 5:
+              <span class="gradient-text">Artificial Intelligence</span>
+            </h1>
+
+            <p class="text-gray-400 text-base sm:text-lg leading-relaxed mb-7">
+              Discover how computers can recognise patterns, work with images and language, and make predictions. Students explore beginner-friendly AI experiments while learning to question results, protect privacy and use AI responsibly.
+            </p>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-7">
+              <div class="stat-card">
+                <div class="text-purple-400 text-lg mb-1"><i class="fa-solid fa-child"></i></div>
+                <div class="text-white font-bold text-sm">Ages 8–12</div>
+                <div class="text-gray-500 text-xs">Learners</div>
+              </div>
+              <div class="stat-card">
+                <div class="text-purple-400 text-lg mb-1"><i class="fa-regular fa-calendar"></i></div>
+                <div class="text-white font-bold text-sm">9 Weeks</div>
+                <div class="text-gray-500 text-xs">Duration</div>
+              </div>
+              <div class="stat-card">
+                <div class="text-purple-400 text-lg mb-1"><i class="fa-solid fa-book-open"></i></div>
+                <div class="text-white font-bold text-sm">18 Lessons</div>
+                <div class="text-gray-500 text-xs">2 per week</div>
+              </div>
+              <div class="stat-card">
+                <div class="text-purple-400 text-lg mb-1"><i class="fa-regular fa-clock"></i></div>
+                <div class="text-white font-bold text-sm">45–60 min</div>
+                <div class="text-gray-500 text-xs">Per lesson</div>
+              </div>
+            </div>
+
+            <p class="text-gray-500 text-sm">
+              <i class="fa-solid fa-graduation-cap text-purple-400 mr-2"></i>
+              Year 2: Invent, Innovate & Build
+            </p>
           </div>
-          <div class="glass-panel rounded-2xl p-6 sm:p-8">
-            <h2 class="text-xl font-bold text-white mb-4">Topics covered</h2>
-            <div class="flex flex-wrap gap-2">
-              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-cyan-950/50 border border-cyan-800/40 text-cyan-300">What is AI?</span>
-              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-cyan-950/50 border border-cyan-800/40 text-cyan-300">Perception & patterns</span>
-              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-cyan-950/50 border border-cyan-800/40 text-cyan-300">Hands-on AI experiments</span>
-              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-cyan-950/50 border border-cyan-800/40 text-cyan-300">Ethics & safety</span>
+
+          <div class="relative">
+            <div class="absolute -inset-3 bg-gradient-to-r from-purple-500/20 to-cyan-500/20 rounded-3xl blur-xl"></div>
+            <div class="relative rounded-2xl overflow-hidden border border-white/10 shadow-2xl">
+              <img src="../images/42.webp"
+                   alt="Artificial intelligence learning and classroom technology"
+                   class="w-full aspect-[4/3] object-cover"
+                   loading="eager">
+              <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+              <div class="absolute bottom-0 left-0 p-5">
+                <p class="text-white font-bold text-lg">Explore the world of AI</p>
+                <p class="text-gray-300 text-sm">Observe · Experiment · Question · Create</p>
+              </div>
             </div>
           </div>
         </div>
-        <aside class="space-y-6">
-          <div class="glass-panel rounded-2xl p-6"><h3 class="text-sm font-semibold text-gray-400 uppercase tracking-wide mb-3">Programme year</h3><p class="text-white font-bold text-lg">Year 2</p><p class="text-gray-400 text-sm mt-1">Invent, Innovate & Build</p></div>
-          <div class="glass-panel rounded-2xl p-6"><h3 class="text-sm font-semibold text-gray-400 uppercase tracking-wide mb-3">Tools & materials</h3><p class="text-gray-300 text-sm leading-relaxed">AI education platforms, classroom devices</p></div>
-          <div class="glass-panel rounded-2xl p-6 border border-cyan-500/20"><h3 class="text-sm font-semibold text-cyan-400 mb-2">For schools</h3><p class="text-gray-400 text-sm mb-4">Bring this module to your campus as part of our two-year school programme.</p><a href="../programs/robotics-training-with-school-partnerships.html" class="inline-flex items-center gap-2 text-sm font-semibold text-cyan-300 hover:text-cyan-200">School partnerships <i class="fa-solid fa-arrow-right"></i></a></div>
-        </aside>
       </div>
     </section>
+
+    <!-- DELIVERY MODEL -->
+    <section class="py-8 border-b border-gray-800/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="glass-panel rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row gap-4 items-start">
+          <div class="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-300 text-xl shrink-0">
+            <i class="fa-solid fa-school"></i>
+          </div>
+          <div>
+            <h2 class="text-white font-bold text-lg mb-2">A teacher-led introduction to AI</h2>
+            <p class="text-gray-400 text-sm leading-relaxed">
+              AI & Robotics Club provides the curriculum, learning resources and professional educator training. AIR-trained teachers deliver the lessons, while schools manage their classrooms and student groups. Online AI tools are optional learning resources and must be selected and supervised by the school. No student account or personal data submission is required by this curriculum.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OVERVIEW -->
+    <section class="py-12 lg:py-16 section-anchor" id="overview">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-3 gap-8">
+          <div class="lg:col-span-2 space-y-8">
+
+            <div class="glass-panel rounded-2xl p-6 sm:p-8">
+              <span class="week-label mb-3">Module overview</span>
+              <h2 class="text-2xl font-bold text-white mb-4">Understanding the technology behind AI</h2>
+              <p class="text-gray-400 leading-relaxed mb-4">
+                Artificial Intelligence is a field of computing in which systems perform tasks that can involve recognising patterns, making predictions, generating content or responding to information. AI systems are built by people and depend on data, instructions, models and computing resources.
+              </p>
+              <p class="text-gray-400 leading-relaxed mb-4">
+                Students begin with everyday examples and simple classroom simulations. They explore how examples can help a system recognise categories, how image and language tools produce results, and why an AI result can be incomplete, misleading or incorrect.
+              </p>
+              <p class="text-gray-400 leading-relaxed">
+                The module develops curiosity and critical thinking. Students learn that AI is a tool—not a person, an unquestionable authority or a replacement for human judgement.
+              </p>
+            </div>
+
+            <div class="glass-panel rounded-2xl p-6 sm:p-8">
+              <h2 class="text-xl font-bold text-white mb-5">Learning outcomes</h2>
+              <p class="text-gray-400 text-sm mb-5">By the end of this module, students should be able to:</p>
+              <ul class="grid sm:grid-cols-2 gap-4 text-gray-300 text-sm">
+                <li class="flex gap-3"><i class="fa-solid fa-check text-purple-400 mt-1"></i><span>Explain AI in simple, accurate language.</span></li>
+                <li class="flex gap-3"><i class="fa-solid fa-check text-purple-400 mt-1"></i><span>Identify examples of AI and distinguish them from ordinary programmed features.</span></li>
+                <li class="flex gap-3"><i class="fa-solid fa-check text-purple-400 mt-1"></i><span>Explore how examples and patterns support classification.</span></li>
+                <li class="flex gap-3"><i class="fa-solid fa-check text-purple-400 mt-1"></i><span>Describe, at an introductory level, how machine learning uses data.</span></li>
+                <li class="flex gap-3"><i class="fa-solid fa-check text-purple-400 mt-1"></i><span>Experiment with teacher-selected image, sound or language AI demonstrations.</span></li>
+                <li class="flex gap-3"><i class="fa-solid fa-check text-purple-400 mt-1"></i><span>Recognise that AI outputs can contain errors or unfair results.</span></li>
+                <li class="flex gap-3"><i class="fa-solid fa-check text-purple-400 mt-1"></i><span>Protect privacy and use AI tools responsibly.</span></li>
+                <li class="flex gap-3"><i class="fa-solid fa-check text-purple-400 mt-1"></i><span>Plan and present a small AI-themed project.</span></li>
+              </ul>
+            </div>
+
+            <div class="glass-panel rounded-2xl p-6 sm:p-8">
+              <h2 class="text-xl font-bold text-white mb-4">Topics covered</h2>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-2 rounded-full text-xs font-semibold bg-purple-950/50 border border-purple-800/40 text-purple-300">What is AI?</span>
+                <span class="px-3 py-2 rounded-full text-xs font-semibold bg-purple-950/50 border border-purple-800/40 text-purple-300">Everyday AI examples</span>
+                <span class="px-3 py-2 rounded-full text-xs font-semibold bg-purple-950/50 border border-purple-800/40 text-purple-300">Patterns and classification</span>
+                <span class="px-3 py-2 rounded-full text-xs font-semibold bg-purple-950/50 border border-purple-800/40 text-purple-300">Machine learning ideas</span>
+                <span class="px-3 py-2 rounded-full text-xs font-semibold bg-purple-950/50 border border-purple-800/40 text-purple-300">Training examples</span>
+                <span class="px-3 py-2 rounded-full text-xs font-semibold bg-purple-950/50 border border-purple-800/40 text-purple-300">Image recognition</span>
+                <span class="px-3 py-2 rounded-full text-xs font-semibold bg-purple-950/50 border border-purple-800/40 text-purple-300">Speech and language AI</span>
+                <span class="px-3 py-2 rounded-full text-xs font-semibold bg-purple-950/50 border border-purple-800/40 text-purple-300">Generative AI</span>
+                <span class="px-3 py-2 rounded-full text-xs font-semibold bg-purple-950/50 border border-purple-800/40 text-purple-300">Fairness and bias</span>
+                <span class="px-3 py-2 rounded-full text-xs font-semibold bg-purple-950/50 border border-purple-800/40 text-purple-300">Privacy and safety</span>
+              </div>
+            </div>
+
+          </div>
+
+          <aside class="space-y-6">
+            <div class="glass-panel rounded-2xl p-6">
+              <h3 class="text-sm font-semibold text-gray-400 uppercase tracking-wide mb-3">Programme year</h3>
+              <p class="text-white font-bold text-lg">Year 2</p>
+              <p class="text-gray-400 text-sm mt-1">Invent, Innovate & Build</p>
+            </div>
+
+            <div class="glass-panel rounded-2xl p-6">
+              <h3 class="text-sm font-semibold text-gray-400 uppercase tracking-wide mb-3">Tools & materials</h3>
+              <ul class="text-gray-300 text-sm space-y-2">
+                <li><i class="fa-solid fa-laptop text-purple-400 mr-2"></i>Classroom computers or tablets</li>
+                <li><i class="fa-solid fa-images text-purple-400 mr-2"></i>Teacher-prepared image cards</li>
+                <li><i class="fa-solid fa-table-list text-purple-400 mr-2"></i>Sorting and classification worksheets</li>
+                <li><i class="fa-solid fa-brain text-purple-400 mr-2"></i>Teacher-selected AI demonstrations</li>
+                <li><i class="fa-solid fa-display text-purple-400 mr-2"></i>Projector or shared display</li>
+                <li><i class="fa-solid fa-pencil text-purple-400 mr-2"></i>Paper, markers and notebooks</li>
+              </ul>
+            </div>
+
+            <div class="glass-panel rounded-2xl p-6 border border-amber-500/20">
+              <h3 class="text-sm font-semibold text-amber-300 mb-2"><i class="fa-solid fa-shield-halved mr-2"></i>AI safety and privacy</h3>
+              <p class="text-gray-400 text-sm leading-relaxed">
+                Teachers must review tools before classroom use and follow school policies and applicable age requirements. Do not ask students to enter names, contact details, passwords, personal photographs, voice recordings or other private information into AI tools.
+              </p>
+            </div>
+
+            <div class="glass-panel rounded-2xl p-6 border border-purple-500/20">
+              <h3 class="text-sm font-semibold text-purple-300 mb-2">For schools</h3>
+              <p class="text-gray-400 text-sm mb-4">Bring the two-year AI & Robotics Club school programme to your campus through educator training and curriculum support.</p>
+              <a href="../programs/robotics-training-with-school-partnerships.html" class="inline-flex items-center gap-2 text-sm font-semibold text-purple-300 hover:text-purple-200">
+                School partnerships <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEACHING APPROACH -->
+    <section class="py-12 border-y border-gray-800/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-2 gap-10 items-center">
+          <div>
+            <span class="week-label mb-3">Teaching approach</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-4">Explore AI through questions and experiments</h2>
+            <p class="text-gray-400 leading-relaxed mb-5">
+              Students should not only see what AI can do. They should investigate how it might work, what information it uses and where it can go wrong. Activities begin with familiar examples and gradually introduce more complex ideas.
+            </p>
+            <ul class="space-y-3 text-gray-300 text-sm">
+              <li class="flex gap-3"><i class="fa-solid fa-magnifying-glass text-purple-400 mt-1"></i><span><strong class="text-white">Observe:</strong> Explore familiar examples of AI in everyday life.</span></li>
+              <li class="flex gap-3"><i class="fa-solid fa-shapes text-purple-400 mt-1"></i><span><strong class="text-white">Explore:</strong> Sort examples and identify patterns.</span></li>
+              <li class="flex gap-3"><i class="fa-solid fa-flask text-purple-400 mt-1"></i><span><strong class="text-white">Experiment:</strong> Test a simple classification or AI demonstration.</span></li>
+              <li class="flex gap-3"><i class="fa-solid fa-circle-question text-purple-400 mt-1"></i><span><strong class="text-white">Question:</strong> Check results and look for errors or limitations.</span></li>
+              <li class="flex gap-3"><i class="fa-solid fa-lightbulb text-purple-400 mt-1"></i><span><strong class="text-white">Create:</strong> Design a small project that uses or explains an AI idea.</span></li>
+            </ul>
+          </div>
+          <div class="rounded-2xl overflow-hidden border border-white/10">
+            <img src="../images/43.webp"
+                 alt="Students exploring artificial intelligence concepts"
+                 class="w-full aspect-[4/3] object-cover"
+                 loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEACHER PREPARATION -->
+    <section class="py-12 lg:py-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <span class="week-label mb-3">Teacher preparation</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-4">Tools and classroom setup</h2>
+        <p class="text-gray-400 max-w-3xl mb-8">
+          The module is designed to remain useful even when internet access or AI platforms are unavailable. Teachers can use cards, printed examples, role-play and simple simulations for the core learning activities.
+        </p>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="glass-panel rounded-xl p-5">
+            <div class="text-purple-400 text-2xl mb-3"><i class="fa-solid fa-images"></i></div>
+            <h3 class="text-white font-bold mb-2">Printed examples</h3>
+            <p class="text-gray-400 text-sm">Picture cards, sorting sheets, pattern examples and teacher-prepared datasets.</p>
+          </div>
+          <div class="glass-panel rounded-xl p-5">
+            <div class="text-purple-400 text-2xl mb-3"><i class="fa-solid fa-laptop"></i></div>
+            <h3 class="text-white font-bold mb-2">Classroom devices</h3>
+            <p class="text-gray-400 text-sm">Computers or tablets for teacher-led demonstrations and approved educational activities.</p>
+          </div>
+          <div class="glass-panel rounded-xl p-5">
+            <div class="text-purple-400 text-2xl mb-3"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+            <h3 class="text-white font-bold mb-2">AI demonstrations</h3>
+            <p class="text-gray-400 text-sm">Teacher-selected image, sound or language demonstrations, subject to age and school requirements.</p>
+          </div>
+          <div class="glass-panel rounded-xl p-5">
+            <div class="text-purple-400 text-2xl mb-3"><i class="fa-solid fa-clipboard-check"></i></div>
+            <h3 class="text-white font-bold mb-2">Reflection materials</h3>
+            <p class="text-gray-400 text-sm">Observation tables, project sheets, discussion prompts and assessment checklists.</p>
+          </div>
+        </div>
+
+        <div class="mt-6 glass-panel rounded-xl p-5">
+          <p class="text-gray-400 text-sm leading-relaxed">
+            <strong class="text-white">Important:</strong> AI websites and apps change frequently. Teachers should check current age requirements, privacy policies, school permissions and suitability before using any external service. Use teacher-controlled demonstrations where possible. Never make a third-party account, paid subscription or student data upload a requirement for completing this module.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- LESSON PLAN -->
+    <section class="py-12 lg:py-16 border-t border-gray-800/80 section-anchor" id="lesson-plan">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10">
+          <div>
+            <span class="week-label mb-3">Complete teaching plan</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-3">9 weeks · 18 practical lessons</h2>
+            <p class="text-gray-400 max-w-2xl text-sm sm:text-base">
+              Each week includes two lessons. Expand a lesson to view its objectives, materials, teacher demonstration, student activity and assessment.
+            </p>
+          </div>
+          <div class="flex gap-2">
+            <button type="button" onclick="document.querySelectorAll('.lesson-card').forEach(x=>x.open=true)" class="px-4 py-2 rounded-lg border border-gray-700 text-gray-300 text-xs font-semibold hover:border-purple-500 hover:text-purple-300">Expand all</button>
+            <button type="button" onclick="document.querySelectorAll('.lesson-card').forEach(x=>x.open=false)" class="px-4 py-2 rounded-lg border border-gray-700 text-gray-300 text-xs font-semibold hover:border-purple-500 hover:text-purple-300">Collapse all</button>
+          </div>
+        </div>
+
+        <!-- WEEK 1 -->
+        <div class="mb-9">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="w-9 h-9 rounded-xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-300 font-bold text-sm">01</span>
+            <div><p class="week-label">Week 1</p><h3 class="text-white font-bold text-lg">Discovering Artificial Intelligence</h3></div>
+          </div>
+          <div class="space-y-3">
+            <details class="lesson-card">
+              <summary class="p-5 flex justify-between gap-4 items-center">
+                <div><p class="text-purple-300 text-xs font-bold mb-1">LESSON 01</p><h4 class="text-white font-bold">What Is Artificial Intelligence?</h4><p class="text-gray-500 text-xs mt-1">Introduce AI through familiar examples and simple explanations.</p></div>
+                <i class="fa-solid fa-chevron-down chevron text-gray-500"></i>
+              </summary>
+              <div class="lesson-content p-5">
+                <h4>Learning objective</h4><p>Students explain in simple terms what AI is and recognise that it is created by people to perform particular tasks.</p>
+                <h4>Key concepts</h4><p>Artificial Intelligence, computer systems, patterns, predictions and generated content.</p>
+                <h4>Materials</h4><p>Pictures of AI-related applications, board, projector and student notebooks.</p>
+                <h4>Teacher preparation and demonstration</h4><p>Prepare familiar examples such as photo organisation, voice assistants, translation systems and recommendation features. Explain that AI is used in some systems to recognise patterns, make predictions or generate outputs. Clarify that not every digital feature or automated rule is AI.</p>
+                <h4>Student activity</h4><ul><li>Discuss what students think AI means.</li><li>Examine examples and decide which may use AI.</li><li>Discuss what information each system might use.</li><li>Draw one helpful AI application and describe its task.</li></ul>
+                <h4>Expected output and assessment</h4><p>A drawing or short explanation of an AI application. Students give a simple, accurate description of AI.</p>
+                <h4>Extension</h4><p>Ask students to identify a task where AI might be helpful and one where human judgement remains important.</p>
+              </div>
+            </details>
+
+            <details class="lesson-card">
+              <summary class="p-5 flex justify-between gap-4 items-center">
+                <div><p class="text-purple-300 text-xs font-bold mb-1">LESSON 02</p><h4 class="text-white font-bold">AI Around Us</h4><p class="text-gray-500 text-xs mt-1">Explore how AI appears in everyday products and services.</p></div>
+                <i class="fa-solid fa-chevron-down chevron text-gray-500"></i>
+              </summary>
+              <div class="lesson-content p-5">
+                <h4>Learning objective</h4><p>Students identify possible AI applications in everyday life and explain the task each one performs.</p>
+                <h4>Key concepts</h4><p>Image recognition, recommendations, speech recognition, translation and prediction.</p>
+                <h4>Materials</h4><p>Example cards, printed screenshots with personal information removed and board.</p>
+                <h4>Teacher preparation and demonstration</h4><p>Prepare examples such as spam filtering, translation, voice-to-text and photo categorisation. Explain that these systems do not all work in the same way and that some familiar digital features use ordinary programmed rules rather than AI.</p>
+                <h4>Student activity</h4><ul><li>Work in small groups to examine example cards.</li><li>Match each example to the task it performs.</li><li>Discuss what the system receives and what it produces.</li><li>Share one benefit and one possible limitation.</li></ul>
+                <h4>Expected output and assessment</h4><p>An AI-in-everyday-life chart with examples, tasks and possible limitations.</p>
+                <h4>Extension</h4><p>Ask students to imagine how one of the applications could be improved for a particular user.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <!-- WEEK 2 -->
+        <div class="mb-9">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="w-9 h-9 rounded-xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-300 font-bold text-sm">02</span>
+            <div><p class="week-label">Week 2</p><h3 class="text-white font-bold text-lg">Patterns and Classification</h3></div>
+          </div>
+          <div class="space-y-3">
+            <details class="lesson-card">
+              <summary class="p-5 flex justify-between gap-4 items-center">
+                <div><p class="text-purple-300 text-xs font-bold mb-1">LESSON 03</p><h4 class="text-white font-bold">Finding Patterns</h4><p class="text-gray-500 text-xs mt-1">Understand how patterns help organise information.</p></div>
+                <i class="fa-solid fa-chevron-down chevron text-gray-500"></i>
+              </summary>
+              <div class="lesson-content p-5">
+                <h4>Learning objective</h4><p>Students identify shared features in examples and use them to organise objects into groups.</p>
+                <h4>Key concepts</h4><p>Pattern, feature, similarity, difference, category and classification.</p>
+                <h4>Materials</h4><p>Picture cards, shape cards, classroom objects and sorting worksheets.</p>
+                <h4>Teacher preparation and demonstration</h4><p>Prepare sets of objects that can be grouped by colour, shape, size or function. Demonstrate how a chosen feature can be used to sort items. Explain that selecting useful features is important when organising information.</p>
+                <h4>Student activity</h4><ul><li>Sort picture cards into groups.</li><li>Explain the feature used for each group.</li><li>Try a second sorting rule.</li><li>Discuss examples that could belong to more than one category.</li></ul>
+                <h4>Expected output and assessment</h4><p>A completed classification activity. Students explain the rule they used to form their groups.</p>
+                <h4>Extension</h4><p>Ask students to create a sorting challenge for another group.</p>
+              </div>
+            </details>
+
+            <details class="lesson-card">
+              <summary class="p-5 flex justify-between gap-4 items-center">
+                <div><p class="text-purple-300 text-xs font-bold mb-1">LESSON 04</p><h4 class="text-white font-bold">How Computers Classify Information</h4><p class="text-gray-500 text-xs mt-1">Connect classroom sorting to simple computer classification.</p></div>
+                <i class="fa-solid fa-chevron-down chevron text-gray-500"></i>
+              </summary>
+              <div class="lesson-content p-5">
+                <h4>Learning objective</h4><p>Students describe how a computer system can use features or patterns to place information into categories.</p>
+                <h4>Key concepts</h4><p>Classification, features, categories, examples and prediction.</p>
+                <h4>Materials</h4><p>Picture cards, category labels and a teacher-prepared classification demonstration.</p>
+                <h4>Teacher preparation and demonstration</h4><p>Use a simple example such as sorting pictures of fruits and vehicles. Explain that this classroom activity illustrates the idea of classification; it is not itself a full machine-learning system. Introduce the idea that AI classification systems can learn patterns from examples.</p>
+                <h4>Student activity</h4><ul><li>Examine a set of labelled examples.</li><li>Identify the features that help distinguish the categories.</li><li>Predict the category for a new example.</li><li>Discuss cases where an example is difficult to classify.</li></ul>
+                <h4>Expected output and assessment</h4><p>A classification chart and a short explanation of how features help distinguish categories.</p>
+                <h4>Extension</h4><p>Ask students to suggest what extra information might help classify an unclear example.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <!-- WEEK 3 -->
+        <div class="mb-9">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="w-9 h-9 rounded-xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-300 font-bold text-sm">03</span>
+            <div><p class="week-label">Week 3</p><h3 class="text-white font-bold text-lg">Introduction to Machine Learning</h3></div>
+          </div>
+          <div class="space-y-3">
+            <details class="lesson-card">
+              <summary class="p-5 flex justify-between gap-4 items-center">
+                <div><p class="text-purple-300 text-xs font-bold mb-1">LESSON 05</p><h4 class="text-white font-bold">How Does Machine Learning Work?</h4><p class="text-gray-500 text-xs mt-1">Explore the idea of learning patterns from examples.</p></div>
+                <i class="fa-solid fa-chevron-down chevron text-gray-500"></i>
+              </summary>
+              <div class="lesson-content p-5">
+                <h4>Learning objective</h4><p>Students describe, at an introductory level, how a machine-learning system can use examples to learn patterns and make predictions.</p>
+                <h4>Key concepts</h4><p>Machine learning, data, examples, training, model and prediction.</p>
+                <h4>Materials</h4><p>Picture cards, labelled examples, simple worksheets and board.</p>
+                <h4>Teacher preparation and demonstration</h4><p>Explain a simplified process: people collect examples, organise and label data, train a model, and test its predictions with new examples. Emphasise that the system learns statistical patterns rather than understanding the world as a human does.</p>
+                <h4>Student activity</h4><ul><li>Examine a small set of labelled examples.</li><li>Discuss what patterns might help distinguish them.</li><li>Predict how a system might classify a new example.</li><li>Identify why more useful examples may improve a model.</li></ul>
+                <h4>Expected output and assessment</h4><p>A simple diagram showing examples/data → training → model → prediction.</p>
+                <h4>Extension</h4><p>Ask students why a model might make a mistake when it sees an example that is very different from those used during training.</p>
+              </div>
+            </details>
+
+            <details class="lesson-card">
+              <summary class="p-5 flex justify-between gap-4 items-center">
+                <div><p class="text-purple-300 text-xs font-bold mb-1">LESSON 06</p><h4 class="text-white font-bold">Training Examples and Better Predictions</h4><p class="text-gray-500 text-xs mt-1">Investigate how examples influence a system's results.</p></div>
+                <i class="fa-solid fa-chevron-down chevron text-gray-500"></i>
+              </summary>
+              <div class="lesson-content p-5">
+                <h4>Learning objective</h4><p>Students explain why a training set should include suitable, varied and correctly labelled examples.</p>
+                <h4>Key concepts</h4><p>Training data, labels, variety, missing examples and errors.</p>
+                <h4>Materials</h4><p>Teacher-prepared picture or feature cards, sorting sheets and sample datasets.</p>
+                <h4>Teacher preparation and demonstration</h4><p>Prepare two small example sets. One should contain limited or repetitive examples; the other should contain more varied examples. Use a simplified classroom classification exercise to discuss how the examples available can affect a prediction. Explain that this is an analogy for training, not a full AI model.</p>
+                <h4>Student activity</h4><ul><li>Compare the two sets of examples.</li><li>Identify which examples are missing.</li><li>Predict which set may help a classifier work better on new cases.</li><li>Discuss how incorrect labels could affect results.</li></ul>
+                <h4>Expected output and assessment</h4><p>A short comparison explaining why variety and correct labels matter.</p>
+                <h4>Extension</h4><p>Ask students to design a balanced set of examples for a simple classroom classification task.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <!-- WEEK 4 -->
+        <div class="mb-9">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="w-9 h-9 rounded-xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-300 font-bold text-sm">04</span>
+            <div><p class="week-label">Week 4</p><h3 class="text-white font-bold text-lg">Image Recognition and Computer Vision</h3></div>
+          </div>
+          <div class="space-y-3">
+            <details class="lesson-card">
+              <summary class="p-5 flex justify-between gap-4 items-center">
+                <div><p class="text-purple-300 text-xs font-bold mb-1">LESSON 07</p><h4 class="text-white font-bold">How Can AI Work with Images?</h4><p class="text-gray-500 text-xs mt-1">Discover the idea of image recognition.</p></div>
+                <i class="fa-solid fa-chevron-down chevron text-gray-500"></i>
+              </summary>
+              <div class="lesson-content p-5">
+                <h4>Learning objective</h4><p>Students explain that some AI systems analyse visual information to identify patterns or make predictions about images.</p>
+                <h4>Key concepts</h4><p>Image recognition, computer vision, visual features, pixels and classification.</p>
+                <h4>Materials</h4><p>Printed images, picture cards, projector and an optional teacher-controlled image recognition demonstration.</p>
+                <h4>Teacher preparation and demonstration</h4><p>Show how people recognise objects using visual features. Introduce the idea that computer vision systems process image information and may identify patterns associated with objects or categories. Explain that results are predictions, not guaranteed facts.</p>
+                <h4>Student activity</h4><ul><li>Compare two images of similar objects.</li><li>Identify features that help people tell them apart.</li><li>Discuss what might make an image difficult for a computer system.</li><li>Observe a teacher-selected demonstration if available.</li></ul>
+                <h4>Expected output and assessment</h4><p>A labelled visual comparison and an explanation of one possible image-recognition error.</p>
+                <h4>Extension</h4><p>Ask students to suggest how lighting, background or viewing angle might affect a result.</p>
+              </div>
+            </details>
+
+            <details class="lesson-card">
+              <summary class="p-5 flex justify-between gap-4 items-center">
+                <div><p class="text-purple-300 text-xs font-bold mb-1">LESSON 08</p><h4 class="text-white font-bold">Image Classification Experiment</h4><p class="text-gray-500 text-xs mt-1">Explore how an image classifier responds to examples.</p></div>
+                <i class="fa-solid fa-chevron-down chevron text-gray-500"></i>
+              </summary>
+              <div class="lesson-content p-5">
+                <h4>Learning objective</h4><p>Students observe and evaluate an image-classification result using safe, teacher-selected examples.</p>
+                <h4>Key concepts</h4><p>Image examples, categories, prediction, confidence and testing.</p>
+                <h4>Materials</h4><p>Teacher-prepared images, projector or a school-approved image classification tool operated by the teacher.</p>
+                <h4>Teacher preparation and demonstration</h4><p>Select a suitable tool and test it before class. Use public, licensed or teacher-created sample images—not student photographs. Demonstrate a classification result and explain that a displayed confidence score, if present, is not proof that the result is correct.</p>
+                <h4>Student activity</h4><ul><li>Predict how the system might classify selected images.</li><li>Observe the teacher's demonstration.</li><li>Compare predictions with the actual image content.</li><li>Discuss one incorrect or uncertain result.</li></ul>
+                <h4>Expected output and assessment</h4><p>A simple experiment record with the image category, system result and student observation.</p>
+                <h4>Extension</h4><p>Suggest what additional examples might help improve the system's performance.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <!-- WEEK 5 -->
+        <div class="mb-9">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="w-9 h-9 rounded-xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-300 font-bold text-sm">05</span>
+            <div><p class="week-label">Week 5</p><h3 class="text-white font-bold text-lg">Speech and Language AI</h3></div>
+          </div>
+          <div class="space-y-3">
+            <details class="lesson-card">
+              <summary class="p-5 flex justify-between gap-4 items-center">
+                <div><p class="text-purple-300 text-xs font-bold mb-1">LESSON 09</p><h4 class="text-white font-bold">How Computers Work with Speech</h4><p class="text-gray-500 text-xs mt-1">Explore speech recognition and voice-based systems.</p></div>
+                <i class="fa-solid fa-chevron-down chevron text-gray-500"></i>
+              </summary>
+              <div class="lesson-content p-5">
+                <h4>Learning objective</h4><p>Students describe how speech-recognition systems can convert spoken words into text or commands.</p>
+                <h4>Key concepts</h4><p>Speech recognition, sound, audio, transcription and language variation.</p>
+                <h4>Materials</h4><p>Teacher-prepared audio examples, printed transcripts, speaker and optional teacher-controlled speech demonstration.</p>
+                <h4>Teacher preparation and demonstration</h4><p>Explain that speech-recognition systems process audio and attempt to identify spoken words. Demonstrate with a prepared example or teacher-controlled tool. Discuss how background noise, accents, pronunciation and language can affect results.</p>
+                <h4>Student activity</h4><ul><li>Compare a short spoken phrase with its written transcript.</li><li>Identify words that may be difficult to recognise.</li><li>Discuss why different speakers may receive different results.</li><li>Suggest ways to make a speech-recognition task clearer.</li></ul>
+                <h4>Expected output and assessment</h4><p>A short explanation of speech recognition and two factors that can affect accuracy.</p>
+                <h4>Extension</h4><p>Discuss how speech technology could help someone who finds typing difficult.</p>
+              </div>
+            </details>
+
+            <details class="lesson-card">
+              <summary class="p-5 flex justify-between gap-4 items-center">
+                <div><p class="text-purple-300 text-xs font-bold mb-1">LESSON 10</p><h4 class="text-white font-bold">Language AI and Translation</h4><p class="text-gray-500 text-xs mt-1">Explore how AI systems work with words and languages.</p></div>
+                <i class="fa-solid fa-chevron-down chevron text-gray-500"></i>
+              </summary>
+              <div class="lesson-content p-5">
+                <h4>Learning objective</h4><p>Students recognise that language AI can help with translation, text suggestions and responses, while sometimes making mistakes.</p>
+                <h4>Key concepts</h4><p>Language processing, translation, context, meaning and errors.</p>
+                <h4>Materials</h4><p>Short teacher-prepared sentences, printed translations and optional teacher-controlled translation demonstration.</p>
+                <h4>Teacher preparation and demonstration</h4><p>Prepare a few short sentences and their translations. Discuss how words can have different meanings depending on context. If demonstrating a translation tool, use non-personal sample text and review the output before sharing it.</p>
+                <h4>Student activity</h4><ul><li>Compare a sentence in two languages.</li><li>Identify words or phrases that may be difficult to translate directly.</li><li>Review a teacher-provided translation example.</li><li>Discuss why a human should check important translations.</li></ul>
+                <h4>Expected output and assessment</h4><p>A short comparison explaining one strength and one limitation of AI translation.</p>
+                <h4>Extension</h4><p>Ask students to create a classroom poster about communicating respectfully across languages.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <!-- WEEK 6 -->
+        <div class="mb-9">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="w-9 h-9 rounded-xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-300 font-bold text-sm">06</span>
+            <div><p class="week-label">Week 6</p><h3 class="text-white font-bold text-lg">Generative AI and Creative Tools</h3></div>
+          </div>
+          <div class="space-y-3">
+            <details class="lesson-card">
+              <summary class="p-5 flex justify-between gap-4 items-center">
+                <div><p class="text-purple-300 text-xs font-bold mb-1">LESSON 11</p><h4 class="text-white font-bold">What Is Generative AI?</h4><p class="text-gray-500 text-xs mt-1">Discover how AI systems can generate new content.</p></div>
+                <i class="fa-solid fa-chevron-down chevron text-gray-500"></i>
+              </summary>
+              <div class="lesson-content p-5">
+                <h4>Learning objective</h4><p>Students explain that generative AI systems can produce outputs such as text, images or audio in response to instructions.</p>
+                <h4>Key concepts</h4><p>Generative AI, prompt, output, text generation, image generation and human review.</p>
+                <h4>Materials</h4><p>Teacher-prepared examples of generated content, projector, prompt cards and notebooks.</p>
+                <h4>Teacher preparation and demonstration</h4><p>Prepare examples of generated text or images from an approved tool, or use printed examples. Explain that generative systems produce outputs based on patterns learned during development and training. They do not necessarily know whether an output is true.</p>
+                <h4>Student activity</h4><ul><li>Examine examples of generated content.</li><li>Identify what instruction might have produced each output.</li><li>Discuss whether the result is useful, accurate or creative.</li><li>Suggest how a human could improve or check it.</li></ul>
+                <h4>Expected output and assessment</h4><p>A short explanation of generative AI and one reason its outputs need human review.</p>
+                <h4>Extension</h4><p>Students create a paper prompt for an imaginary educational poster or story illustration.</p>
+              </div>
+            </details>
+
+            <details class="lesson-card">
+              <summary class="p-5 flex justify-between gap-4 items-center">
+                <div><p class="text-purple-300 text-xs font-bold mb-1">LESSON 12</p><h4 class="text-white font-bold">Writing Clear Instructions for AI</h4><p class="text-gray-500 text-xs mt-1">Explore how instructions influence generated results.</p></div>
+                <i class="fa-solid fa-chevron-down chevron text-gray-500"></i>
+              </summary>
+              <div class="lesson-content p-5">
+                <h4>Learning objective</h4><p>Students write clear, specific instructions and compare how different prompts can lead to different outputs.</p>
+                <h4>Key concepts</h4><p>Prompt, task, context, constraints, clarity and revision.</p>
+                <h4>Materials</h4><p>Prompt cards, sample outputs, paper and an optional teacher-controlled generative AI demonstration.</p>
+                <h4>Teacher preparation and demonstration</h4><p>Prepare two different instructions for the same simple task. Show how adding details such as audience, purpose or format can change an output. If using an online tool, the teacher operates it and uses only safe, non-personal prompts.</p>
+                <h4>Student activity</h4><ul><li>Write an instruction for a simple classroom task.</li><li>Improve it by adding useful details.</li><li>Compare the original and improved versions.</li><li>Discuss whether the resulting content still needs checking.</li></ul>
+                <h4>Expected output and assessment</h4><p>An original and improved prompt, with a short explanation of what changed.</p>
+                <h4>Extension</h4><p>Ask students to create a prompt for a short, age-appropriate science explanation or story idea.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <!-- WEEK 7 -->
+        <div class="mb-9">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="w-9 h-9 rounded-xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-300 font-bold text-sm">07</span>
+            <div><p class="week-label">Week 7</p><h3 class="text-white font-bold text-lg">Responsible AI, Fairness and Privacy</h3></div>
+          </div>
+          <div class="space-y-3">
+            <details class="lesson-card">
+              <summary class="p-5 flex justify-between gap-4 items-center">
+                <div><p class="text-purple-300 text-xs font-bold mb-1">LESSON 13</p><h4 class="text-white font-bold">Can AI Make Mistakes?</h4><p class="text-gray-500 text-xs mt-1">Learn to question, check and verify AI results.</p></div>
+                <i class="fa-solid fa-chevron-down chevron text-gray-500"></i>
+              </summary>
+              <div class="lesson-content p-5">
+                <h4>Learning objective</h4><p>Students recognise that AI systems can produce inaccurate or incomplete results and that important information should be checked.</p>
+                <h4>Key concepts</h4><p>Prediction, error, uncertainty, verification and human judgement.</p>
+                <h4>Materials</h4><p>Teacher-prepared examples of correct and incorrect outputs, fact-checking worksheets and reference materials.</p>
+                <h4>Teacher preparation and demonstration</h4><p>Prepare safe examples where an AI-generated answer contains an obvious error or where an image classifier gives an uncertain result. Explain that AI can produce convincing-sounding but incorrect information. Demonstrate checking against a reliable reference.</p>
+                <h4>Student activity</h4><ul><li>Review a set of sample statements or results.</li><li>Identify which claims need checking.</li><li>Use teacher-provided reference material to verify them.</li><li>Discuss why a confident-sounding answer is not automatically correct.</li></ul>
+                <h4>Expected output and assessment</h4><p>A fact-checking worksheet showing one claim, the evidence checked and the conclusion.</p>
+                <h4>Extension</h4><p>Ask students to create a simple checklist for checking AI-generated information.</p>
+              </div>
+            </details>
+
+            <details class="lesson-card">
+              <summary class="p-5 flex justify-between gap-4 items-center">
+                <div><p class="text-purple-300 text-xs font-bold mb-1">LESSON 14</p><h4 class="text-white font-bold">Fairness, Bias and Privacy</h4><p class="text-gray-500 text-xs mt-1">Explore why responsible data and fair treatment matter.</p></div>
+                <i class="fa-solid fa-chevron-down chevron text-gray-500"></i>
+              </summary>
+              <div class="lesson-content p-5">
+                <h4>Learning objective</h4><p>Students explain in age-appropriate language how incomplete or unbalanced examples can lead to unfair results and identify information that should remain private.</p>
+                <h4>Key concepts</h4><p>Fairness, bias, representation, privacy, consent and responsible use.</p>
+                <h4>Materials</h4><p>Fictional example cards, scenario worksheets and privacy/safety discussion prompts.</p>
+                <h4>Teacher preparation and demonstration</h4><p>Prepare a fictional classification activity where one group is poorly represented in the examples. Discuss how missing or unbalanced examples may lead to poor results. Introduce privacy rules: do not share names, addresses, passwords, personal photographs, contact details or private information with AI tools.</p>
+                <h4>Student activity</h4><ul><li>Examine a fictional dataset and identify what may be missing.</li><li>Discuss who might be affected by an unfair result.</li><li>Sort information into safe-to-share classroom examples and private personal information.</li><li>Suggest ways to make an AI activity safer and fairer.</li></ul>
+                <h4>Expected output and assessment</h4><p>A responsible AI checklist with at least three privacy or fairness rules.</p>
+                <h4>Extension</h4><p>Ask students to design a classroom poster encouraging fair and responsible AI use.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <!-- WEEK 8 -->
+        <div class="mb-9">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="w-9 h-9 rounded-xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-300 font-bold text-sm">08</span>
+            <div><p class="week-label">Week 8</p><h3 class="text-white font-bold text-lg">Planning an AI Project</h3></div>
+          </div>
+          <div class="space-y-3">
+            <details class="lesson-card">
+              <summary class="p-5 flex justify-between gap-4 items-center">
+                <div><p class="text-purple-300 text-xs font-bold mb-1">LESSON 15</p><h4 class="text-white font-bold">Imagine an AI-Powered Solution</h4><p class="text-gray-500 text-xs mt-1">Plan a project that uses or explains an AI idea.</p></div>
+                <i class="fa-solid fa-chevron-down chevron text-gray-500"></i>
+              </summary>
+              <div class="lesson-content p-5">
+                <h4>Learning objective</h4><p>Students plan a simple project that demonstrates an AI concept or explores a problem where AI might be useful.</p>
+                <h4>Key concepts</h4><p>Problem identification, user needs, AI application, input, output and limitations.</p>
+                <h4>Materials</h4><p>Project planning sheets, paper, markers, example cards and optional classroom devices.</p>
+                <h4>Teacher preparation and demonstration</h4><p>Show examples such as a classroom recycling sorter concept, a plant-care information helper or a picture classification activity. Explain that students can create a concept model or simulation; a working AI model is not required.</p>
+                <h4>Student activity</h4><ul><li>Choose a simple problem or topic.</li><li>Identify who might benefit from a solution.</li><li>Decide whether AI is genuinely useful for the task.</li><li>Draw a project plan showing inputs, possible AI processing and outputs.</li></ul>
+                <h4>Expected output and assessment</h4><p>A project proposal with a problem, intended user, AI idea and expected result.</p>
+                <h4>Extension</h4><p>Ask students to identify one situation where a non-AI solution might be simpler or better.</p>
+              </div>
+            </details>
+
+            <details class="lesson-card">
+              <summary class="p-5 flex justify-between gap-4 items-center">
+                <div><p class="text-purple-300 text-xs font-bold mb-1">LESSON 16</p><h4 class="text-white font-bold">Create and Test an AI Concept</h4><p class="text-gray-500 text-xs mt-1">Develop a model, demonstration or simulation.</p></div>
+                <i class="fa-solid fa-chevron-down chevron text-gray-500"></i>
+              </summary>
+              <div class="lesson-content p-5">
+                <h4>Learning objective</h4><p>Students create a simple project representation and test whether it communicates the intended AI idea.</p>
+                <h4>Key concepts</h4><p>Prototype, model, testing, feedback, improvement and explanation.</p>
+                <h4>Materials</h4><p>Drawing materials, presentation software or approved classroom devices, project sheets and sample data cards.</p>
+                <h4>Teacher preparation and demonstration</h4><p>Show how to turn a project plan into a poster, flowchart, paper prototype, simple classification activity or teacher-supervised digital demonstration. Reinforce that the project should not collect personal data.</p>
+                <h4>Student activity</h4><ul><li>Build the planned project representation.</li><li>Show how information enters and what result is produced.</li><li>Ask a partner to test or review the idea.</li><li>Improve the explanation or design based on feedback.</li></ul>
+                <h4>Expected output and assessment</h4><p>A project prototype or model and a short record of feedback and improvement.</p>
+                <h4>Extension</h4><p>Invite students to explain how they would test the project with new examples.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <!-- WEEK 9 -->
+        <div class="mb-4">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="w-9 h-9 rounded-xl bg-indigo-500/10 border border-indigo-500/30 flex items-center justify-center text-indigo-300 font-bold text-sm">09</span>
+            <div><p class="week-label">Week 9</p><h3 class="text-white font-bold text-lg">Young AI Creators Showcase</h3></div>
+          </div>
+          <div class="space-y-3">
+            <details class="lesson-card">
+              <summary class="p-5 flex justify-between gap-4 items-center">
+                <div><p class="text-purple-300 text-xs font-bold mb-1">LESSON 17</p><h4 class="text-white font-bold">Prepare the AI Project Presentation</h4><p class="text-gray-500 text-xs mt-1">Organise ideas and prepare to explain the project.</p></div>
+                <i class="fa-solid fa-chevron-down chevron text-gray-500"></i>
+              </summary>
+              <div class="lesson-content p-5">
+                <h4>Learning objective</h4><p>Students prepare a clear presentation explaining their project, the AI concept and its limitations.</p>
+                <h4>Key concepts</h4><p>Communication, evidence, project explanation, limitations and responsible use.</p>
+                <h4>Materials</h4><p>Project prototypes, posters, drawings, presentation software and reflection sheets.</p>
+                <h4>Teacher preparation and demonstration</h4><p>Model a short presentation covering the problem, intended user, AI idea, input and output, testing and limitations. Remind students to identify any AI-generated material and explain how it was checked.</p>
+                <h4>Student activity</h4><ul><li>Organise project materials.</li><li>Prepare a short explanation or demonstration.</li><li>Practise describing the AI concept in their own words.</li><li>Include one limitation and one responsible-use consideration.</li></ul>
+                <h4>Expected output and assessment</h4><p>A completed presentation or demonstration plan. Students explain their own contribution and the idea behind the project.</p>
+                <h4>Extension</h4><p>Invite students to prepare one question they would like their audience to consider.</p>
+              </div>
+            </details>
+
+            <details class="lesson-card">
+              <summary class="p-5 flex justify-between gap-4 items-center">
+                <div><p class="text-purple-300 text-xs font-bold mb-1">LESSON 18</p><h4 class="text-white font-bold">Young AI Creators Showcase and Reflection</h4><p class="text-gray-500 text-xs mt-1">Present projects and reflect on responsible AI use.</p></div>
+                <i class="fa-solid fa-chevron-down chevron text-gray-500"></i>
+              </summary>
+              <div class="lesson-content p-5">
+                <h4>Learning objective</h4><p>Students present their project, communicate what they learned and reflect on the benefits and limitations of AI.</p>
+                <h4>Key concepts</h4><p>Presentation, reflection, creativity, evaluation and responsible technology.</p>
+                <h4>Materials</h4><p>Student projects, posters, models, display equipment and reflection sheets.</p>
+                <h4>Teacher preparation and demonstration</h4><p>Arrange a classroom showcase. Set expectations for respectful feedback and ensure that any displayed content follows school privacy and safeguarding policies.</p>
+                <h4>Student activity</h4><ul><li>Present the project or concept model.</li><li>Explain the problem and the AI idea.</li><li>Describe how the project was tested or reviewed.</li><li>Share one limitation or possible risk.</li><li>Complete a personal learning reflection.</li></ul>
+                <h4>Expected output and assessment</h4><p>A completed AI-themed project presentation and reflection. Students demonstrate an understanding that AI can be useful but must be checked and used responsibly.</p>
+                <h4>Extension</h4><p>Ask students to suggest how their project could be developed further in a later module.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- RESPONSIBLE AI -->
+    <section class="py-12 border-y border-gray-800/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-2 gap-8">
+          <div>
+            <span class="week-label mb-3">Responsible AI principles</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-4">Young people should learn to question AI</h2>
+            <p class="text-gray-400 leading-relaxed mb-5">
+              AI literacy includes understanding what technology can do, recognising its limitations and making thoughtful decisions about its use. These principles should be reinforced throughout the module, not only in the dedicated safety lessons.
+            </p>
+            <div class="space-y-3">
+              <div class="glass-panel rounded-xl p-4 flex gap-3">
+                <i class="fa-solid fa-user-shield text-purple-400 mt-1"></i>
+                <div><h3 class="text-white font-semibold text-sm">Protect personal information</h3><p class="text-gray-400 text-sm">Never submit passwords, addresses, contact details, personal photographs or private information.</p></div>
+              </div>
+              <div class="glass-panel rounded-xl p-4 flex gap-3">
+                <i class="fa-solid fa-check-double text-purple-400 mt-1"></i>
+                <div><h3 class="text-white font-semibold text-sm">Check important information</h3><p class="text-gray-400 text-sm">AI outputs can be wrong. Verify facts using trusted sources and teacher guidance.</p></div>
+              </div>
+              <div class="glass-panel rounded-xl p-4 flex gap-3">
+                <i class="fa-solid fa-scale-balanced text-purple-400 mt-1"></i>
+                <div><h3 class="text-white font-semibold text-sm">Think about fairness</h3><p class="text-gray-400 text-sm">Incomplete or unbalanced data can lead to unfair or inaccurate results.</p></div>
+              </div>
+              <div class="glass-panel rounded-xl p-4 flex gap-3">
+                <i class="fa-solid fa-people-group text-purple-400 mt-1"></i>
+                <div><h3 class="text-white font-semibold text-sm">Keep people involved</h3><p class="text-gray-400 text-sm">People remain responsible for decisions, judgement and the consequences of using AI.</p></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-panel rounded-2xl p-6 sm:p-8">
+            <h3 class="text-white font-bold text-lg mb-5">A simple classroom AI checklist</h3>
+            <ul class="space-y-4 text-sm text-gray-300">
+              <li class="flex gap-3"><i class="fa-regular fa-square-check text-purple-400 mt-1"></i><span>Is this tool approved by the teacher and school?</span></li>
+              <li class="flex gap-3"><i class="fa-regular fa-square-check text-purple-400 mt-1"></i><span>Is it suitable for the students' age?</span></li>
+              <li class="flex gap-3"><i class="fa-regular fa-square-check text-purple-400 mt-1"></i><span>Are we avoiding personal or private information?</span></li>
+              <li class="flex gap-3"><i class="fa-regular fa-square-check text-purple-400 mt-1"></i><span>Have we checked whether the result is accurate?</span></li>
+              <li class="flex gap-3"><i class="fa-regular fa-square-check text-purple-400 mt-1"></i><span>Have we considered whether the result could be unfair?</span></li>
+              <li class="flex gap-3"><i class="fa-regular fa-square-check text-purple-400 mt-1"></i><span>Can we explain what the AI did and what a human decided?</span></li>
+            </ul>
+            <p class="text-gray-500 text-xs mt-6">This checklist can be displayed in the classroom and revisited during practical activities.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ASSESSMENT -->
+    <section class="py-12 lg:py-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-2 gap-10">
+          <div>
+            <span class="week-label mb-3">Assessment and progress</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-4">Assess understanding, not just tool use</h2>
+            <p class="text-gray-400 leading-relaxed mb-5">
+              Students should be assessed on their ability to explain AI ideas, interpret examples, question results and use technology responsibly. Success should not depend on access to a particular website or paid AI platform.
+            </p>
+            <div class="space-y-3">
+              <div class="glass-panel rounded-xl p-4">
+                <h3 class="text-white font-semibold text-sm mb-1">Concept understanding</h3>
+                <p class="text-gray-400 text-sm">Can the student explain AI, patterns, classification and machine learning at an introductory level?</p>
+              </div>
+              <div class="glass-panel rounded-xl p-4">
+                <h3 class="text-white font-semibold text-sm mb-1">Experimentation</h3>
+                <p class="text-gray-400 text-sm">Can the student make predictions, observe results and record findings?</p>
+              </div>
+              <div class="glass-panel rounded-xl p-4">
+                <h3 class="text-white font-semibold text-sm mb-1">Critical thinking</h3>
+                <p class="text-gray-400 text-sm">Can the student identify errors, limitations or possible unfairness?</p>
+              </div>
+              <div class="glass-panel rounded-xl p-4">
+                <h3 class="text-white font-semibold text-sm mb-1">Responsible use</h3>
+                <p class="text-gray-400 text-sm">Can the student describe basic privacy and safety rules?</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-panel rounded-2xl p-6 sm:p-8">
+            <h3 class="text-white font-bold text-lg mb-5">Suggested progress rubric</h3>
+            <div class="space-y-5">
+              <div>
+                <div class="flex justify-between gap-3 mb-1"><span class="text-white text-sm font-semibold">Beginning</span><span class="text-gray-500 text-xs">Needs guidance</span></div>
+                <p class="text-gray-400 text-sm">Recognises some AI examples and participates in guided activities.</p>
+              </div>
+              <div class="border-t border-gray-700 pt-4">
+                <div class="flex justify-between gap-3 mb-1"><span class="text-white text-sm font-semibold">Developing</span><span class="text-gray-500 text-xs">Growing confidence</span></div>
+                <p class="text-gray-400 text-sm">Explains simple AI ideas and identifies patterns or categories with support.</p>
+              </div>
+              <div class="border-t border-gray-700 pt-4">
+                <div class="flex justify-between gap-3 mb-1"><span class="text-white text-sm font-semibold">Achieving</span><span class="text-gray-500 text-xs">Expected progress</span></div>
+                <p class="text-gray-400 text-sm">Explains basic machine-learning ideas, evaluates simple results and follows responsible-use rules.</p>
+              </div>
+              <div class="border-t border-gray-700 pt-4">
+                <div class="flex justify-between gap-3 mb-1"><span class="text-white text-sm font-semibold">Extending</span><span class="text-gray-500 text-xs">Beyond expectations</span></div>
+                <p class="text-gray-400 text-sm">Independently questions results, identifies limitations and develops a thoughtful AI project concept.</p>
+              </div>
+            </div>
+            <p class="text-gray-500 text-xs mt-6">Teachers can use observation notes, worksheets, project work and student presentations to record progress.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPLETION -->
+    <section class="py-12">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="relative rounded-2xl overflow-hidden border border-purple-500/20">
+          <div class="absolute inset-0 bg-gradient-to-br from-purple-950/70 via-indigo-950/50 to-cyan-950/50"></div>
+          <div class="relative p-7 sm:p-10">
+            <div class="max-w-3xl">
+              <span class="week-label mb-3">Module completion</span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-4">From AI curiosity to responsible innovation</h2>
+              <p class="text-gray-300 leading-relaxed mb-6">
+                By completing Module 5, students have explored the foundations of AI, patterns, classification, machine-learning ideas, image recognition, language systems and generative AI. They have also considered accuracy, fairness, privacy and the importance of human judgement.
+              </p>
+              <h3 class="text-white font-bold mb-3">Students should be able to:</h3>
+              <ul class="grid sm:grid-cols-2 gap-3 text-gray-300 text-sm mb-7">
+                <li><i class="fa-solid fa-check text-purple-300 mr-2"></i>Explain AI using a simple example.</li>
+                <li><i class="fa-solid fa-check text-purple-300 mr-2"></i>Describe patterns and classification.</li>
+                <li><i class="fa-solid fa-check text-purple-300 mr-2"></i>Explain how examples support learning.</li>
+                <li><i class="fa-solid fa-check text-purple-300 mr-2"></i>Recognise image and language AI applications.</li>
+                <li><i class="fa-solid fa-check text-purple-300 mr-2"></i>Question and verify AI outputs.</li>
+                <li><i class="fa-solid fa-check text-purple-300 mr-2"></i>Follow basic AI privacy and fairness principles.</li>
+              </ul>
+              <p class="text-purple-200 text-sm font-semibold">
+                Next: Module 6 — Advanced Coding & App Development
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE NAVIGATION -->
     <section class="py-8 border-t border-gray-800/80">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
-        <a href="module-4-robotics-electronics.html" class="text-sm text-gray-400 hover:text-cyan-300"><i class="fa-solid fa-arrow-left mr-1"></i> Module 4</a>
-        <a href="index.html" class="text-sm text-gray-500 hover:text-gray-300">All modules</a>
-        <a href="module-6-advanced-coding-apps.html" class="text-sm text-gray-400 hover:text-cyan-300">Module 6 <i class="fa-solid fa-arrow-right ml-1"></i></a>
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+        <a href="module-4-robotics-electronics.html" class="text-sm text-gray-400 hover:text-purple-300">
+          <i class="fa-solid fa-arrow-left mr-1"></i> Module 4: Robotics & Electronics
+        </a>
+        <a href="index.html" class="text-sm text-gray-500 hover:text-gray-300">
+          <i class="fa-solid fa-grip mr-1"></i> All modules
+        </a>
+        <a href="module-6-advanced-coding-apps.html" class="text-sm text-gray-400 hover:text-purple-300">
+          Module 6: Advanced Coding & Apps <i class="fa-solid fa-arrow-right ml-1"></i>
+        </a>
       </div>
     </section>
+
   </main>
+
   <div id="site-prefooter"></div>
   <div id="site-footer"></div>
+
   <script src="../header.js"></script>
   <script src="../prefooter.js"></script>
   <script src="../footer.js"></script>
 </body>
 </html>
+```
