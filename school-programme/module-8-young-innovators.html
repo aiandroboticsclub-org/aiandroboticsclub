@@ -1,26 +1,182 @@
+```html
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth h-full">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>Young Innovators | School Programme Year 2 | AI & Robotics Club</title>
-  <meta name="description" content="Young Innovators — Year 2 capstone module. Combine coding, design, robotics and AI into an innovation project and showcase.">
+  <meta name="description" content="Module 8: Young Innovators. A nine-week capstone programme where students combine coding, AI, robotics, engineering and design to create, test and present their own innovation projects.">
   <link rel="canonical" href="https://aiandroboticsclub.com/school-programme/module-8-young-innovators.html">
   <link rel="icon" type="image/webp" href="../images/airlogo.webp">
   <link rel="stylesheet" href="../style.css">
+
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>tailwind.config={darkMode:'class',theme:{extend:{colors:{brand:{cyan:'#00F0FF',indigo:'#6366F1',purple:'#A855F7',dark:'#060913',card:'#0F172A'}},fontFamily:{sans:['Inter','sans-serif']}}}}</script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              cyan: '#00F0FF',
+              indigo: '#6366F1',
+              purple: '#A855F7',
+              dark: '#060913',
+              card: '#0F172A'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <style>body.bg-grid-pattern{font-family:'Inter',sans-serif;background-color:#060913;color:#F3F4F6;overflow-x:hidden}.glass-panel{background:rgba(15,23,42,.65);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.08)}.gradient-text{background:linear-gradient(135deg,#00F0FF 0%,#A855F7 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}.bg-grid-pattern{background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);background-size:32px 32px}</style>
+
+  <style>
+    body.bg-grid-pattern {
+      font-family: 'Inter', sans-serif;
+      background-color: #060913;
+      color: #F3F4F6;
+      overflow-x: hidden;
+    }
+
+    .glass-panel {
+      background: rgba(15, 23, 42, .65);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,.08);
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg,#00F0FF 0%,#A855F7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .bg-grid-pattern {
+      background-image: radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);
+      background-size: 32px 32px;
+    }
+
+    .lesson-card {
+      background: rgba(15,23,42,.72);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 1rem;
+      overflow: hidden;
+      transition: border-color .2s ease, transform .2s ease;
+    }
+
+    .lesson-card:hover {
+      border-color: rgba(0,240,255,.35);
+    }
+
+    .lesson-card summary {
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .lesson-card summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .lesson-card summary .chevron {
+      transition: transform .2s ease;
+    }
+
+    .lesson-card[open] summary .chevron {
+      transform: rotate(180deg);
+    }
+
+    .lesson-content {
+      border-top: 1px solid rgba(255,255,255,.08);
+    }
+
+    .lesson-content h4 {
+      color: #67E8F9;
+      font-size: .82rem;
+      font-weight: 700;
+      margin-bottom: .35rem;
+    }
+
+    .lesson-content p,
+    .lesson-content li {
+      color: #CBD5E1;
+      font-size: .88rem;
+      line-height: 1.7;
+    }
+
+    .lesson-content ul {
+      list-style: disc;
+      padding-left: 1.2rem;
+    }
+
+    .section-kicker {
+      color: #67E8F9;
+      font-size: .75rem;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .project-image {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      border-radius: .9rem;
+      border: 1px solid rgba(255,255,255,.1);
+    }
+
+    .number-chip {
+      min-width: 2rem;
+      height: 2rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: .65rem;
+      background: rgba(0,240,255,.1);
+      color: #67E8F9;
+      font-size: .8rem;
+      font-weight: 800;
+    }
+
+    @media print {
+      body.bg-grid-pattern {
+        background: #fff !important;
+        color: #111827 !important;
+      }
+      .glass-panel, .lesson-card {
+        background: #fff !important;
+        border: 1px solid #ddd !important;
+        color: #111827 !important;
+      }
+      .lesson-content p, .lesson-content li {
+        color: #333 !important;
+      }
+      .gradient-text {
+        color: #333 !important;
+        -webkit-text-fill-color: #333 !important;
+      }
+    }
+  </style>
 </head>
+
 <body class="bg-grid-pattern min-h-screen flex flex-col selection:bg-cyan-500 selection:text-black">
+
   <div id="site-header"></div>
+
   <main class="flex-grow">
+
+    <!-- HERO -->
     <section class="relative py-12 lg:py-16 border-b border-gray-800/80">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
         <nav class="flex flex-wrap gap-2 mb-8" aria-label="Module navigation">
           <a href="module-1-digital-explorers.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M1</a>
           <a href="module-2-creative-coding-mblock.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M2</a>
@@ -29,54 +185,824 @@
           <a href="module-5-artificial-intelligence.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M5</a>
           <a href="module-6-advanced-coding-apps.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M6</a>
           <a href="module-7-smart-robotics.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M7</a>
-          <a href="module-8-young-innovators.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-cyan-400 text-cyan-300 bg-cyan-500/10">M8</a>
+          <a href="module-8-young-innovators.html" aria-current="page" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-cyan-400 text-cyan-300 bg-cyan-500/10">M8</a>
         </nav>
-        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-panel border border-purple-500/30 text-purple-400 text-xs sm:text-sm font-semibold mb-5"><i class="fa-solid fa-lightbulb"></i> Year 2 · Module 8 · Invent, Innovate & Build</div>
-        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white mb-4 leading-tight">Module 8: <span class="gradient-text">Young Innovators</span></h1>
-        <p class="text-gray-400 text-base sm:text-lg leading-relaxed max-w-3xl">The capstone module—students combine coding, design, robotics and AI ideas into an innovation project, then pitch and showcase their work like young inventors.</p>
-      </div>
-    </section>
-    <section class="py-12 lg:py-16">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <div class="lg:col-span-2 space-y-8">
-          <div class="glass-panel rounded-2xl p-6 sm:p-8">
-            <h2 class="text-xl font-bold text-white mb-4">Learning outcomes</h2>
-            <ul class="space-y-3 text-gray-300 text-sm sm:text-base">
-              <li class="flex gap-3"><i class="fa-solid fa-check text-cyan-400 mt-1"></i><span>Identify a real problem and design a tech solution</span></li>
-              <li class="flex gap-3"><i class="fa-solid fa-check text-cyan-400 mt-1"></i><span>Combine skills from earlier modules into one project</span></li>
-              <li class="flex gap-3"><i class="fa-solid fa-check text-cyan-400 mt-1"></i><span>Document process, testing and improvements</span></li>
-              <li class="flex gap-3"><i class="fa-solid fa-check text-cyan-400 mt-1"></i><span>Present and pitch a final innovation showcase</span></li>
-            </ul>
+
+        <div class="grid lg:grid-cols-2 gap-10 items-center">
+          <div>
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-panel border border-purple-500/30 text-purple-400 text-xs sm:text-sm font-semibold mb-5">
+              <i class="fa-solid fa-lightbulb"></i>
+              Year 2 · Module 8 · Invent, Innovate & Build
+            </div>
+
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white mb-5 leading-tight">
+              Module 8:
+              <span class="gradient-text">Young Innovators</span>
+            </h1>
+
+            <p class="text-gray-300 text-base sm:text-lg leading-relaxed mb-6">
+              From ideas to inventions. Students bring together coding, artificial intelligence, engineering, design and robotics to identify a real-world problem, develop a solution, build a prototype, test it and present their work.
+            </p>
+
+            <div class="flex flex-wrap gap-3 mb-7">
+              <span class="px-3 py-2 rounded-lg glass-panel text-sm text-cyan-300"><i class="fa-regular fa-calendar mr-2"></i>9 Weeks</span>
+              <span class="px-3 py-2 rounded-lg glass-panel text-sm text-cyan-300"><i class="fa-solid fa-book-open mr-2"></i>18 Lessons</span>
+              <span class="px-3 py-2 rounded-lg glass-panel text-sm text-cyan-300"><i class="fa-regular fa-clock mr-2"></i>45–60 Min</span>
+              <span class="px-3 py-2 rounded-lg glass-panel text-sm text-cyan-300"><i class="fa-solid fa-people-group mr-2"></i>Team Projects</span>
+            </div>
+
+            <p class="text-gray-400 text-sm leading-relaxed">
+              <strong class="text-gray-200">The final mission:</strong>
+              Create something useful, explain how it works, demonstrate what was learned and share the journey as a young innovator.
+            </p>
           </div>
-          <div class="glass-panel rounded-2xl p-6 sm:p-8">
-            <h2 class="text-xl font-bold text-white mb-4">Topics covered</h2>
-            <div class="flex flex-wrap gap-2">
-              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-cyan-950/50 border border-cyan-800/40 text-cyan-300">Innovation process</span>
-              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-cyan-950/50 border border-cyan-800/40 text-cyan-300">Project management</span>
-              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-cyan-950/50 border border-cyan-800/40 text-cyan-300">Prototype & test</span>
-              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-cyan-950/50 border border-cyan-800/40 text-cyan-300">Pitch & showcase</span>
+
+          <div class="relative">
+            <img
+              src="../images/96.webp"
+              alt="Young innovators working on a creative technology project"
+              class="w-full h-72 sm:h-96 object-cover rounded-2xl border border-gray-700 shadow-2xl"
+              loading="eager"
+            >
+            <div class="absolute bottom-4 left-4 right-4 glass-panel rounded-xl p-4">
+              <p class="text-cyan-300 text-xs font-bold uppercase tracking-wider mb-1">The capstone experience</p>
+              <p class="text-white font-semibold">Imagine · Design · Build · Test · Improve · Showcase</p>
             </div>
           </div>
         </div>
-        <aside class="space-y-6">
-          <div class="glass-panel rounded-2xl p-6"><h3 class="text-sm font-semibold text-gray-400 uppercase tracking-wide mb-3">Programme year</h3><p class="text-white font-bold text-lg">Year 2</p><p class="text-gray-400 text-sm mt-1">Invent, Innovate & Build</p></div>
-          <div class="glass-panel rounded-2xl p-6"><h3 class="text-sm font-semibold text-gray-400 uppercase tracking-wide mb-3">Tools & materials</h3><p class="text-gray-300 text-sm leading-relaxed">Prior module tools, presentation tools, maker materials</p></div>
-          <div class="glass-panel rounded-2xl p-6 border border-cyan-500/20"><h3 class="text-sm font-semibold text-cyan-400 mb-2">For schools</h3><p class="text-gray-400 text-sm mb-4">Bring this module to your campus as part of our two-year school programme.</p><a href="../programs/robotics-training-with-school-partnerships.html" class="inline-flex items-center gap-2 text-sm font-semibold text-cyan-300 hover:text-cyan-200">School partnerships <i class="fa-solid fa-arrow-right"></i></a></div>
-        </aside>
+
+        <div class="mt-9 glass-panel rounded-xl p-4 sm:p-5">
+          <p class="text-sm text-gray-300 leading-relaxed">
+            <i class="fa-solid fa-graduation-cap text-cyan-400 mr-2"></i>
+            <strong class="text-white">School delivery model:</strong>
+            AI & Robotics Club provides the curriculum and trains teachers through its educator certification programme. Trained school teachers deliver lessons, while schools manage their own classroom arrangements and student participation.
+          </p>
+        </div>
+
       </div>
     </section>
-    <section class="py-8 border-t border-gray-800/80">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
-        <a href="module-7-smart-robotics.html" class="text-sm text-gray-400 hover:text-cyan-300"><i class="fa-solid fa-arrow-left mr-1"></i> Module 7</a>
-        <a href="index.html" class="text-sm text-gray-500 hover:text-gray-300">All modules</a>
-        <span></span>
+
+    <!-- MODULE OVERVIEW -->
+    <section class="py-12 lg:py-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="grid lg:grid-cols-3 gap-8">
+
+          <div class="lg:col-span-2 space-y-8">
+
+            <div class="glass-panel rounded-2xl p-6 sm:p-8">
+              <p class="section-kicker mb-2">Module overview</p>
+              <h2 class="text-2xl font-bold text-white mb-4">From learning skills to creating solutions</h2>
+              <p class="text-gray-300 leading-relaxed mb-4">
+                This final module gives students an opportunity to use the knowledge and practical skills they have developed throughout the two-year programme. Rather than following only step-by-step instructions, learners take greater ownership of a project.
+              </p>
+              <p class="text-gray-400 text-sm leading-relaxed">
+                Students work individually or in small teams to identify a need, plan an idea, select suitable tools, create a prototype, test it and communicate their results. Projects may be digital, physical or a combination of both.
+              </p>
+            </div>
+
+            <div class="glass-panel rounded-2xl p-6 sm:p-8">
+              <h2 class="text-xl font-bold text-white mb-5">Learning outcomes</h2>
+              <ul class="grid sm:grid-cols-2 gap-4 text-gray-300 text-sm">
+                <li class="flex gap-3"><i class="fa-solid fa-check text-cyan-400 mt-1"></i><span>Identify a real-world problem or opportunity worth exploring.</span></li>
+                <li class="flex gap-3"><i class="fa-solid fa-check text-cyan-400 mt-1"></i><span>Plan a practical solution using a clear design process.</span></li>
+                <li class="flex gap-3"><i class="fa-solid fa-check text-cyan-400 mt-1"></i><span>Combine coding, AI, robotics, electronics or 3D design where appropriate.</span></li>
+                <li class="flex gap-3"><i class="fa-solid fa-check text-cyan-400 mt-1"></i><span>Build a prototype or working digital model.</span></li>
+                <li class="flex gap-3"><i class="fa-solid fa-check text-cyan-400 mt-1"></i><span>Test, identify problems and improve a design.</span></li>
+                <li class="flex gap-3"><i class="fa-solid fa-check text-cyan-400 mt-1"></i><span>Document the process and explain design decisions.</span></li>
+                <li class="flex gap-3"><i class="fa-solid fa-check text-cyan-400 mt-1"></i><span>Work responsibly and collaboratively.</span></li>
+                <li class="flex gap-3"><i class="fa-solid fa-check text-cyan-400 mt-1"></i><span>Present and demonstrate a completed innovation project.</span></li>
+              </ul>
+            </div>
+
+            <div class="glass-panel rounded-2xl p-6 sm:p-8">
+              <h2 class="text-xl font-bold text-white mb-4">Topics covered</h2>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1.5 rounded-full text-xs font-semibold bg-cyan-950/50 border border-cyan-800/40 text-cyan-300">Innovation process</span>
+                <span class="px-3 py-1.5 rounded-full text-xs font-semibold bg-cyan-950/50 border border-cyan-800/40 text-cyan-300">Problem identification</span>
+                <span class="px-3 py-1.5 rounded-full text-xs font-semibold bg-cyan-950/50 border border-cyan-800/40 text-cyan-300">Project planning</span>
+                <span class="px-3 py-1.5 rounded-full text-xs font-semibold bg-cyan-950/50 border border-cyan-800/40 text-cyan-300">Prototyping</span>
+                <span class="px-3 py-1.5 rounded-full text-xs font-semibold bg-cyan-950/50 border border-cyan-800/40 text-cyan-300">Testing & iteration</span>
+                <span class="px-3 py-1.5 rounded-full text-xs font-semibold bg-cyan-950/50 border border-cyan-800/40 text-cyan-300">Team collaboration</span>
+                <span class="px-3 py-1.5 rounded-full text-xs font-semibold bg-cyan-950/50 border border-cyan-800/40 text-cyan-300">Project documentation</span>
+                <span class="px-3 py-1.5 rounded-full text-xs font-semibold bg-cyan-950/50 border border-cyan-800/40 text-cyan-300">Presentation & showcase</span>
+              </div>
+            </div>
+
+          </div>
+
+          <aside class="space-y-6">
+
+            <div class="glass-panel rounded-2xl p-6">
+              <h3 class="text-sm font-semibold text-gray-400 uppercase tracking-wide mb-3">Programme year</h3>
+              <p class="text-white font-bold text-lg">Year 2</p>
+              <p class="text-gray-400 text-sm mt-1">Invent, Innovate & Build</p>
+              <div class="mt-4 pt-4 border-t border-gray-700">
+                <p class="text-xs text-gray-500 mb-1">Age group</p>
+                <p class="text-gray-200 font-semibold">8–12 years</p>
+              </div>
+            </div>
+
+            <div class="glass-panel rounded-2xl p-6">
+              <h3 class="text-sm font-semibold text-gray-400 uppercase tracking-wide mb-3">Tools & materials</h3>
+              <ul class="space-y-2 text-gray-300 text-sm">
+                <li><i class="fa-solid fa-laptop text-cyan-400 mr-2"></i>Computers or tablets</li>
+                <li><i class="fa-solid fa-code text-cyan-400 mr-2"></i>Coding platforms</li>
+                <li><i class="fa-solid fa-robot text-cyan-400 mr-2"></i>Robotics kits and sensors</li>
+                <li><i class="fa-solid fa-cubes text-cyan-400 mr-2"></i>Maker and modelling materials</li>
+                <li><i class="fa-solid fa-scissors text-cyan-400 mr-2"></i>Cardboard and craft supplies</li>
+                <li><i class="fa-solid fa-display text-cyan-400 mr-2"></i>Presentation tools</li>
+              </ul>
+              <p class="text-gray-500 text-xs mt-4">Select tools according to the project, available equipment and school resources.</p>
+            </div>
+
+            <div class="glass-panel rounded-2xl p-6 border border-cyan-500/20">
+              <h3 class="text-sm font-semibold text-cyan-400 mb-2">For schools</h3>
+              <p class="text-gray-400 text-sm mb-4">
+                Bring the two-year AI, coding and robotics programme to your campus with curriculum resources and teacher training.
+              </p>
+              <a href="../programs/robotics-training-with-school-partnerships.html" class="inline-flex items-center gap-2 text-sm font-semibold text-cyan-300 hover:text-cyan-200">
+                School partnerships <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+
+          </aside>
+        </div>
       </div>
     </section>
+
+    <!-- PROJECT INSPIRATION -->
+    <section class="py-12 border-y border-gray-800/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="max-w-3xl mb-8">
+          <p class="section-kicker mb-2">Project inspiration</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mb-3">What can young innovators create?</h2>
+          <p class="text-gray-400 text-sm leading-relaxed">
+            Projects should respond to a problem, interest or opportunity. These examples are starting points; students should be encouraged to develop their own ideas.
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+
+          <div class="glass-panel rounded-2xl p-4">
+            <img src="../images/97.webp" alt="Creative robotics and engineering project inspiration" class="project-image mb-4" loading="lazy">
+            <h3 class="text-white font-bold mb-2">Smart Helpers</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">Design a model that helps with a simple everyday task, using sensors, motors or programmed responses.</p>
+          </div>
+
+          <div class="glass-panel rounded-2xl p-4">
+            <img src="../images/98.webp" alt="Student coding and digital project inspiration" class="project-image mb-4" loading="lazy">
+            <h3 class="text-white font-bold mb-2">Digital Solutions</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">Create an educational game, interactive story, simple app prototype or digital awareness project.</p>
+          </div>
+
+          <div class="glass-panel rounded-2xl p-4">
+            <img src="../images/99.webp" alt="Student maker project and prototype inspiration" class="project-image mb-4" loading="lazy">
+            <h3 class="text-white font-bold mb-2">Inventor's Workshop</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">Build a physical prototype, model, miniature environment or useful invention from suitable materials.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- TEACHING APPROACH -->
+    <section class="py-12 lg:py-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="grid lg:grid-cols-2 gap-8 items-center">
+
+          <div>
+            <p class="section-kicker mb-2">Teaching approach</p>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white mb-4">Students lead the creation process</h2>
+            <p class="text-gray-400 text-sm leading-relaxed mb-5">
+              The teacher acts as a facilitator and mentor. Students make design choices, experiment with different approaches, learn from unsuccessful attempts and improve their solutions.
+            </p>
+
+            <div class="space-y-4">
+              <div class="flex gap-3">
+                <span class="number-chip">01</span>
+                <div><h3 class="text-white font-semibold">Explore a problem</h3><p class="text-gray-400 text-sm">Observe, ask questions and identify who might benefit from a solution.</p></div>
+              </div>
+              <div class="flex gap-3">
+                <span class="number-chip">02</span>
+                <div><h3 class="text-white font-semibold">Imagine and plan</h3><p class="text-gray-400 text-sm">Sketch ideas, discuss alternatives and choose a realistic project.</p></div>
+              </div>
+              <div class="flex gap-3">
+                <span class="number-chip">03</span>
+                <div><h3 class="text-white font-semibold">Build a prototype</h3><p class="text-gray-400 text-sm">Use suitable coding, design, electronics or maker tools.</p></div>
+              </div>
+              <div class="flex gap-3">
+                <span class="number-chip">04</span>
+                <div><h3 class="text-white font-semibold">Test and improve</h3><p class="text-gray-400 text-sm">Try the solution, identify limitations and make changes.</p></div>
+              </div>
+              <div class="flex gap-3">
+                <span class="number-chip">05</span>
+                <div><h3 class="text-white font-semibold">Present and reflect</h3><p class="text-gray-400 text-sm">Demonstrate the project and explain the learning journey.</p></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-panel rounded-2xl p-6 sm:p-8">
+            <h3 class="text-white font-bold text-lg mb-5">Suggested 50-minute lesson structure</h3>
+            <div class="space-y-4">
+              <div>
+                <div class="flex justify-between text-sm mb-1"><span class="text-gray-300">Warm-up and review</span><span class="text-cyan-300">5 min</span></div>
+                <div class="h-2 rounded-full bg-gray-800"><div class="h-2 rounded-full bg-cyan-400" style="width:10%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between text-sm mb-1"><span class="text-gray-300">Concept and planning</span><span class="text-cyan-300">8 min</span></div>
+                <div class="h-2 rounded-full bg-gray-800"><div class="h-2 rounded-full bg-indigo-400" style="width:16%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between text-sm mb-1"><span class="text-gray-300">Teacher demonstration</span><span class="text-cyan-300">12 min</span></div>
+                <div class="h-2 rounded-full bg-gray-800"><div class="h-2 rounded-full bg-purple-400" style="width:24%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between text-sm mb-1"><span class="text-gray-300">Guided project work</span><span class="text-cyan-300">15 min</span></div>
+                <div class="h-2 rounded-full bg-gray-800"><div class="h-2 rounded-full bg-cyan-400" style="width:30%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between text-sm mb-1"><span class="text-gray-300">Reflection and assessment</span><span class="text-cyan-300">5 min</span></div>
+                <div class="h-2 rounded-full bg-gray-800"><div class="h-2 rounded-full bg-indigo-400" style="width:10%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between text-sm mb-1"><span class="text-gray-300">Sharing and close</span><span class="text-cyan-300">5 min</span></div>
+                <div class="h-2 rounded-full bg-gray-800"><div class="h-2 rounded-full bg-purple-400" style="width:10%"></div></div>
+              </div>
+            </div>
+            <p class="text-gray-500 text-xs mt-5">Teachers may adjust the timings for 45–60 minute lessons and longer project-building sessions.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- LESSON PLAN -->
+    <section class="py-12 lg:py-16 border-t border-gray-800/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="mb-9">
+          <p class="section-kicker mb-2">Complete teaching plan</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mb-3">9-week learning journey</h2>
+          <p class="text-gray-400 text-sm leading-relaxed max-w-3xl">
+            Eighteen lessons guide learners from identifying a problem to presenting a completed innovation project. Each week contains two lessons, with time for planning, making, testing and reflection.
+          </p>
+        </div>
+
+        <!-- WEEK 1 -->
+        <div class="mb-8">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="number-chip">W1</span>
+            <div><h3 class="text-white font-bold">Think Like an Innovator</h3><p class="text-gray-500 text-xs">Discover problems and opportunities</p></div>
+          </div>
+
+          <div class="space-y-3">
+            <details class="lesson-card">
+              <summary class="p-5 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3"><span class="text-cyan-400 text-xs font-bold">L01</span><span class="text-white font-semibold">What Is Innovation?</span></div>
+                <i class="fa-solid fa-chevron-down chevron text-gray-500"></i>
+              </summary>
+              <div class="lesson-content p-5 space-y-4">
+                <div><h4>Learning objective</h4><p>Understand innovation as the process of developing or improving ideas, products or methods to address a need.</p></div>
+                <div><h4>Key ideas</h4><p>Invention and improvement; identifying needs; creativity; usefulness; learning through experimentation.</p></div>
+                <div><h4>Materials</h4><p>Everyday objects, pictures of inventions, sticky notes, paper and markers.</p></div>
+                <div><h4>Teacher preparation</h4><p>Prepare examples of familiar solutions such as a water-saving device, an accessible tool, a helpful app or a simple automated system.</p></div>
+                <div><h4>Teacher demonstration</h4><p>Show an everyday object and discuss the problem it solves. Ask how it could be improved for a different user or situation.</p></div>
+                <div><h4>Student activity</h4><p>In small groups, examine everyday challenges at school or home. List possible improvements and explain who would benefit.</p></div>
+                <div><h4>Expected output</h4><p>A list of problems and a set of initial innovation ideas.</p></div>
+                <div><h4>Assessment</h4><p>Can the learner describe a problem and suggest a useful improvement?</p></div>
+                <div><h4>Extension</h4><p>Ask students to find an invention that has changed over time and explain what was improved.</p></div>
+              </div>
+            </details>
+
+            <details class="lesson-card">
+              <summary class="p-5 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3"><span class="text-cyan-400 text-xs font-bold">L02</span><span class="text-white font-semibold">Finding a Problem Worth Solving</span></div>
+                <i class="fa-solid fa-chevron-down chevron text-gray-500"></i>
+              </summary>
+              <div class="lesson-content p-5 space-y-4">
+                <div><h4>Learning objective</h4><p>Observe a situation, identify a specific need and describe it clearly.</p></div>
+                <div><h4>Key ideas</h4><p>Observation, empathy, users, needs, problem statements and practical project scope.</p></div>
+                <div><h4>Materials</h4><p>Observation sheets, pencils, sticky notes and classroom scenario cards.</p></div>
+                <div><h4>Teacher preparation</h4><p>Prepare safe, familiar scenarios such as organising classroom supplies, reminding people to save energy or helping visitors find a room.</p></div>
+                <div><h4>Teacher demonstration</h4><p>Turn a broad statement such as "school needs technology" into a specific problem: "Students need a clearer way to organise shared classroom equipment."</p></div>
+                <div><h4>Student activity</h4><p>Choose a situation, identify who experiences the problem and write a simple problem statement.</p></div>
+                <div><h4>Expected output</h4><p>One clearly described problem for each student or team.</p></div>
+                <div><h4>Assessment</h4><p>Check that the problem is understandable, relevant and suitable for a school project.</p></div>
+                <div><h4>Extension</h4><p>Ask learners how they could find out whether their proposed problem is genuinely important to the intended user.</p></div>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <!-- WEEK 2 -->
+        <div class="mb-8">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="number-chip">W2</span>
+            <div><h3 class="text-white font-bold">Imagine and Plan</h3><p class="text-gray-500 text-xs">Generate ideas and choose a solution</p></div>
+          </div>
+
+          <div class="space-y-3">
+            <details class="lesson-card">
+              <summary class="p-5 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3"><span class="text-cyan-400 text-xs font-bold">L03</span><span class="text-white font-semibold">Brainstorming and Creative Thinking</span></div>
+                <i class="fa-solid fa-chevron-down chevron text-gray-500"></i>
+              </summary>
+              <div class="lesson-content p-5 space-y-4">
+                <div><h4>Learning objective</h4><p>Generate several possible solutions before selecting one idea.</p></div>
+                <div><h4>Key ideas</h4><p>Brainstorming, creative alternatives, collaboration, listening and evaluating ideas.</p></div>
+                <div><h4>Materials</h4><p>Paper, markers, sticky notes and idea-generation worksheets.</p></div>
+                <div><h4>Teacher preparation</h4><p>Prepare a simple design challenge and model how to generate multiple ideas without immediately judging them.</p></div>
+                <div><h4>Teacher demonstration</h4><p>Demonstrate how one problem can have several possible solutions: a physical model, a digital tool, a programmed device or a redesigned process.</p></div>
+                <div><h4>Student activity</h4><p>Generate at least three ideas for the problem selected in Lesson 2. Sketch or describe each one.</p></div>
+                <div><h4>Expected output</h4><p>An idea sheet showing multiple possible solutions.</p></div>
+                <div><h4>Assessment</h4><p>Observe whether learners contribute ideas and consider alternatives.</p></div>
+                <div><h4>Extension</h4><p>Combine two different ideas into a new solution.</p></div>
+              </div>
+            </details>
+
+            <details class="lesson-card">
+              <summary class="p-5 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3"><span class="text-cyan-400 text-xs font-bold">L04</span><span class="text-white font-semibold">Selecting an Idea and Planning a Project</span></div>
+                <i class="fa-solid fa-chevron-down chevron text-gray-500"></i>
+              </summary>
+              <div class="lesson-content p-5 space-y-4">
+                <div><h4>Learning objective</h4><p>Select a manageable solution and plan the main stages of its development.</p></div>
+                <div><h4>Key ideas</h4><p>Purpose, user, features, available resources, project scope and success criteria.</p></div>
+                <div><h4>Materials</h4><p>Project planning sheets, pencils and sample project plans.</p></div>
+                <div><h4>Teacher preparation</h4><p>Prepare a simple planning template with problem, user, solution, tools, tasks and expected result.</p></div>
+                <div><h4>Teacher demonstration</h4><p>Show how to compare ideas by usefulness, feasibility, available materials and time.</p></div>
+                <div><h4>Student activity</h4><p>Choose one idea and complete a project plan. Decide whether it will be a digital project, physical prototype or integrated model.</p></div>
+                <div><h4>Expected output</h4><p>A project proposal and a simple list of tasks.</p></div>
+                <div><h4>Assessment</h4><p>Check that the project has a clear purpose and can realistically be attempted with available resources.</p></div>
+                <div><h4>Extension</h4><p>Ask teams to divide the project into smaller tasks and assign responsibilities fairly.</p></div>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <!-- WEEK 3 -->
+        <div class="mb-8">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="number-chip">W3</span>
+            <div><h3 class="text-white font-bold">Design the Solution</h3><p class="text-gray-500 text-xs">Sketch, model and prepare to build</p></div>
+          </div>
+
+          <div class="space-y-3">
+            <details class="lesson-card">
+              <summary class="p-5 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3"><span class="text-cyan-400 text-xs font-bold">L05</span><span class="text-white font-semibold">Sketching and Designing a Prototype</span></div>
+                <i class="fa-solid fa-chevron-down chevron text-gray-500"></i>
+              </summary>
+              <div class="lesson-content p-5 space-y-4">
+                <div><h4>Learning objective</h4><p>Represent a proposed solution visually before construction begins.</p></div>
+                <div><h4>Key ideas</h4><p>Sketches, labels, dimensions, components, layout and design communication.</p></div>
+                <div><h4>Materials</h4><p>Drawing paper, pencils, rulers, coloured markers and optional modelling software.</p></div>
+                <div><h4>Teacher preparation</h4><p>Prepare examples of simple labelled sketches and a basic prototype plan.</p></div>
+                <div><h4>Teacher demonstration</h4><p>Sketch a simple device or app screen. Label its main parts and explain how a user would interact with it.</p></div>
+                <div><h4>Student activity</h4><p>Create a labelled sketch of the proposed solution. Include important parts and show how the idea should work.</p></div>
+                <div><h4>Expected output</h4><p>A first design sketch or screen layout.</p></div>
+                <div><h4>Assessment</h4><p>Check whether the sketch communicates the main idea and its important features.</p></div>
+                <div><h4>Extension</h4><p>Create a second version that improves usability, appearance or accessibility.</p></div>
+              </div>
+            </details>
+
+            <details class="lesson-card">
+              <summary class="p-5 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3"><span class="text-cyan-400 text-xs font-bold">L06</span><span class="text-white font-semibold">Choosing Technology and Materials</span></div>
+                <i class="fa-solid fa-chevron-down chevron text-gray-500"></i>
+              </summary>
+              <div class="lesson-content p-5 space-y-4">
+                <div><h4>Learning objective</h4><p>Choose suitable tools and materials based on what the project needs to do.</p></div>
+                <div><h4>Key ideas</h4><p>Inputs, outputs, sensors, motors, coding, digital interfaces, structural materials and practical constraints.</p></div>
+                <div><h4>Materials</h4><p>Sample robotics kits, safe craft materials, computers, tablets and project sketches.</p></div>
+                <div><h4>Teacher preparation</h4><p>Display available tools and explain their basic purposes. Review safe handling and school equipment rules.</p></div>
+                <div><h4>Teacher demonstration</h4><p>Compare possible ways to build a simple solution. Explain why a paper prototype may be enough for one idea while another may need a sensor or programmed output.</p></div>
+                <div><h4>Student activity</h4><p>Make a resource list and explain why each selected tool or material is needed.</p></div>
+                <div><h4>Expected output</h4><p>A project materials and technology checklist.</p></div>
+                <div><h4>Assessment</h4><p>Ask learners to justify their choices in relation to the project purpose.</p></div>
+                <div><h4>Extension</h4><p>Identify a low-cost alternative if a preferred tool or component is unavailable.</p></div>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <!-- WEEK 4 -->
+        <div class="mb-8">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="number-chip">W4</span>
+            <div><h3 class="text-white font-bold">Build the First Version</h3><p class="text-gray-500 text-xs">Turn a plan into a prototype</p></div>
+          </div>
+
+          <div class="space-y-3">
+            <details class="lesson-card">
+              <summary class="p-5 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3"><span class="text-cyan-400 text-xs font-bold">L07</span><span class="text-white font-semibold">Building the First Prototype</span></div>
+                <i class="fa-solid fa-chevron-down chevron text-gray-500"></i>
+              </summary>
+              <div class="lesson-content p-5 space-y-4">
+                <div><h4>Learning objective</h4><p>Build a basic first version of the planned project.</p></div>
+                <div><h4>Key ideas</h4><p>Prototype, components, assembly, structure, minimum working features and safe making.</p></div>
+                <div><h4>Materials</h4><p>Selected project materials, cardboard, craft supplies, robotics kits or computers.</p></div>
+                <div><h4>Teacher preparation</h4><p>Check equipment and prepare a safe work area. Identify which steps need direct teacher supervision.</p></div>
+                <div><h4>Teacher demonstration</h4><p>Demonstrate a simple prototype-building process. Emphasise starting with the essential feature rather than trying to build everything at once.</p></div>
+                <div><h4>Student activity</h4><p>Begin constructing the project. Teams record what they have completed and what remains to be done.</p></div>
+                <div><h4>Expected output</h4><p>A first physical model, digital prototype or partially working project.</p></div>
+                <div><h4>Assessment</h4><p>Observe safe tool use, teamwork and progress against the project plan.</p></div>
+                <div><h4>Extension</h4><p>Ask students to identify one feature they could simplify to make the first version achievable.</p></div>
+              </div>
+            </details>
+
+            <details class="lesson-card">
+              <summary class="p-5 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3"><span class="text-cyan-400 text-xs font-bold">L08</span><span class="text-white font-semibold">Programming and Integrating Project Features</span></div>
+                <i class="fa-solid fa-chevron-down chevron text-gray-500"></i>
+              </summary>
+              <div class="lesson-content p-5 space-y-4">
+                <div><h4>Learning objective</h4><p>Use relevant programming or digital tools to add an interactive feature to a project.</p></div>
+                <div><h4>Key ideas</h4><p>Events, sequences, conditions, variables, inputs and outputs, depending on the project.</p></div>
+                <div><h4>Materials</h4><p>Computers, approved coding platforms, robotics equipment or project-specific materials.</p></div>
+                <div><h4>Teacher preparation</h4><p>Prepare a short demonstration relevant to the projects being developed. Offer a non-programming alternative where appropriate.</p></div>
+                <div><h4>Teacher demonstration</h4><p>Show how a simple event or input can trigger an output, such as a message, animation, sound or motor response.</p></div>
+                <div><h4>Student activity</h4><p>Add one essential interactive or functional feature to the prototype. Test it with teacher guidance.</p></div>
+                <div><h4>Expected output</h4><p>A prototype with at least one demonstrated feature or interaction.</p></div>
+                <div><h4>Assessment</h4><p>Ask learners to explain what triggers the feature and what happens in response.</p></div>
+                <div><h4>Extension</h4><p>Add a second feature or improve the reliability of the first one.</p></div>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <!-- WEEK 5 -->
+        <div class="mb-8">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="number-chip">W5</span>
+            <div><h3 class="text-white font-bold">Make It Work Better</h3><p class="text-gray-500 text-xs">Test, debug and improve</p></div>
+          </div>
+
+          <div class="space-y-3">
+            <details class="lesson-card">
+              <summary class="p-5 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3"><span class="text-cyan-400 text-xs font-bold">L09</span><span class="text-white font-semibold">Testing and Finding Problems</span></div>
+                <i class="fa-solid fa-chevron-down chevron text-gray-500"></i>
+              </summary>
+              <div class="lesson-content p-5 space-y-4">
+                <div><h4>Learning objective</h4><p>Test a prototype against its intended purpose and identify areas that need improvement.</p></div>
+                <div><h4>Key ideas</h4><p>Testing, observations, expected results, actual results, errors and feedback.</p></div>
+                <div><h4>Materials</h4><p>Project prototypes, test sheets, pencils and relevant equipment.</p></div>
+                <div><h4>Teacher preparation</h4><p>Prepare simple test questions: Does it work? Is it easy to use? Does it solve the intended problem?</p></div>
+                <div><h4>Teacher demonstration</h4><p>Test a sample prototype and record what worked, what did not and what should be changed.</p></div>
+                <div><h4>Student activity</h4><p>Run at least two tests. Record observations and compare the result with the original project goal.</p></div>
+                <div><h4>Expected output</h4><p>A test record showing successes and areas for improvement.</p></div>
+                <div><h4>Assessment</h4><p>Check that students can identify a specific issue using evidence from testing.</p></div>
+                <div><h4>Extension</h4><p>Invite another team to test the prototype and provide constructive feedback.</p></div>
+              </div>
+            </details>
+
+            <details class="lesson-card">
+              <summary class="p-5 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3"><span class="text-cyan-400 text-xs font-bold">L10</span><span class="text-white font-semibold">Debugging and Improving the Design</span></div>
+                <i class="fa-solid fa-chevron-down chevron text-gray-500"></i>
+              </summary>
+              <div class="lesson-content p-5 space-y-4">
+                <div><h4>Learning objective</h4><p>Make purposeful changes to improve the project after testing.</p></div>
+                <div><h4>Key ideas</h4><p>Debugging, iteration, design improvements, troubleshooting and learning from mistakes.</p></div>
+                <div><h4>Materials</h4><p>Project materials, coding tools, test records and design sketches.</p></div>
+                <div><h4>Teacher preparation</h4><p>Prepare an example showing a simple problem, its possible cause and a change that improves the result.</p></div>
+                <div><h4>Teacher demonstration</h4><p>Model a systematic approach: describe the problem, check one possible cause, make a change and test again.</p></div>
+                <div><h4>Student activity</h4><p>Choose one issue from Lesson 9, make a change and compare the new result with the earlier version.</p></div>
+                <div><h4>Expected output</h4><p>An improved prototype and a brief record of the change.</p></div>
+                <div><h4>Assessment</h4><p>Ask students to explain what they changed and why.</p></div>
+                <div><h4>Extension</h4><p>Make a second improvement and document whether it made a measurable difference.</p></div>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <!-- WEEK 6 -->
+        <div class="mb-8">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="number-chip">W6</span>
+            <div><h3 class="text-white font-bold">Responsible and Useful Innovation</h3><p class="text-gray-500 text-xs">Think about people, safety and impact</p></div>
+          </div>
+
+          <div class="space-y-3">
+            <details class="lesson-card">
+              <summary class="p-5 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3"><span class="text-cyan-400 text-xs font-bold">L11</span><span class="text-white font-semibold">Designing for People and Accessibility</span></div>
+                <i class="fa-solid fa-chevron-down chevron text-gray-500"></i>
+              </summary>
+              <div class="lesson-content p-5 space-y-4">
+                <div><h4>Learning objective</h4><p>Consider different users and make a project easier and more useful for them.</p></div>
+                <div><h4>Key ideas</h4><p>User needs, accessibility, clear instructions, inclusive design and ease of use.</p></div>
+                <div><h4>Materials</h4><p>Project prototypes, user scenario cards and feedback sheets.</p></div>
+                <div><h4>Teacher preparation</h4><p>Prepare examples of design choices such as readable text, clear controls, simple instructions and alternative ways to interact.</p></div>
+                <div><h4>Teacher demonstration</h4><p>Compare two versions of a simple interface or object. Discuss which is easier to understand and why.</p></div>
+                <div><h4>Student activity</h4><p>Review the project from the perspective of its intended user. Suggest and make one improvement.</p></div>
+                <div><h4>Expected output</h4><p>A user-focused improvement to the prototype.</p></div>
+                <div><h4>Assessment</h4><p>Ask learners to explain who their project is designed for and how they considered that user's needs.</p></div>
+                <div><h4>Extension</h4><p>Ask another student to use the project without instructions and observe where they need help.</p></div>
+              </div>
+            </details>
+
+            <details class="lesson-card">
+              <summary class="p-5 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3"><span class="text-cyan-400 text-xs font-bold">L12</span><span class="text-white font-semibold">Safe, Ethical and Responsible Projects</span></div>
+                <i class="fa-solid fa-chevron-down chevron text-gray-500"></i>
+              </summary>
+              <div class="lesson-content p-5 space-y-4">
+                <div><h4>Learning objective</h4><p>Recognise basic responsibilities when designing and demonstrating technology projects.</p></div>
+                <div><h4>Key ideas</h4><p>Physical safety, privacy, permission, respectful content, responsible AI use and honest communication.</p></div>
+                <div><h4>Materials</h4><p>Safety checklist, project examples and classroom discussion cards.</p></div>
+                <div><h4>Teacher preparation</h4><p>Review school safety procedures and prepare examples involving safe materials, personal data and responsible technology use.</p></div>
+                <div><h4>Teacher demonstration</h4><p>Discuss why projects should not collect private information unnecessarily, expose people to danger or make unsupported claims.</p></div>
+                <div><h4>Student activity</h4><p>Complete a responsibility checklist for the project. Identify possible risks and ways to reduce them.</p></div>
+                <div><h4>Expected output</h4><p>A completed project safety and responsibility checklist.</p></div>
+                <div><h4>Assessment</h4><p>Check that learners can identify at least one relevant risk and explain how to address it.</p></div>
+                <div><h4>Extension</h4><p>Write a short statement explaining how the project is intended to help people without causing avoidable harm.</p></div>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <!-- WEEK 7 -->
+        <div class="mb-8">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="number-chip">W7</span>
+            <div><h3 class="text-white font-bold">Prepare the Final Project</h3><p class="text-gray-500 text-xs">Refine, document and organise</p></div>
+          </div>
+
+          <div class="space-y-3">
+            <details class="lesson-card">
+              <summary class="p-5 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3"><span class="text-cyan-400 text-xs font-bold">L13</span><span class="text-white font-semibold">Refining the Final Prototype</span></div>
+                <i class="fa-solid fa-chevron-down chevron text-gray-500"></i>
+              </summary>
+              <div class="lesson-content p-5 space-y-4">
+                <div><h4>Learning objective</h4><p>Improve the prototype and ensure its main features are ready for demonstration.</p></div>
+                <div><h4>Key ideas</h4><p>Quality, reliability, final adjustments, project scope and completion priorities.</p></div>
+                <div><h4>Materials</h4><p>Project equipment, tools, components and improvement checklist.</p></div>
+                <div><h4>Teacher preparation</h4><p>Prepare a final review checklist covering the project purpose, main feature, safety and demonstration readiness.</p></div>
+                <div><h4>Teacher demonstration</h4><p>Show how to prioritise essential improvements rather than adding unnecessary features at the last moment.</p></div>
+                <div><h4>Student activity</h4><p>Complete the most important improvements and run a final functional test.</p></div>
+                <div><h4>Expected output</h4><p>A stable project prototype ready for documentation and presentation preparation.</p></div>
+                <div><h4>Assessment</h4><p>Review whether the project demonstrates its main intended function.</p></div>
+                <div><h4>Extension</h4><p>Prepare a future-improvements list for features that cannot be completed within the module.</p></div>
+              </div>
+            </details>
+
+            <details class="lesson-card">
+              <summary class="p-5 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3"><span class="text-cyan-400 text-xs font-bold">L14</span><span class="text-white font-semibold">Documenting the Innovation Journey</span></div>
+                <i class="fa-solid fa-chevron-down chevron text-gray-500"></i>
+              </summary>
+              <div class="lesson-content p-5 space-y-4">
+                <div><h4>Learning objective</h4><p>Record the stages of project development and explain how the final result evolved.</p></div>
+                <div><h4>Key ideas</h4><p>Project journals, labelled diagrams, progress photographs where permitted, test results and reflection.</p></div>
+                <div><h4>Materials</h4><p>Project journals, presentation software, approved school devices and project records.</p></div>
+                <div><h4>Teacher preparation</h4><p>Prepare a simple documentation template: problem, first idea, design, build, test, changes and final result.</p></div>
+                <div><h4>Teacher demonstration</h4><p>Show how a short project record can explain both successful work and changes made after difficulties.</p></div>
+                <div><h4>Student activity</h4><p>Create a project record with sketches, explanations, test observations and selected images where school policy permits.</p></div>
+                <div><h4>Expected output</h4><p>A project journal or digital portfolio.</p></div>
+                <div><h4>Assessment</h4><p>Check whether the record clearly explains the process, not only the finished product.</p></div>
+                <div><h4>Extension</h4><p>Add a short "What I would improve next" reflection.</p></div>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <!-- WEEK 8 -->
+        <div class="mb-8">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="number-chip">W8</span>
+            <div><h3 class="text-white font-bold">Communicate the Innovation</h3><p class="text-gray-500 text-xs">Prepare a demonstration and presentation</p></div>
+          </div>
+
+          <div class="space-y-3">
+            <details class="lesson-card">
+              <summary class="p-5 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3"><span class="text-cyan-400 text-xs font-bold">L15</span><span class="text-white font-semibold">Creating a Project Presentation</span></div>
+                <i class="fa-solid fa-chevron-down chevron text-gray-500"></i>
+              </summary>
+              <div class="lesson-content p-5 space-y-4">
+                <div><h4>Learning objective</h4><p>Organise project information into a clear and engaging presentation.</p></div>
+                <div><h4>Key ideas</h4><p>Project title, problem, solution, tools, process, demonstration and learning outcomes.</p></div>
+                <div><h4>Materials</h4><p>Presentation software or poster materials, project records and prototype.</p></div>
+                <div><h4>Teacher preparation</h4><p>Prepare a short example presentation with a clear beginning, middle and end.</p></div>
+                <div><h4>Teacher demonstration</h4><p>Explain how to present the problem first, then the solution, how it was made and what was learned.</p></div>
+                <div><h4>Student activity</h4><p>Create a short presentation or poster using original project content and approved images.</p></div>
+                <div><h4>Expected output</h4><p>A project presentation or display board.</p></div>
+                <div><h4>Assessment</h4><p>Check clarity, organisation, accuracy and whether the presentation explains the project's purpose.</p></div>
+                <div><h4>Extension</h4><p>Create a short project title or slogan that communicates the main benefit.</p></div>
+              </div>
+            </details>
+
+            <details class="lesson-card">
+              <summary class="p-5 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3"><span class="text-cyan-400 text-xs font-bold">L16</span><span class="text-white font-semibold">Demonstration Practice and Project Pitch</span></div>
+                <i class="fa-solid fa-chevron-down chevron text-gray-500"></i>
+              </summary>
+              <div class="lesson-content p-5 space-y-4">
+                <div><h4>Learning objective</h4><p>Explain the project confidently and demonstrate its main features.</p></div>
+                <div><h4>Key ideas</h4><p>Clear speaking, demonstration sequence, teamwork, answering questions and constructive feedback.</p></div>
+                <div><h4>Materials</h4><p>Completed prototypes, presentation materials and feedback sheets.</p></div>
+                <div><h4>Teacher preparation</h4><p>Set up a practice area and prepare simple audience questions about the problem, solution and testing.</p></div>
+                <div><h4>Teacher demonstration</h4><p>Model a short project pitch that explains what the project does, who it helps and how it works.</p></div>
+                <div><h4>Student activity</h4><p>Practise presenting in pairs or teams. Demonstrate the prototype and receive feedback from classmates.</p></div>
+                <div><h4>Expected output</h4><p>A rehearsed presentation and demonstration plan.</p></div>
+                <div><h4>Assessment</h4><p>Observe confidence, clarity, teamwork and the ability to explain the project accurately.</p></div>
+                <div><h4>Extension</h4><p>Practise answering questions about limitations and possible future improvements.</p></div>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <!-- WEEK 9 -->
+        <div class="mb-8">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="number-chip">W9</span>
+            <div><h3 class="text-white font-bold">Young Innovators Showcase</h3><p class="text-gray-500 text-xs">Present, celebrate and reflect</p></div>
+          </div>
+
+          <div class="space-y-3">
+            <details class="lesson-card">
+              <summary class="p-5 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3"><span class="text-cyan-400 text-xs font-bold">L17</span><span class="text-white font-semibold">Final Project Showcase</span></div>
+                <i class="fa-solid fa-chevron-down chevron text-gray-500"></i>
+              </summary>
+              <div class="lesson-content p-5 space-y-4">
+                <div><h4>Learning objective</h4><p>Present a completed project and demonstrate how it addresses the selected problem.</p></div>
+                <div><h4>Key ideas</h4><p>Communication, demonstration, project explanation, peer learning and celebration of effort.</p></div>
+                <div><h4>Materials</h4><p>Final prototypes, computers, display boards, presentation equipment and assessment sheets.</p></div>
+                <div><h4>Teacher preparation</h4><p>Arrange a classroom showcase. Set presentation time limits and ensure all students have an opportunity to participate.</p></div>
+                <div><h4>Teacher demonstration</h4><p>Explain how the audience should listen, ask respectful questions and provide constructive feedback.</p></div>
+                <div><h4>Student activity</h4><p>Present the project, explain its purpose, demonstrate its main features and respond to questions.</p></div>
+                <div><h4>Expected output</h4><p>A completed project presentation and live or recorded demonstration, where appropriate.</p></div>
+                <div><h4>Assessment</h4><p>Use the project rubric to assess problem understanding, design, functionality, improvement and communication.</p></div>
+                <div><h4>Extension</h4><p>Invite students to suggest how their project could be developed further or used in another setting.</p></div>
+              </div>
+            </details>
+
+            <details class="lesson-card">
+              <summary class="p-5 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3"><span class="text-cyan-400 text-xs font-bold">L18</span><span class="text-white font-semibold">Reflection, Recognition and Next Steps</span></div>
+                <i class="fa-solid fa-chevron-down chevron text-gray-500"></i>
+              </summary>
+              <div class="lesson-content p-5 space-y-4">
+                <div><h4>Learning objective</h4><p>Reflect on the two-year learning journey and recognise personal growth as a young creator.</p></div>
+                <div><h4>Key ideas</h4><p>Reflection, self-assessment, persistence, collaboration, lifelong learning and future possibilities.</p></div>
+                <div><h4>Materials</h4><p>Reflection sheets, portfolios, project records and certificates or recognition materials if provided by the school.</p></div>
+                <div><h4>Teacher preparation</h4><p>Prepare reflection prompts and arrange a final discussion about skills developed across the programme.</p></div>
+                <div><h4>Teacher demonstration</h4><p>Model a thoughtful reflection: what was challenging, what changed, what was learned and what could happen next.</p></div>
+                <div><h4>Student activity</h4><p>Complete a reflection sheet and share one achievement, one challenge and one future idea.</p></div>
+                <div><h4>Expected output</h4><p>A personal reflection and completed project portfolio.</p></div>
+                <div><h4>Assessment</h4><p>Review each learner's ability to explain their progress, contributions and learning.</p></div>
+                <div><h4>Extension</h4><p>Encourage students to continue developing their project or explore a new challenge independently with appropriate guidance.</p></div>
+              </div>
+            </details>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ASSESSMENT -->
+    <section class="py-12 border-y border-gray-800/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="max-w-3xl mb-8">
+          <p class="section-kicker mb-2">Assessment framework</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mb-3">How student projects are assessed</h2>
+          <p class="text-gray-400 text-sm leading-relaxed">
+            Assessment should recognise the complete learning process—not only the appearance or technical complexity of the final product. A simple, well-explained prototype can demonstrate excellent learning.
+          </p>
+        </div>
+
+        <div class="overflow-x-auto glass-panel rounded-2xl">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-white/5 text-cyan-300">
+              <tr>
+                <th class="p-4 font-semibold">Assessment area</th>
+                <th class="p-4 font-semibold">What the teacher looks for</th>
+              </tr>
+            </thead>
+            <tbody class="text-gray-300 divide-y divide-gray-700/70">
+              <tr><td class="p-4 font-semibold text-white">Problem understanding</td><td class="p-4">The student can explain the problem and intended user.</td></tr>
+              <tr><td class="p-4 font-semibold text-white">Planning and creativity</td><td class="p-4">The student develops an idea and makes thoughtful design choices.</td></tr>
+              <tr><td class="p-4 font-semibold text-white">Making and technical skills</td><td class="p-4">The student uses suitable tools and contributes to building the project.</td></tr>
+              <tr><td class="p-4 font-semibold text-white">Testing and improvement</td><td class="p-4">The student tests the project, identifies issues and makes improvements.</td></tr>
+              <tr><td class="p-4 font-semibold text-white">Communication</td><td class="p-4">The student explains the solution and demonstrates its features.</td></tr>
+              <tr><td class="p-4 font-semibold text-white">Teamwork and responsibility</td><td class="p-4">The student collaborates respectfully and follows safe, responsible practices.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid sm:grid-cols-3 gap-4 mt-6">
+          <div class="glass-panel rounded-xl p-5">
+            <i class="fa-solid fa-clipboard-check text-cyan-400 text-xl mb-3"></i>
+            <h3 class="text-white font-semibold mb-1">Teacher observation</h3>
+            <p class="text-gray-400 text-xs leading-relaxed">Monitor participation, practical skills and progress throughout the project.</p>
+          </div>
+          <div class="glass-panel rounded-xl p-5">
+            <i class="fa-solid fa-folder-open text-cyan-400 text-xl mb-3"></i>
+            <h3 class="text-white font-semibold mb-1">Project portfolio</h3>
+            <p class="text-gray-400 text-xs leading-relaxed">Review plans, sketches, tests, changes and final documentation.</p>
+          </div>
+          <div class="glass-panel rounded-xl p-5">
+            <i class="fa-solid fa-comments text-cyan-400 text-xl mb-3"></i>
+            <h3 class="text-white font-semibold mb-1">Final presentation</h3>
+            <p class="text-gray-400 text-xs leading-relaxed">Assess how well students explain and demonstrate their work.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- COMPLETION -->
+    <section class="py-12 lg:py-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="glass-panel rounded-2xl p-6 sm:p-8 lg:p-10">
+          <div class="grid lg:grid-cols-2 gap-8 items-center">
+
+            <div>
+              <p class="section-kicker mb-2">Programme completion</p>
+              <h2 class="text-2xl sm:text-3xl font-bold text-white mb-4">A journey from digital explorer to young innovator</h2>
+              <p class="text-gray-400 text-sm leading-relaxed mb-5">
+                By completing this module, students have the opportunity to demonstrate how they can use technology and creative thinking to develop solutions. The emphasis is on understanding, experimentation, responsible making and the confidence to keep learning.
+              </p>
+              <ul class="space-y-3 text-gray-300 text-sm">
+                <li class="flex gap-3"><i class="fa-solid fa-check-circle text-cyan-400 mt-1"></i><span>Complete a project based on a clearly identified problem or opportunity.</span></li>
+                <li class="flex gap-3"><i class="fa-solid fa-check-circle text-cyan-400 mt-1"></i><span>Build and demonstrate a prototype or digital solution.</span></li>
+                <li class="flex gap-3"><i class="fa-solid fa-check-circle text-cyan-400 mt-1"></i><span>Record testing, feedback and improvements.</span></li>
+                <li class="flex gap-3"><i class="fa-solid fa-check-circle text-cyan-400 mt-1"></i><span>Present the project and reflect on the learning journey.</span></li>
+              </ul>
+            </div>
+
+            <div class="rounded-2xl bg-gradient-to-br from-cyan-950/60 via-indigo-950/50 to-purple-950/60 border border-cyan-500/20 p-7 text-center">
+              <i class="fa-solid fa-award text-5xl text-cyan-300 mb-5"></i>
+              <p class="text-cyan-300 text-xs font-bold uppercase tracking-widest mb-2">Year 2 Capstone</p>
+              <h3 class="text-2xl font-extrabold text-white mb-3">Young Innovators Showcase</h3>
+              <p class="text-gray-300 text-sm leading-relaxed">
+                Celebrate the ideas, creativity, teamwork and practical achievements of students as they complete the two-year learning journey.
+              </p>
+              <div class="mt-6 inline-flex items-center gap-2 text-sm text-cyan-300 font-semibold">
+                <i class="fa-solid fa-rocket"></i> Imagine. Create. Inspire.
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CURRICULUM NAVIGATION -->
+    <section class="py-10 border-t border-gray-800/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="glass-panel rounded-2xl p-6 mb-8">
+          <h2 class="text-white font-bold text-lg mb-3">The complete two-year journey</h2>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm">
+            <a href="module-1-digital-explorers.html" class="rounded-lg bg-white/5 p-3 hover:bg-cyan-950/40"><span class="text-cyan-300 text-xs font-bold">MODULE 1</span><p class="text-gray-300 mt-1">Digital Explorers</p></a>
+            <a href="module-2-creative-coding-mblock.html" class="rounded-lg bg-white/5 p-3 hover:bg-cyan-950/40"><span class="text-cyan-300 text-xs font-bold">MODULE 2</span><p class="text-gray-300 mt-1">Creative Coding</p></a>
+            <a href="module-3-engineering-3d-design.html" class="rounded-lg bg-white/5 p-3 hover:bg-cyan-950/40"><span class="text-cyan-300 text-xs font-bold">MODULE 3</span><p class="text-gray-300 mt-1">Engineering & 3D Design</p></a>
+            <a href="module-4-robotics-electronics.html" class="rounded-lg bg-white/5 p-3 hover:bg-cyan-950/40"><span class="text-cyan-300 text-xs font-bold">MODULE 4</span><p class="text-gray-300 mt-1">Robotics & Electronics</p></a>
+            <a href="module-5-artificial-intelligence.html" class="rounded-lg bg-white/5 p-3 hover:bg-cyan-950/40"><span class="text-purple-300 text-xs font-bold">MODULE 5</span><p class="text-gray-300 mt-1">Artificial Intelligence</p></a>
+            <a href="module-6-advanced-coding-apps.html" class="rounded-lg bg-white/5 p-3 hover:bg-cyan-950/40"><span class="text-purple-300 text-xs font-bold">MODULE 6</span><p class="text-gray-300 mt-1">Advanced Coding & Apps</p></a>
+            <a href="module-7-smart-robotics.html" class="rounded-lg bg-white/5 p-3 hover:bg-cyan-950/40"><span class="text-purple-300 text-xs font-bold">MODULE 7</span><p class="text-gray-300 mt-1">Smart Robotics</p></a>
+            <a href="module-8-young-innovators.html" class="rounded-lg bg-cyan-950/40 border border-cyan-500/30 p-3"><span class="text-cyan-300 text-xs font-bold">MODULE 8</span><p class="text-white mt-1">Young Innovators</p></a>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row justify-between items-center gap-4">
+          <a href="module-7-smart-robotics.html" class="text-sm text-gray-400 hover:text-cyan-300">
+            <i class="fa-solid fa-arrow-left mr-2"></i>Previous: Module 7
+          </a>
+
+          <a href="index.html" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-gray-700 text-gray-300 hover:border-cyan-500/50 hover:text-cyan-300 text-sm font-semibold">
+            <i class="fa-solid fa-graduation-cap"></i> Explore All Modules
+          </a>
+
+          <span class="text-sm text-cyan-300 font-semibold">
+            <i class="fa-solid fa-flag-checkered mr-2"></i>Programme Complete
+          </span>
+        </div>
+
+      </div>
+    </section>
+
   </main>
+
   <div id="site-prefooter"></div>
   <div id="site-footer"></div>
+
   <script src="../header.js"></script>
   <script src="../prefooter.js"></script>
   <script src="../footer.js"></script>
+
 </body>
 </html>
+```
