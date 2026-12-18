@@ -6,6 +6,7 @@
                    Pakistan > Cities > Pages (loads /pakistan-nav.json)
    AI Course Lessons: Artificial Intelligence Fundamentals Notes
                       (loads /lessons-data.json)
+   School Programme: Overview + Modules 1–8 (static links under /school-programme/)
    ========================================================================== */
 document.addEventListener("DOMContentLoaded", function () {
   function esc(s) {
@@ -43,7 +44,11 @@ document.addEventListener("DOMContentLoaded", function () {
     ".pf-lessons-root{max-width:100%}" +
     ".pf-lessons-root>.pf-area-btn{max-width:420px}" +
     ".pf-lessons-panel{max-height:320px}" +
-    "@media (max-width:700px){.prefooter-inner{grid-template-columns:1fr 1fr;gap:1rem}.pf-area-btn{max-width:100%}.pf-area-root{max-width:100%}.pf-lessons-root>.pf-area-btn{max-width:100%}}" +
+    ".prefooter-school{max-width:1100px;margin:.85rem auto 0;padding-top:.65rem;border-top:1px solid rgba(255,255,255,.06)}" +
+    ".pf-school-root{max-width:100%}" +
+    ".pf-school-root>.pf-area-btn{max-width:420px}" +
+    ".pf-school-panel{max-height:320px}" +
+    "@media (max-width:700px){.prefooter-inner{grid-template-columns:1fr 1fr;gap:1rem}.pf-area-btn{max-width:100%}.pf-area-root{max-width:100%}.pf-lessons-root>.pf-area-btn{max-width:100%}.pf-school-root>.pf-area-btn{max-width:100%}}" +
     "@media (max-width:400px){.prefooter-inner{grid-template-columns:1fr}}";
 
   var baseHtml =
@@ -81,6 +86,20 @@ document.addEventListener("DOMContentLoaded", function () {
     '<button type="button" class="pf-area-btn" data-pf-toggle aria-expanded="false">Artificial Intelligence Fundamentals Notes <span class="pf-caret"></span></button>' +
     '<div class="pf-area-panel pf-lessons-panel" id="pf-lessons-panel"><p class="pf-area-link" style="opacity:.7">Loading lessons...</p></div>' +
     '</div></div>' +
+    '<div class="prefooter-school">' +
+    '<div class="pf-area-item pf-school-root" id="pf-school-root">' +
+    '<button type="button" class="pf-area-btn" data-pf-toggle aria-expanded="false">School Programme <span class="pf-caret"></span></button>' +
+    '<div class="pf-area-panel pf-school-panel" id="pf-school-panel">' +
+    '<a class="pf-area-link" href="/school-programme/index.html">Programme Overview</a>' +
+    '<a class="pf-area-link" href="/school-programme/module-1-digital-explorers.html">Module 1: Digital Explorers &amp; Computational Thinking</a>' +
+    '<a class="pf-area-link" href="/school-programme/module-2-creative-coding-mblock.html">Module 2: Creative Coding with mBlock</a>' +
+    '<a class="pf-area-link" href="/school-programme/module-3-engineering-3d-design.html">Module 3: Engineering &amp; 3D Design</a>' +
+    '<a class="pf-area-link" href="/school-programme/module-4-robotics-electronics.html">Module 4: Robotics &amp; Electronics</a>' +
+    '<a class="pf-area-link" href="/school-programme/module-5-artificial-intelligence.html">Module 5: Artificial Intelligence</a>' +
+    '<a class="pf-area-link" href="/school-programme/module-6-advanced-coding-apps.html">Module 6: Advanced Coding &amp; Apps</a>' +
+    '<a class="pf-area-link" href="/school-programme/module-7-smart-robotics.html">Module 7: Smart Robotics</a>' +
+    '<a class="pf-area-link" href="/school-programme/module-8-young-innovators.html">Module 8: Young Innovators</a>' +
+    '</div></div></div>' +
     '<div class="prefooter-bottom">&copy; <span id="prefooter-year"></span> AI and Robotics Club. All rights reserved.</div></div>' +
     '<style>' + styles + '</style>';
 
@@ -207,6 +226,7 @@ document.addEventListener("DOMContentLoaded", function () {
       if (panel) panel.innerHTML = '<p class="pf-area-link">Far East areas will appear here.</p>';
     });
 
+  
   fetch(resolveJsonUrl("pakistan-nav.json"))
     .then(function (r) { return r.json(); })
     .then(function (PK_NAV) {
