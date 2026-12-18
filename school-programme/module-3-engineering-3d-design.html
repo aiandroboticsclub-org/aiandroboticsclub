@@ -1,82 +1,748 @@
+```html
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth h-full">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Engineering & 3D Design | School Programme Year 1 | AI & Robotics Club</title>
-  <meta name="description" content="Engineering & 3D Design — Year 1 school programme module. Students sketch ideas, model simple 3D designs and learn how form follows function.">
-  <link rel="canonical" href="https://aiandroboticsclub.com/school-programme/module-3-engineering-3d-design.html">
-  <link rel="icon" type="image/webp" href="../images/airlogo.webp">
-  <link rel="stylesheet" href="../style.css">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>tailwind.config={darkMode:'class',theme:{extend:{colors:{brand:{cyan:'#00F0FF',indigo:'#6366F1',purple:'#A855F7',dark:'#060913',card:'#0F172A'}},fontFamily:{sans:['Inter','sans-serif']}}}}</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <style>body.bg-grid-pattern{font-family:'Inter',sans-serif;background-color:#060913;color:#F3F4F6;overflow-x:hidden}.glass-panel{background:rgba(15,23,42,.65);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.08)}.gradient-text{background:linear-gradient(135deg,#00F0FF 0%,#A855F7 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}.bg-grid-pattern{background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);background-size:32px 32px}</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Module 3: Engineering & 3D Design | AI & Robotics Club</title>
+<meta name="description" content="Module 3 of the AI & Robotics Club two-year school curriculum for ages 8–12. Explore engineering design, structures, 2D and 3D thinking, beginner CAD and hands-on prototyping.">
+<link rel="canonical" href="https://aiandroboticsclub.com/school-programme/module-3-engineering-3d-design.html">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Module 3: Engineering & 3D Design | AI & Robotics Club">
+<meta property="og:description" content="An 18-lesson practical engineering and 3D design module for young innovators aged 8–12.">
+<meta property="og:url" content="https://aiandroboticsclub.com/school-programme/module-3-engineering-3d-design.html">
+<meta property="og:image" content="https://aiandroboticsclub.com/images/12.webp">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Module 3: Engineering & 3D Design">
+<meta name="twitter:description" content="Explore engineering, 3D design and hands-on prototyping for ages 8–12.">
+<meta name="twitter:image" content="https://aiandroboticsclub.com/images/12.webp">
+
+<link rel="icon" type="image/webp" href="../images/airlogo.webp">
+<link rel="stylesheet" href="../style.css">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config={
+ darkMode:'class',
+ theme:{
+  extend:{
+   colors:{
+    brand:{
+     cyan:'#00F0FF',
+     indigo:'#6366F1',
+     purple:'#A855F7',
+     dark:'#060913',
+     card:'#0F172A'
+    }
+   },
+   fontFamily:{sans:['Inter','sans-serif']}
+  }
+ }
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+body.bg-grid-pattern{
+ font-family:'Inter',sans-serif;
+ background-color:#060913;
+ color:#F3F4F6;
+ overflow-x:hidden
+}
+.glass-panel{
+ background:rgba(15,23,42,.65);
+ backdrop-filter:blur(16px);
+ -webkit-backdrop-filter:blur(16px);
+ border:1px solid rgba(255,255,255,.08)
+}
+.gradient-text{
+ background:linear-gradient(135deg,#00F0FF 0%,#A855F7 100%);
+ -webkit-background-clip:text;
+ -webkit-text-fill-color:transparent
+}
+.bg-grid-pattern{
+ background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);
+ background-size:32px 32px
+}
+details.lesson-card>summary::-webkit-details-marker{display:none}
+details.lesson-card summary{list-style:none}
+details.lesson-card[open]{border-color:rgba(34,211,238,.35)}
+details.lesson-card summary:focus-visible{
+ outline:2px solid #00F0FF;
+ outline-offset:4px
+}
+.lesson-chevron{transition:transform .2s ease}
+details.lesson-card[open] .lesson-chevron{transform:rotate(180deg)}
+@media(max-width:640px){
+ details.lesson-card summary{padding:.875rem}
+}
+</style>
 </head>
+
 <body class="bg-grid-pattern min-h-screen flex flex-col selection:bg-cyan-500 selection:text-black">
-  <div id="site-header"></div>
-  <main class="flex-grow">
-    <section class="relative py-12 lg:py-16 border-b border-gray-800/80">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <nav class="flex flex-wrap gap-2 mb-8" aria-label="Module navigation">
-          <a href="module-1-digital-explorers.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M1</a>
-          <a href="module-2-creative-coding-mblock.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M2</a>
-          <a href="module-3-engineering-3d-design.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-cyan-400 text-cyan-300 bg-cyan-500/10">M3</a>
-          <a href="module-4-robotics-electronics.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M4</a>
-          <a href="module-5-artificial-intelligence.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M5</a>
-          <a href="module-6-advanced-coding-apps.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M6</a>
-          <a href="module-7-smart-robotics.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M7</a>
-          <a href="module-8-young-innovators.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M8</a>
-        </nav>
-        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-panel border border-cyan-500/30 text-cyan-400 text-xs sm:text-sm font-semibold mb-5"><i class="fa-solid fa-cubes"></i> Year 1 · Module 3 · Discover, Imagine & Create</div>
-        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white mb-4 leading-tight">Module 3: <span class="gradient-text">Engineering & 3D Design</span></h1>
-        <p class="text-gray-400 text-base sm:text-lg leading-relaxed max-w-3xl">Students learn to think like engineers—sketching ideas, modelling simple 3D designs and understanding how form follows function in real-world products.</p>
-      </div>
-    </section>
-    <section class="py-12 lg:py-16">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <div class="lg:col-span-2 space-y-8">
-          <div class="glass-panel rounded-2xl p-6 sm:p-8">
-            <h2 class="text-xl font-bold text-white mb-4">Learning outcomes</h2>
-            <ul class="space-y-3 text-gray-300 text-sm sm:text-base">
-              <li class="flex gap-3"><i class="fa-solid fa-check text-cyan-400 mt-1"></i><span>Sketch and plan simple product ideas</span></li>
-              <li class="flex gap-3"><i class="fa-solid fa-check text-cyan-400 mt-1"></i><span>Create basic 3D models with beginner design tools</span></li>
-              <li class="flex gap-3"><i class="fa-solid fa-check text-cyan-400 mt-1"></i><span>Understand shape, structure and function</span></li>
-              <li class="flex gap-3"><i class="fa-solid fa-check text-cyan-400 mt-1"></i><span>Present a mini design challenge solution</span></li>
-            </ul>
-          </div>
-          <div class="glass-panel rounded-2xl p-6 sm:p-8">
-            <h2 class="text-xl font-bold text-white mb-4">Topics covered</h2>
-            <div class="flex flex-wrap gap-2">
-              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-cyan-950/50 border border-cyan-800/40 text-cyan-300">Design thinking</span>
-              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-cyan-950/50 border border-cyan-800/40 text-cyan-300">2D to 3D thinking</span>
-              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-cyan-950/50 border border-cyan-800/40 text-cyan-300">Beginner CAD / modelling</span>
-              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-cyan-950/50 border border-cyan-800/40 text-cyan-300">Prototype concepts</span>
-            </div>
-          </div>
-        </div>
-        <aside class="space-y-6">
-          <div class="glass-panel rounded-2xl p-6"><h3 class="text-sm font-semibold text-gray-400 uppercase tracking-wide mb-3">Programme year</h3><p class="text-white font-bold text-lg">Year 1</p><p class="text-gray-400 text-sm mt-1">Discover, Imagine & Create</p></div>
-          <div class="glass-panel rounded-2xl p-6"><h3 class="text-sm font-semibold text-gray-400 uppercase tracking-wide mb-3">Tools & materials</h3><p class="text-gray-300 text-sm leading-relaxed">Design software suitable for schools, drawing materials</p></div>
-          <div class="glass-panel rounded-2xl p-6 border border-cyan-500/20"><h3 class="text-sm font-semibold text-cyan-400 mb-2">For schools</h3><p class="text-gray-400 text-sm mb-4">Bring this module to your campus as part of our two-year school programme.</p><a href="../programs/robotics-training-with-school-partnerships.html" class="inline-flex items-center gap-2 text-sm font-semibold text-cyan-300 hover:text-cyan-200">School partnerships <i class="fa-solid fa-arrow-right"></i></a></div>
-        </aside>
-      </div>
-    </section>
-    <section class="py-8 border-t border-gray-800/80">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
-        <a href="module-2-creative-coding-mblock.html" class="text-sm text-gray-400 hover:text-cyan-300"><i class="fa-solid fa-arrow-left mr-1"></i> Module 2</a>
-        <a href="index.html" class="text-sm text-gray-500 hover:text-gray-300">All modules</a>
-        <a href="module-4-robotics-electronics.html" class="text-sm text-gray-400 hover:text-cyan-300">Module 4 <i class="fa-solid fa-arrow-right ml-1"></i></a>
-      </div>
-    </section>
-  </main>
-  <div id="site-prefooter"></div>
-  <div id="site-footer"></div>
-  <script src="../header.js"></script>
-  <script src="../prefooter.js"></script>
-  <script src="../footer.js"></script>
+
+<div id="site-header"></div>
+
+<main class="flex-grow">
+
+<!-- HERO -->
+<section class="relative py-12 lg:py-16 border-b border-gray-800/80 overflow-hidden">
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+<nav class="flex flex-wrap gap-2 mb-8" aria-label="Module navigation">
+<a href="module-1-digital-explorers.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M1</a>
+<a href="module-2-creative-coding-mblock.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M2</a>
+<a href="module-3-engineering-3d-design.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-cyan-400 text-cyan-300 bg-cyan-500/10">M3</a>
+<a href="module-4-robotics-electronics.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M4</a>
+<a href="module-5-artificial-intelligence.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M5</a>
+<a href="module-6-advanced-coding-apps.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M6</a>
+<a href="module-7-smart-robotics.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M7</a>
+<a href="module-8-young-innovators.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M8</a>
+</nav>
+
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+
+<div>
+<div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-panel border border-cyan-500/30 text-cyan-400 text-xs font-semibold mb-5">
+<i class="fa-solid fa-cubes"></i>
+Year 1 · Module 3 · Discover, Imagine & Create
+</div>
+
+<h1 class="text-3xl sm:text-4xl font-extrabold text-white mb-4">
+Module 3: <span class="gradient-text">Engineering & 3D Design</span>
+</h1>
+
+<p class="text-gray-400 text-sm sm:text-base leading-relaxed mb-6">
+Think like an engineer! Students explore structures, shapes, materials and design principles. They sketch ideas, build simple prototypes and discover how digital 3D models can become real-world creations.
+</p>
+
+<div class="flex flex-wrap gap-2 text-xs">
+<span class="px-3 py-1 rounded-full glass-panel border border-gray-700 text-gray-300">Ages 8–12</span>
+<span class="px-3 py-1 rounded-full glass-panel border border-gray-700 text-gray-300">9 weeks</span>
+<span class="px-3 py-1 rounded-full glass-panel border border-gray-700 text-gray-300">18 lessons</span>
+<span class="px-3 py-1 rounded-full glass-panel border border-gray-700 text-gray-300">2× / week</span>
+<span class="px-3 py-1 rounded-full glass-panel border border-gray-700 text-gray-300">45–60 min</span>
+</div>
+</div>
+
+<div class="glass-panel rounded-2xl p-2 border border-cyan-500/20 overflow-hidden">
+<img src="../images/12.webp"
+alt="Young learners exploring creative engineering and design"
+class="w-full h-56 sm:h-64 object-cover rounded-xl"
+width="800" height="450" loading="eager">
+</div>
+
+</div>
+
+<p class="mt-6 text-sm text-gray-500">
+Delivery: <span class="text-gray-400">AI & Robotics Club-trained school teachers</span>.
+AIR Club provides curriculum and teacher training; schools independently manage classroom delivery.
+</p>
+
+<p class="mt-2 text-sm text-amber-200/80 glass-panel rounded-xl p-3 border border-amber-500/20">
+<strong class="text-amber-200">Curriculum boundary:</strong>
+This module introduces engineering concepts, drawing, physical prototyping and beginner-friendly 3D design. Students do not need advanced CAD skills, expensive equipment or 3D printers.
+</p>
+
+</div>
+</section>
+
+<!-- MODULE OVERVIEW -->
+<section class="py-10 border-b border-gray-800/80">
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+
+<h2 class="text-2xl font-extrabold text-white mb-4">Module overview</h2>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+
+<div>
+<p class="text-gray-300 text-sm leading-relaxed mb-4">
+Engineering begins with curiosity: How do bridges stand? Why are some structures stronger than others? How can we turn an idea into something useful?
+</p>
+<p class="text-gray-400 text-sm leading-relaxed mb-4">
+During this module, children explore the engineering design process through observation, drawing, building, testing and improving. They learn to think about the purpose of an object before deciding how to make it.
+</p>
+<p class="text-gray-400 text-sm leading-relaxed">
+The module combines hands-on STEAM activities with an introduction to digital 3D modelling. Schools can adapt the activities to available computers, materials and classroom resources.
+</p>
+</div>
+
+<div class="grid grid-cols-2 gap-3">
+<img src="../images/13.webp" alt="Creative model making activity" class="rounded-xl w-full h-36 object-cover" loading="lazy">
+<img src="../images/14.webp" alt="Engineering shapes and structures" class="rounded-xl w-full h-36 object-cover" loading="lazy">
+<img src="../images/15.webp" alt="Young inventors designing a prototype" class="rounded-xl w-full h-36 object-cover col-span-2" loading="lazy">
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- LEARNING OUTCOMES -->
+<section class="py-10 border-b border-gray-800/80">
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+
+<h2 class="text-2xl font-extrabold text-white mb-4">Learning outcomes</h2>
+
+<ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-gray-300">
+<li class="flex gap-2"><i class="fa-solid fa-check text-cyan-400 mt-1"></i>Understand the role of engineers and the engineering design process.</li>
+<li class="flex gap-2"><i class="fa-solid fa-check text-cyan-400 mt-1"></i>Identify common 2D shapes and 3D forms in everyday objects.</li>
+<li class="flex gap-2"><i class="fa-solid fa-check text-cyan-400 mt-1"></i>Sketch and label a simple design idea.</li>
+<li class="flex gap-2"><i class="fa-solid fa-check text-cyan-400 mt-1"></i>Explore strength, balance, stability and structure.</li>
+<li class="flex gap-2"><i class="fa-solid fa-check text-cyan-400 mt-1"></i>Build and test a simple physical prototype.</li>
+<li class="flex gap-2"><i class="fa-solid fa-check text-cyan-400 mt-1"></i>Use beginner-friendly 3D design tools with guidance.</li>
+<li class="flex gap-2"><i class="fa-solid fa-check text-cyan-400 mt-1"></i>Improve a design after testing and feedback.</li>
+<li class="flex gap-2"><i class="fa-solid fa-check text-cyan-400 mt-1"></i>Present a design and explain the choices made.</li>
+</ul>
+
+</div>
+</section>
+
+<!-- TEACHING METHODOLOGY -->
+<section class="py-10 border-b border-gray-800/80">
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+
+<h2 class="text-2xl font-extrabold text-white mb-3">Teaching methodology</h2>
+<p class="text-gray-400 text-sm leading-relaxed mb-6">
+Use a practical, project-based approach. Encourage children to observe, ask questions, sketch, build, test and improve. Do not expect every student to produce an identical model.
+</p>
+
+<div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+<div class="glass-panel rounded-xl p-4"><i class="fa-solid fa-lightbulb text-cyan-400 text-xl mb-3"></i><h3 class="text-white font-semibold text-sm mb-1">Imagine</h3><p class="text-gray-400 text-xs">Explore a problem and generate ideas.</p></div>
+<div class="glass-panel rounded-xl p-4"><i class="fa-solid fa-pencil-ruler text-cyan-400 text-xl mb-3"></i><h3 class="text-white font-semibold text-sm mb-1">Design</h3><p class="text-gray-400 text-xs">Sketch and plan a possible solution.</p></div>
+<div class="glass-panel rounded-xl p-4"><i class="fa-solid fa-hammer text-cyan-400 text-xl mb-3"></i><h3 class="text-white font-semibold text-sm mb-1">Build</h3><p class="text-gray-400 text-xs">Make a model or prototype.</p></div>
+<div class="glass-panel rounded-xl p-4"><i class="fa-solid fa-vial text-cyan-400 text-xl mb-3"></i><h3 class="text-white font-semibold text-sm mb-1">Test</h3><p class="text-gray-400 text-xs">Check how well the design works.</p></div>
+<div class="glass-panel rounded-xl p-4"><i class="fa-solid fa-arrows-rotate text-cyan-400 text-xl mb-3"></i><h3 class="text-white font-semibold text-sm mb-1">Improve</h3><p class="text-gray-400 text-xs">Make changes based on observations.</p></div>
+<div class="glass-panel rounded-xl p-4"><i class="fa-solid fa-bullhorn text-cyan-400 text-xl mb-3"></i><h3 class="text-white font-semibold text-sm mb-1">Present</h3><p class="text-gray-400 text-xs">Explain the idea and demonstrate it.</p></div>
+</div>
+
+<div class="glass-panel rounded-xl p-5 mt-6">
+<h3 class="text-white font-semibold mb-3">Suggested 50-minute lesson structure</h3>
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-sm">
+<div><span class="text-cyan-400 font-bold">5 min</span><p class="text-gray-400 text-xs">Introduction and challenge</p></div>
+<div><span class="text-cyan-400 font-bold">8 min</span><p class="text-gray-400 text-xs">Teacher demonstration</p></div>
+<div><span class="text-cyan-400 font-bold">12 min</span><p class="text-gray-400 text-xs">Guided exploration</p></div>
+<div><span class="text-cyan-400 font-bold">15 min</span><p class="text-gray-400 text-xs">Build or design activity</p></div>
+<div><span class="text-cyan-400 font-bold">5 min</span><p class="text-gray-400 text-xs">Sharing and feedback</p></div>
+<div><span class="text-cyan-400 font-bold">5 min</span><p class="text-gray-400 text-xs">Reflection and assessment</p></div>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- MATERIALS -->
+<section class="py-10 border-b border-gray-800/80">
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+
+<h2 class="text-2xl font-extrabold text-white mb-4">Materials and preparation</h2>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="glass-panel rounded-2xl p-6">
+<h3 class="text-white font-bold mb-3"><i class="fa-solid fa-toolbox text-cyan-400 mr-2"></i>Basic classroom materials</h3>
+<ul class="space-y-2 text-sm text-gray-300">
+<li>Paper, pencils, rulers and erasers</li>
+<li>Cardboard, paper rolls and recycled packaging</li>
+<li>Child-safe scissors and glue</li>
+<li>Craft sticks, string and paper clips</li>
+<li>Colouring materials and sticky notes</li>
+<li>Small everyday objects for observation</li>
+</ul>
+</div>
+
+<div class="glass-panel rounded-2xl p-6">
+<h3 class="text-white font-bold mb-3"><i class="fa-solid fa-computer text-cyan-400 mr-2"></i>Digital tools (where available)</h3>
+<ul class="space-y-2 text-sm text-gray-300">
+<li>Computer or tablet</li>
+<li>Beginner-friendly 3D design software</li>
+<li>Projector or shared teacher demonstration screen</li>
+<li>Internet access if the selected tool requires it</li>
+<li>Optional 3D printer for teacher demonstrations</li>
+</ul>
+<p class="text-xs text-gray-500 mt-4">A 3D printer is not required. Physical models can be made using cardboard and other low-cost materials.</p>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- LESSONS -->
+<section id="lessons" class="py-12 border-b border-gray-800/80">
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+
+<h2 class="text-2xl font-extrabold text-white mb-2">Nine-week teaching plan · 18 lessons</h2>
+<p class="text-gray-400 text-sm mb-6">
+Expand each lesson for teacher preparation, demonstration, student steps, expected output, assessment and extension.
+</p>
+
+<div class="space-y-4">
+
+<!-- WEEK 1 -->
+<div class="mb-6">
+<h3 class="text-lg font-bold text-cyan-300 mb-3">Week 1 · Thinking Like an Engineer</h3>
+
+<details class="lesson-card glass-panel rounded-xl mb-3">
+<summary class="cursor-pointer p-5 flex justify-between items-center gap-4">
+<div><span class="text-cyan-400 text-xs font-bold">LESSON 01</span><h4 class="text-white font-semibold mt-1">What Is Engineering?</h4><p class="text-gray-400 text-xs mt-1">Discover how engineers solve everyday problems.</p></div>
+<i class="fa-solid fa-chevron-down text-cyan-400 lesson-chevron"></i>
+</summary>
+<div class="px-5 pb-5 space-y-4 text-sm">
+<div><h5 class="text-cyan-300 font-semibold">Objectives</h5><p class="text-gray-300">Understand engineering as designing solutions to real-world problems.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Concepts</h5><p class="text-gray-300">Problem-solving, invention, design, usefulness and creativity.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Materials</h5><p class="text-gray-300">Everyday objects, pictures of bridges, buildings, vehicles and tools; paper and pencils.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Teacher preparation</h5><p class="text-gray-300">Collect a few familiar objects and prepare examples of engineering solutions children can recognise.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Teacher demonstration</h5><p class="text-gray-300">Show an everyday object such as a bottle opener or a chair. Ask what problem it solves and how its design helps.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Student steps</h5><ol class="list-decimal pl-5 text-gray-300 space-y-1"><li>Observe the objects shown by the teacher.</li><li>Identify the problem each object solves.</li><li>Discuss how its shape or material helps it work.</li><li>Draw one useful object and explain its purpose.</li></ol></div>
+<div><h5 class="text-cyan-300 font-semibold">Activity / Expected output</h5><p class="text-gray-300">An illustrated page titled "Engineering Around Me" containing at least three examples.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Assessment</h5><p class="text-gray-300">Can the learner identify a problem and explain how an object helps solve it?</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Extension</h5><p class="text-gray-300">Ask students to identify one problem at home or school that could be solved with a new invention.</p></div>
+</div>
+</details>
+
+<details class="lesson-card glass-panel rounded-xl mb-3">
+<summary class="cursor-pointer p-5 flex justify-between items-center gap-4">
+<div><span class="text-cyan-400 text-xs font-bold">LESSON 02</span><h4 class="text-white font-semibold mt-1">The Engineering Design Process</h4><p class="text-gray-400 text-xs mt-1">Imagine, plan, create, test and improve.</p></div>
+<i class="fa-solid fa-chevron-down text-cyan-400 lesson-chevron"></i>
+</summary>
+<div class="px-5 pb-5 space-y-4 text-sm">
+<div><h5 class="text-cyan-300 font-semibold">Objectives</h5><p class="text-gray-300">Learn a simple repeatable process for developing and improving ideas.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Concepts</h5><p class="text-gray-300">Imagine, design, build, test, improve and communicate.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Materials</h5><p class="text-gray-300">Paper, pencils, building blocks or recycled materials.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Teacher preparation</h5><p class="text-gray-300">Prepare a simple challenge, such as designing a paper structure that can hold a small classroom object.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Teacher demonstration</h5><p class="text-gray-300">Explain the six stages and demonstrate how an initial idea can be tested and improved.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Student steps</h5><ol class="list-decimal pl-5 text-gray-300 space-y-1"><li>Understand the challenge.</li><li>Draw a possible solution.</li><li>Build a first model.</li><li>Test it safely.</li><li>Make one improvement.</li></ol></div>
+<div><h5 class="text-cyan-300 font-semibold">Activity / Expected output</h5><p class="text-gray-300">A simple prototype and a drawing showing the original and improved design.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Assessment</h5><p class="text-gray-300">Can the learner describe why testing and improving are important?</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Extension</h5><p class="text-gray-300">Invite students to suggest a different way to solve the same challenge.</p></div>
+</div>
+</details>
+</div>
+
+<!-- WEEK 2 -->
+<div class="mb-6">
+<h3 class="text-lg font-bold text-cyan-300 mb-3">Week 2 · Shapes, Forms and Structures</h3>
+
+<details class="lesson-card glass-panel rounded-xl mb-3">
+<summary class="cursor-pointer p-5 flex justify-between items-center gap-4">
+<div><span class="text-cyan-400 text-xs font-bold">LESSON 03</span><h4 class="text-white font-semibold mt-1">Exploring 2D Shapes</h4><p class="text-gray-400 text-xs mt-1">Recognise shapes used in everyday designs.</p></div>
+<i class="fa-solid fa-chevron-down text-cyan-400 lesson-chevron"></i>
+</summary>
+<div class="px-5 pb-5 space-y-4 text-sm">
+<div><h5 class="text-cyan-300 font-semibold">Objectives</h5><p class="text-gray-300">Identify and use common two-dimensional shapes in design.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Concepts</h5><p class="text-gray-300">Circle, triangle, square, rectangle, sides, corners and outlines.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Materials</h5><p class="text-gray-300">Shape cards, paper, rulers, pencils and colouring materials.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Teacher preparation</h5><p class="text-gray-300">Prepare shape examples and pictures of signs, windows, wheels and simple products.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Teacher demonstration</h5><p class="text-gray-300">Draw different shapes and discuss where students see them in buildings, machines and everyday objects.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Student steps</h5><ol class="list-decimal pl-5 text-gray-300 space-y-1"><li>Name the shapes shown.</li><li>Count their sides and corners.</li><li>Find similar shapes in the classroom.</li><li>Combine shapes to sketch a simple product.</li></ol></div>
+<div><h5 class="text-cyan-300 font-semibold">Activity / Expected output</h5><p class="text-gray-300">A labelled drawing made from at least four different shapes.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Assessment</h5><p class="text-gray-300">Can the learner identify and use shapes in a design?</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Extension</h5><p class="text-gray-300">Design a robot face using geometric shapes.</p></div>
+</div>
+</details>
+
+<details class="lesson-card glass-panel rounded-xl mb-3">
+<summary class="cursor-pointer p-5 flex justify-between items-center gap-4">
+<div><span class="text-cyan-400 text-xs font-bold">LESSON 04</span><h4 class="text-white font-semibold mt-1">Introduction to 3D Forms</h4><p class="text-gray-400 text-xs mt-1">Explore cubes, spheres, cylinders and other solids.</p></div>
+<i class="fa-solid fa-chevron-down text-cyan-400 lesson-chevron"></i>
+</summary>
+<div class="px-5 pb-5 space-y-4 text-sm">
+<div><h5 class="text-cyan-300 font-semibold">Objectives</h5><p class="text-gray-300">Distinguish flat shapes from three-dimensional objects.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Concepts</h5><p class="text-gray-300">Length, width, height, faces, edges and curved surfaces.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Materials</h5><p class="text-gray-300">Boxes, balls, cans, building blocks and paper models.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Teacher preparation</h5><p class="text-gray-300">Collect safe everyday examples of different 3D forms.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Teacher demonstration</h5><p class="text-gray-300">Compare a square drawing with a cube and a circle with a sphere. Explain that 3D objects occupy space.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Student steps</h5><ol class="list-decimal pl-5 text-gray-300 space-y-1"><li>Observe and handle the objects.</li><li>Identify their basic forms.</li><li>Compare flat and solid shapes.</li><li>Draw two objects and label their forms.</li></ol></div>
+<div><h5 class="text-cyan-300 font-semibold">Activity / Expected output</h5><p class="text-gray-300">A 3D shape collection chart with real-world examples.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Assessment</h5><p class="text-gray-300">Can the learner identify common 3D forms in everyday objects?</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Extension</h5><p class="text-gray-300">Build a simple model using cubes, cylinders and other available forms.</p></div>
+</div>
+</details>
+</div>
+
+<!-- WEEK 3 -->
+<div class="mb-6">
+<h3 class="text-lg font-bold text-cyan-300 mb-3">Week 3 · Materials and Strength</h3>
+
+<details class="lesson-card glass-panel rounded-xl mb-3">
+<summary class="cursor-pointer p-5 flex justify-between items-center gap-4">
+<div><span class="text-cyan-400 text-xs font-bold">LESSON 05</span><h4 class="text-white font-semibold mt-1">Understanding Materials</h4><p class="text-gray-400 text-xs mt-1">Why do engineers choose different materials?</p></div>
+<i class="fa-solid fa-chevron-down text-cyan-400 lesson-chevron"></i>
+</summary>
+<div class="px-5 pb-5 space-y-4 text-sm">
+<div><h5 class="text-cyan-300 font-semibold">Objectives</h5><p class="text-gray-300">Recognise that materials have different properties and uses.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Concepts</h5><p class="text-gray-300">Hardness, flexibility, strength, weight, texture and suitability.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Materials</h5><p class="text-gray-300">Paper, cardboard, fabric, plastic containers, wood samples and safe household objects.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Teacher preparation</h5><p class="text-gray-300">Collect clean, safe material samples. Avoid sharp, hot or hazardous items.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Teacher demonstration</h5><p class="text-gray-300">Compare how different materials bend, fold or support a small load. Do not ask children to break or taste materials.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Student steps</h5><ol class="list-decimal pl-5 text-gray-300 space-y-1"><li>Observe and describe each material.</li><li>Compare flexibility and stiffness safely.</li><li>Discuss which material suits a simple product.</li><li>Record observations in a table.</li></ol></div>
+<div><h5 class="text-cyan-300 font-semibold">Activity / Expected output</h5><p class="text-gray-300">A material properties chart with suggested uses.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Assessment</h5><p class="text-gray-300">Can the learner choose a suitable material and explain the choice?</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Extension</h5><p class="text-gray-300">Suggest materials for a waterproof school bag or a lightweight toy.</p></div>
+</div>
+</details>
+
+<details class="lesson-card glass-panel rounded-xl mb-3">
+<summary class="cursor-pointer p-5 flex justify-between items-center gap-4">
+<div><span class="text-cyan-400 text-xs font-bold">LESSON 06</span><h4 class="text-white font-semibold mt-1">Strong Shapes and Structures</h4><p class="text-gray-400 text-xs mt-1">Explore why triangles and other forms support structures.</p></div>
+<i class="fa-solid fa-chevron-down text-cyan-400 lesson-chevron"></i>
+</summary>
+<div class="px-5 pb-5 space-y-4 text-sm">
+<div><h5 class="text-cyan-300 font-semibold">Objectives</h5><p class="text-gray-300">Explore how shape and arrangement affect stability.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Concepts</h5><p class="text-gray-300">Triangles, frames, support, balance and load distribution.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Materials</h5><p class="text-gray-300">Paper strips, craft sticks, modelling materials and tape.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Teacher preparation</h5><p class="text-gray-300">Prepare simple examples of a square frame and a triangle frame.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Teacher demonstration</h5><p class="text-gray-300">Show how a square frame can change shape more easily than a braced triangle frame. Explain that real structures use many design factors.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Student steps</h5><ol class="list-decimal pl-5 text-gray-300 space-y-1"><li>Make a simple square frame.</li><li>Observe how it moves when gently pressed.</li><li>Add a diagonal support to form triangles.</li><li>Compare the two designs.</li></ol></div>
+<div><h5 class="text-cyan-300 font-semibold">Activity / Expected output</h5><p class="text-gray-300">A pair of tested frames and a short comparison.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Assessment</h5><p class="text-gray-300">Can the learner explain how adding a support changes the structure?</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Extension</h5><p class="text-gray-300">Find triangular supports in bridges, towers or roof structures.</p></div>
+</div>
+</details>
+</div>
+
+<!-- WEEK 4 -->
+<div class="mb-6">
+<h3 class="text-lg font-bold text-cyan-300 mb-3">Week 4 · Build and Test</h3>
+
+<details class="lesson-card glass-panel rounded-xl mb-3">
+<summary class="cursor-pointer p-5 flex justify-between items-center gap-4">
+<div><span class="text-cyan-400 text-xs font-bold">LESSON 07</span><h4 class="text-white font-semibold mt-1">Building a Paper Tower</h4><p class="text-gray-400 text-xs mt-1">Create a stable structure with simple materials.</p></div>
+<i class="fa-solid fa-chevron-down text-cyan-400 lesson-chevron"></i>
+</summary>
+<div class="px-5 pb-5 space-y-4 text-sm">
+<div><h5 class="text-cyan-300 font-semibold">Objectives</h5><p class="text-gray-300">Apply design thinking to build a freestanding tower.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Concepts</h5><p class="text-gray-300">Stability, base, height, balance and structure.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Materials</h5><p class="text-gray-300">Paper, tape, scissors and a ruler.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Teacher preparation</h5><p class="text-gray-300">Set a clear challenge and safe working space. Decide a consistent testing method.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Teacher demonstration</h5><p class="text-gray-300">Show how folding paper into tubes or shapes can change its stiffness.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Student steps</h5><ol class="list-decimal pl-5 text-gray-300 space-y-1"><li>Sketch a tower idea.</li><li>Build a base and supports.</li><li>Construct the tower.</li><li>Test whether it stands independently.</li><li>Improve weak areas.</li></ol></div>
+<div><h5 class="text-cyan-300 font-semibold">Activity / Expected output</h5><p class="text-gray-300">A freestanding paper tower and a drawing of its structure.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Assessment</h5><p class="text-gray-300">Observe planning, teamwork, stability and willingness to improve.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Extension</h5><p class="text-gray-300">Compare towers with different base shapes.</p></div>
+</div>
+</details>
+
+<details class="lesson-card glass-panel rounded-xl mb-3">
+<summary class="cursor-pointer p-5 flex justify-between items-center gap-4">
+<div><span class="text-cyan-400 text-xs font-bold">LESSON 08</span><h4 class="text-white font-semibold mt-1">Designing a Bridge</h4><p class="text-gray-400 text-xs mt-1">Build and test a simple bridge prototype.</p></div>
+<i class="fa-solid fa-chevron-down text-cyan-400 lesson-chevron"></i>
+</summary>
+<div class="px-5 pb-5 space-y-4 text-sm">
+<div><h5 class="text-cyan-300 font-semibold">Objectives</h5><p class="text-gray-300">Explore how a bridge supports a load across a gap.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Concepts</h5><p class="text-gray-300">Span, support, strength, load and balance.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Materials</h5><p class="text-gray-300">Cardboard strips, paper, craft sticks, tape and small counters.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Teacher preparation</h5><p class="text-gray-300">Prepare two supports and a fixed gap. Use small, safe test weights.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Teacher demonstration</h5><p class="text-gray-300">Compare a flat paper strip with a folded or supported version across the same gap.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Student steps</h5><ol class="list-decimal pl-5 text-gray-300 space-y-1"><li>Draw a bridge design.</li><li>Select materials.</li><li>Build a bridge across the gap.</li><li>Add test weights gradually under teacher supervision.</li><li>Record what happens and improve the bridge.</li></ol></div>
+<div><h5 class="text-cyan-300 font-semibold">Activity / Expected output</h5><p class="text-gray-300">A tested bridge prototype and a record of its performance.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Assessment</h5><p class="text-gray-300">Can the learner describe one design feature that helped the bridge support weight?</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Extension</h5><p class="text-gray-300">Try a different bridge shape and compare the results.</p></div>
+</div>
+</details>
+</div>
+
+<!-- WEEK 5 -->
+<div class="mb-6">
+<h3 class="text-lg font-bold text-cyan-300 mb-3">Week 5 · From Drawing to Design</h3>
+
+<details class="lesson-card glass-panel rounded-xl mb-3">
+<summary class="cursor-pointer p-5 flex justify-between items-center gap-4">
+<div><span class="text-cyan-400 text-xs font-bold">LESSON 09</span><h4 class="text-white font-semibold mt-1">Sketching Product Ideas</h4><p class="text-gray-400 text-xs mt-1">Turn an idea into a labelled design drawing.</p></div>
+<i class="fa-solid fa-chevron-down text-cyan-400 lesson-chevron"></i>
+</summary>
+<div class="px-5 pb-5 space-y-4 text-sm">
+<div><h5 class="text-cyan-300 font-semibold">Objectives</h5><p class="text-gray-300">Communicate a design idea through a simple sketch.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Concepts</h5><p class="text-gray-300">Sketching, labels, views, proportions and design purpose.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Materials</h5><p class="text-gray-300">Paper, pencils, rulers and colouring materials.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Teacher preparation</h5><p class="text-gray-300">Prepare a simple object to sketch and examples of labelled drawings.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Teacher demonstration</h5><p class="text-gray-300">Sketch an object using basic shapes and add labels to explain its important parts.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Student steps</h5><ol class="list-decimal pl-5 text-gray-300 space-y-1"><li>Choose a simple product idea.</li><li>Draw its overall shape.</li><li>Add important features.</li><li>Label the parts and explain their purpose.</li></ol></div>
+<div><h5 class="text-cyan-300 font-semibold">Activity / Expected output</h5><p class="text-gray-300">A labelled product design sketch.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Assessment</h5><p class="text-gray-300">Can another person understand the learner's idea from the drawing?</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Extension</h5><p class="text-gray-300">Draw the same object from another viewpoint.</p></div>
+</div>
+</details>
+
+<details class="lesson-card glass-panel rounded-xl mb-3">
+<summary class="cursor-pointer p-5 flex justify-between items-center gap-4">
+<div><span class="text-cyan-400 text-xs font-bold">LESSON 10</span><h4 class="text-white font-semibold mt-1">Designing for a Purpose</h4><p class="text-gray-400 text-xs mt-1">Consider users, needs and useful features.</p></div>
+<i class="fa-solid fa-chevron-down text-cyan-400 lesson-chevron"></i>
+</summary>
+<div class="px-5 pb-5 space-y-4 text-sm">
+<div><h5 class="text-cyan-300 font-semibold">Objectives</h5><p class="text-gray-300">Understand that successful designs respond to users and their needs.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Concepts</h5><p class="text-gray-300">User, purpose, function, comfort and accessibility.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Materials</h5><p class="text-gray-300">Product pictures, paper, pencils and simple classroom objects.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Teacher preparation</h5><p class="text-gray-300">Choose a simple design challenge, such as improving a pencil holder or school bag organiser.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Teacher demonstration</h5><p class="text-gray-300">Explain how the needs of a user influence size, shape, materials and features.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Student steps</h5><ol class="list-decimal pl-5 text-gray-300 space-y-1"><li>Identify who will use the product.</li><li>Describe the user's need.</li><li>Choose useful features.</li><li>Sketch a solution.</li><li>Explain how the design helps the user.</li></ol></div>
+<div><h5 class="text-cyan-300 font-semibold">Activity / Expected output</h5><p class="text-gray-300">A user-focused design proposal with a labelled sketch.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Assessment</h5><p class="text-gray-300">Does the design respond to a clearly identified need?</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Extension</h5><p class="text-gray-300">Ask a classmate for feedback and revise one feature.</p></div>
+</div>
+</details>
+</div>
+
+<!-- WEEK 6 -->
+<div class="mb-6">
+<h3 class="text-lg font-bold text-cyan-300 mb-3">Week 6 · Introduction to Digital 3D Design</h3>
+
+<details class="lesson-card glass-panel rounded-xl mb-3">
+<summary class="cursor-pointer p-5 flex justify-between items-center gap-4">
+<div><span class="text-cyan-400 text-xs font-bold">LESSON 11</span><h4 class="text-white font-semibold mt-1">What Is 3D Modelling?</h4><p class="text-gray-400 text-xs mt-1">Discover how digital objects are created in three dimensions.</p></div>
+<i class="fa-solid fa-chevron-down text-cyan-400 lesson-chevron"></i>
+</summary>
+<div class="px-5 pb-5 space-y-4 text-sm">
+<div><h5 class="text-cyan-300 font-semibold">Objectives</h5><p class="text-gray-300">Understand the basic idea of creating and viewing a digital 3D object.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Concepts</h5><p class="text-gray-300">Digital model, workspace, dimensions, rotation and viewing angles.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Materials</h5><p class="text-gray-300">Computer or tablet, projector and optional physical 3D objects.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Teacher preparation</h5><p class="text-gray-300">Select an age-appropriate beginner 3D design tool. Check access and prepare a simple demonstration in advance. Avoid requiring children to create personal accounts.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Teacher demonstration</h5><p class="text-gray-300">Show a basic digital object and rotate the view to explain its width, height and depth. Explain the difference between a digital model and a physical object.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Student steps</h5><ol class="list-decimal pl-5 text-gray-300 space-y-1"><li>Observe the digital workspace.</li><li>Identify the main viewing area and basic controls.</li><li>Watch how an object is rotated.</li><li>Compare the digital object with a physical object.</li></ol></div>
+<div><h5 class="text-cyan-300 font-semibold">Activity / Expected output</h5><p class="text-gray-300">A labelled diagram explaining the main parts of a 3D design workspace.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Assessment</h5><p class="text-gray-300">Can the learner explain what a digital 3D model represents?</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Extension</h5><p class="text-gray-300">Find examples of digital 3D models in games, product design or animation.</p></div>
+</div>
+</details>
+
+<details class="lesson-card glass-panel rounded-xl mb-3">
+<summary class="cursor-pointer p-5 flex justify-between items-center gap-4">
+<div><span class="text-cyan-400 text-xs font-bold">LESSON 12</span><h4 class="text-white font-semibold mt-1">Building with Basic 3D Shapes</h4><p class="text-gray-400 text-xs mt-1">Combine simple solids to make a digital object.</p></div>
+<i class="fa-solid fa-chevron-down text-cyan-400 lesson-chevron"></i>
+</summary>
+<div class="px-5 pb-5 space-y-4 text-sm">
+<div><h5 class="text-cyan-300 font-semibold">Objectives</h5><p class="text-gray-300">Use basic digital shapes to construct a simple model.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Concepts</h5><p class="text-gray-300">Primitive shapes, move, resize, rotate and combine.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Materials</h5><p class="text-gray-300">Computer or tablet with a suitable 3D design tool.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Teacher preparation</h5><p class="text-gray-300">Prepare a simple example using a small number of shapes. Ensure students can work in pairs if devices are limited.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Teacher demonstration</h5><p class="text-gray-300">Demonstrate adding a basic shape, changing its size and moving it in the workspace.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Student steps</h5><ol class="list-decimal pl-5 text-gray-300 space-y-1"><li>Open the approved design workspace.</li><li>Add a basic solid shape.</li><li>Resize and move it.</li><li>Add another shape.</li><li>Combine the shapes into a simple object.</li></ol></div>
+<div><h5 class="text-cyan-300 font-semibold">Activity / Expected output</h5><p class="text-gray-300">A simple digital model made from at least two basic shapes.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Assessment</h5><p class="text-gray-300">Can the learner add, resize and position basic shapes with guidance?</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Extension</h5><p class="text-gray-300">Add details to create a house, vehicle or simple robot.</p></div>
+</div>
+</details>
+</div>
+
+<!-- WEEK 7 -->
+<div class="mb-6">
+<h3 class="text-lg font-bold text-cyan-300 mb-3">Week 7 · Creating Digital Models</h3>
+
+<details class="lesson-card glass-panel rounded-xl mb-3">
+<summary class="cursor-pointer p-5 flex justify-between items-center gap-4">
+<div><span class="text-cyan-400 text-xs font-bold">LESSON 13</span><h4 class="text-white font-semibold mt-1">Designing a Simple 3D Object</h4><p class="text-gray-400 text-xs mt-1">Create a model based on a familiar object.</p></div>
+<i class="fa-solid fa-chevron-down text-cyan-400 lesson-chevron"></i>
+</summary>
+<div class="px-5 pb-5 space-y-4 text-sm">
+<div><h5 class="text-cyan-300 font-semibold">Objectives</h5><p class="text-gray-300">Apply basic modelling skills to create a recognisable digital object.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Concepts</h5><p class="text-gray-300">Shape combinations, proportions, arrangement and detail.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Materials</h5><p class="text-gray-300">Computer or tablet, selected 3D tool and a reference drawing.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Teacher preparation</h5><p class="text-gray-300">Prepare a simple example such as a table, house or toy using basic shapes.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Teacher demonstration</h5><p class="text-gray-300">Break the example into smaller shapes and demonstrate how to combine them.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Student steps</h5><ol class="list-decimal pl-5 text-gray-300 space-y-1"><li>Choose an object.</li><li>Sketch its basic forms.</li><li>Identify the shapes needed.</li><li>Build the model in the design tool.</li><li>Review the model from different views.</li></ol></div>
+<div><h5 class="text-cyan-300 font-semibold">Activity / Expected output</h5><p class="text-gray-300">One recognisable digital 3D model.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Assessment</h5><p class="text-gray-300">Can the learner explain how basic shapes form the object?</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Extension</h5><p class="text-gray-300">Add a second view or a few simple design details.</p></div>
+</div>
+</details>
+
+<details class="lesson-card glass-panel rounded-xl mb-3">
+<summary class="cursor-pointer p-5 flex justify-between items-center gap-4">
+<div><span class="text-cyan-400 text-xs font-bold">LESSON 14</span><h4 class="text-white font-semibold mt-1">Improving a 3D Model</h4><p class="text-gray-400 text-xs mt-1">Review proportions, placement and appearance.</p></div>
+<i class="fa-solid fa-chevron-down text-cyan-400 lesson-chevron"></i>
+</summary>
+<div class="px-5 pb-5 space-y-4 text-sm">
+<div><h5 class="text-cyan-300 font-semibold">Objectives</h5><p class="text-gray-300">Improve a digital model through observation and feedback.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Concepts</h5><p class="text-gray-300">Proportion, alignment, spacing, revision and design quality.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Materials</h5><p class="text-gray-300">Previous student models, computer or tablet and feedback sheet.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Teacher preparation</h5><p class="text-gray-300">Prepare examples of a basic model and a revised version.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Teacher demonstration</h5><p class="text-gray-300">Show how changing the size or position of one component can improve a model.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Student steps</h5><ol class="list-decimal pl-5 text-gray-300 space-y-1"><li>Open the previous model.</li><li>Inspect it from different views.</li><li>Identify one part to improve.</li><li>Make the change.</li><li>Compare the old and new versions.</li></ol></div>
+<div><h5 class="text-cyan-300 font-semibold">Activity / Expected output</h5><p class="text-gray-300">An improved model with a short note explaining the changes.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Assessment</h5><p class="text-gray-300">Can the learner identify and make a purposeful improvement?</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Extension</h5><p class="text-gray-300">Ask a peer to suggest one additional improvement.</p></div>
+</div>
+</details>
+</div>
+
+<!-- WEEK 8 -->
+<div class="mb-6">
+<h3 class="text-lg font-bold text-cyan-300 mb-3">Week 8 · From Digital Model to Prototype</h3>
+
+<details class="lesson-card glass-panel rounded-xl mb-3">
+<summary class="cursor-pointer p-5 flex justify-between items-center gap-4">
+<div><span class="text-cyan-400 text-xs font-bold">LESSON 15</span><h4 class="text-white font-semibold mt-1">Making a Physical Prototype</h4><p class="text-gray-400 text-xs mt-1">Turn a simple design into a real object.</p></div>
+<i class="fa-solid fa-chevron-down text-cyan-400 lesson-chevron"></i>
+</summary>
+<div class="px-5 pb-5 space-y-4 text-sm">
+<div><h5 class="text-cyan-300 font-semibold">Objectives</h5><p class="text-gray-300">Understand how a design idea can be represented by a physical prototype.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Concepts</h5><p class="text-gray-300">Prototype, scale, construction, material choice and practical limitations.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Materials</h5><p class="text-gray-300">Cardboard, paper, glue, child-safe scissors, rulers and recycled materials.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Teacher preparation</h5><p class="text-gray-300">Select a simple design challenge that can be made with available classroom materials.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Teacher demonstration</h5><p class="text-gray-300">Show how a sketch or digital model can guide the construction of a small physical prototype.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Student steps</h5><ol class="list-decimal pl-5 text-gray-300 space-y-1"><li>Select a design idea.</li><li>Choose suitable materials.</li><li>Measure and prepare components.</li><li>Assemble the prototype safely.</li><li>Compare it with the original design.</li></ol></div>
+<div><h5 class="text-cyan-300 font-semibold">Activity / Expected output</h5><p class="text-gray-300">A small physical prototype made from accessible materials.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Assessment</h5><p class="text-gray-300">Can the learner explain how the prototype represents the original idea?</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Extension</h5><p class="text-gray-300">Suggest a material or construction change that could improve the prototype.</p></div>
+</div>
+</details>
+
+<details class="lesson-card glass-panel rounded-xl mb-3">
+<summary class="cursor-pointer p-5 flex justify-between items-center gap-4">
+<div><span class="text-cyan-400 text-xs font-bold">LESSON 16</span><h4 class="text-white font-semibold mt-1">Testing and Improving Prototypes</h4><p class="text-gray-400 text-xs mt-1">Evaluate a model against its purpose.</p></div>
+<i class="fa-solid fa-chevron-down text-cyan-400 lesson-chevron"></i>
+</summary>
+<div class="px-5 pb-5 space-y-4 text-sm">
+<div><h5 class="text-cyan-300 font-semibold">Objectives</h5><p class="text-gray-300">Test a prototype and use observations to make improvements.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Concepts</h5><p class="text-gray-300">Testing, observation, feedback, function and iteration.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Materials</h5><p class="text-gray-300">Student prototypes, simple test materials and observation sheets.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Teacher preparation</h5><p class="text-gray-300">Define a safe and fair test for each type of prototype.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Teacher demonstration</h5><p class="text-gray-300">Demonstrate testing against a simple requirement, recording observations and choosing one improvement.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Student steps</h5><ol class="list-decimal pl-5 text-gray-300 space-y-1"><li>State what the prototype should do.</li><li>Test it using the agreed method.</li><li>Record what worked and what did not.</li><li>Choose one improvement.</li><li>Retest where time allows.</li></ol></div>
+<div><h5 class="text-cyan-300 font-semibold">Activity / Expected output</h5><p class="text-gray-300">A tested prototype and a simple improvement record.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Assessment</h5><p class="text-gray-300">Can the learner use evidence from testing to suggest an improvement?</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Extension</h5><p class="text-gray-300">Compare two different solutions to the same design challenge.</p></div>
+</div>
+</details>
+</div>
+
+<!-- WEEK 9 -->
+<div class="mb-6">
+<h3 class="text-lg font-bold text-cyan-300 mb-3">Week 9 · Young Engineers Showcase</h3>
+
+<details class="lesson-card glass-panel rounded-xl mb-3">
+<summary class="cursor-pointer p-5 flex justify-between items-center gap-4">
+<div><span class="text-cyan-400 text-xs font-bold">LESSON 17</span><h4 class="text-white font-semibold mt-1">Preparing the Design Showcase</h4><p class="text-gray-400 text-xs mt-1">Organise a project and prepare to explain it.</p></div>
+<i class="fa-solid fa-chevron-down text-cyan-400 lesson-chevron"></i>
+</summary>
+<div class="px-5 pb-5 space-y-4 text-sm">
+<div><h5 class="text-cyan-300 font-semibold">Objectives</h5><p class="text-gray-300">Prepare a clear presentation of the design process and final creation.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Concepts</h5><p class="text-gray-300">Communication, design explanation, reflection and presentation.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Materials</h5><p class="text-gray-300">Models, sketches, digital designs, labels and presentation sheets.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Teacher preparation</h5><p class="text-gray-300">Plan a classroom display or presentation format that gives every learner an opportunity to participate.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Teacher demonstration</h5><p class="text-gray-300">Model a short presentation: problem, idea, design, building, testing and improvement.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Student steps</h5><ol class="list-decimal pl-5 text-gray-300 space-y-1"><li>Select the project to present.</li><li>Arrange the model and design drawings.</li><li>Explain the problem it addresses.</li><li>Describe how it was built and tested.</li><li>Prepare one learning reflection.</li></ol></div>
+<div><h5 class="text-cyan-300 font-semibold">Activity / Expected output</h5><p class="text-gray-300">A completed project display or short presentation.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Assessment</h5><p class="text-gray-300">Check whether the learner can explain the purpose and key design choices.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Extension</h5><p class="text-gray-300">Prepare a simple poster showing the stages of the design process.</p></div>
+</div>
+</details>
+
+<details class="lesson-card glass-panel rounded-xl mb-3">
+<summary class="cursor-pointer p-5 flex justify-between items-center gap-4">
+<div><span class="text-cyan-400 text-xs font-bold">LESSON 18</span><h4 class="text-white font-semibold mt-1">Young Engineers Design Showcase</h4><p class="text-gray-400 text-xs mt-1">Present, celebrate and reflect on creative engineering.</p></div>
+<i class="fa-solid fa-chevron-down text-cyan-400 lesson-chevron"></i>
+</summary>
+<div class="px-5 pb-5 space-y-4 text-sm">
+<div><h5 class="text-cyan-300 font-semibold">Objectives</h5><p class="text-gray-300">Communicate a completed design and reflect on learning.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Concepts</h5><p class="text-gray-300">Presentation, feedback, creativity, teamwork and reflection.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Materials</h5><p class="text-gray-300">Student models, drawings, display space and feedback cards.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Teacher preparation</h5><p class="text-gray-300">Arrange a supportive showcase. Encourage constructive feedback rather than ranking children against one another.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Teacher demonstration</h5><p class="text-gray-300">Explain how to present a design and give kind, useful feedback about an idea.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Student steps</h5><ol class="list-decimal pl-5 text-gray-300 space-y-1"><li>Display the project.</li><li>Explain the original problem.</li><li>Describe the design and materials.</li><li>Share one test and improvement.</li><li>Reflect on what was learned.</li></ol></div>
+<div><h5 class="text-cyan-300 font-semibold">Activity / Expected output</h5><p class="text-gray-300">A completed engineering project presentation.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Assessment</h5><p class="text-gray-300">Evaluate design thinking, participation, problem-solving, communication and reflection.</p></div>
+<div><h5 class="text-cyan-300 font-semibold">Extension</h5><p class="text-gray-300">Invite learners to suggest a new invention challenge for the next module.</p></div>
+</div>
+</details>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- ASSESSMENT -->
+<section class="py-10 border-b border-gray-800/80">
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+
+<h2 class="text-2xl font-extrabold text-white mb-4">Assessment and student progress</h2>
+<p class="text-gray-400 text-sm mb-6">
+Assessment should focus on effort, understanding, problem-solving and improvement—not expensive equipment or perfect-looking models.
+</p>
+
+<div class="overflow-x-auto glass-panel rounded-xl">
+<table class="w-full text-sm text-left">
+<thead class="text-cyan-300 bg-white/5">
+<tr><th class="p-3">Level</th><th class="p-3">Description</th></tr>
+</thead>
+<tbody class="text-gray-300 divide-y divide-gray-700">
+<tr><td class="p-3 font-semibold">Beginning</td><td class="p-3">Needs regular support to understand the challenge and begin a design.</td></tr>
+<tr><td class="p-3 font-semibold">Developing</td><td class="p-3">Can sketch, build or model with some guidance.</td></tr>
+<tr><td class="p-3 font-semibold">Secure</td><td class="p-3">Can plan, create, test and explain a design independently or with little support.</td></tr>
+<tr><td class="p-3 font-semibold">Extending</td><td class="p-3">Can suggest thoughtful improvements and explain design decisions clearly.</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-6">
+<div class="glass-panel rounded-xl p-4"><h3 class="text-white font-semibold mb-2">What teachers should observe</h3><ul class="text-gray-400 text-sm space-y-1"><li>• Curiosity and idea generation</li><li>• Use of shapes and materials</li><li>• Planning and construction</li><li>• Testing and improvement</li><li>• Communication and teamwork</li></ul></div>
+<div class="glass-panel rounded-xl p-4"><h3 class="text-white font-semibold mb-2">Evidence of learning</h3><ul class="text-gray-400 text-sm space-y-1"><li>• Design sketches</li><li>• Material investigation charts</li><li>• Physical prototypes</li><li>• Digital 3D models</li><li>• Project presentations</li></ul></div>
+</div>
+
+</div>
+</section>
+
+<!-- COMPLETION -->
+<section class="py-10 border-b border-gray-800/80">
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+
+<h2 class="text-2xl font-extrabold text-white mb-4">Module completion criteria</h2>
+<p class="text-gray-400 text-sm mb-5">By the end of Module 3, learners should be able to demonstrate progress in the following areas:</p>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-gray-300">
+<div class="glass-panel rounded-lg p-4"><i class="fa-solid fa-check-circle text-cyan-400 mr-2"></i>Identify common 2D shapes and 3D forms.</div>
+<div class="glass-panel rounded-lg p-4"><i class="fa-solid fa-check-circle text-cyan-400 mr-2"></i>Explain a simple engineering design process.</div>
+<div class="glass-panel rounded-lg p-4"><i class="fa-solid fa-check-circle text-cyan-400 mr-2"></i>Sketch and label a design idea.</div>
+<div class="glass-panel rounded-lg p-4"><i class="fa-solid fa-check-circle text-cyan-400 mr-2"></i>Build and test a simple physical prototype.</div>
+<div class="glass-panel rounded-lg p-4"><i class="fa-solid fa-check-circle text-cyan-400 mr-2"></i>Create or explore a basic digital 3D model.</div>
+<div class="glass-panel rounded-lg p-4"><i class="fa-solid fa-check-circle text-cyan-400 mr-2"></i>Explain at least one improvement made after testing.</div>
+</div>
+
+</div>
+</section>
+
+<!-- NEXT MODULE -->
+<section class="py-12">
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="glass-panel rounded-2xl p-6 sm:p-8 border border-cyan-500/20 flex flex-col md:flex-row justify-between items-center gap-6">
+
+<div>
+<p class="text-cyan-400 text-xs font-bold uppercase tracking-wider mb-2">Coming next · Module 4</p>
+<h2 class="text-2xl font-extrabold text-white mb-2">Introduction to Robotics & Electronics</h2>
+<p class="text-gray-400 text-sm">Move from engineering ideas and models to circuits, components, sensors and the foundations of robotics.</p>
+</div>
+
+<a href="module-4-robotics-electronics.html" class="shrink-0 px-6 py-3 rounded-xl bg-cyan-400 text-gray-950 font-bold text-sm hover:bg-cyan-300 transition">
+Explore Module 4 <i class="fa-solid fa-arrow-right ml-2"></i>
+</a>
+
+</div>
+</div>
+</section>
+
+<!-- PREVIOUS / ALL / NEXT -->
+<section class="py-8 border-t border-gray-800/80">
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap justify-between items-center gap-4">
+<a href="module-2-creative-coding-mblock.html" class="text-sm text-gray-400 hover:text-cyan-300"><i class="fa-solid fa-arrow-left mr-1"></i> Module 2</a>
+<a href="index.html" class="text-sm text-gray-500 hover:text-gray-300">All modules</a>
+<a href="module-4-robotics-electronics.html" class="text-sm text-gray-400 hover:text-cyan-300">Module 4 <i class="fa-solid fa-arrow-right ml-1"></i></a>
+</div>
+</section>
+
+</main>
+
+<div id="site-prefooter"></div>
+<div id="site-footer"></div>
+
+<script src="../header.js"></script>
+<script src="../prefooter.js"></script>
+<script src="../footer.js"></script>
+
 </body>
 </html>
+```
