@@ -1,40 +1,160 @@
+
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth h-full"><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html lang="en" class="scroll-smooth h-full">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Module 1: Digital Explorers & Computational Thinking | AI & Robotics Club</title>
-<meta name="description" content="Explore Module 1 of the AI & Robotics Club two-year school curriculum for ages 8–12. An 18-lesson foundation in digital literacy, online safety, computational thinking, algorithms and introductory AI.">
+<meta name="description" content="Module 1 of the AI & Robotics Club two-year school curriculum for ages 8–12. Explore 18 practical lessons in digital literacy, online safety, computational thinking, algorithms and introductory AI.">
 <link rel="canonical" href="https://aiandroboticsclub.com/school-programme/module-1-digital-explorers.html">
+
 <meta property="og:type" content="website">
 <meta property="og:title" content="Module 1: Digital Explorers & Computational Thinking | AI & Robotics Club">
 <meta property="og:description" content="An 18-lesson foundation module for ages 8–12 covering digital literacy, online safety, computational thinking, algorithms and introductory AI.">
 <meta property="og:url" content="https://aiandroboticsclub.com/school-programme/module-1-digital-explorers.html">
 <meta property="og:image" content="https://aiandroboticsclub.com/images/12.webp">
+
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Module 1: Digital Explorers & Computational Thinking">
-<meta name="twitter:description" content="18-lesson foundation in digital literacy, online safety, computational thinking, algorithms and introductory AI for ages 8–12. Taught by trained school teachers.">
+<meta name="twitter:description" content="18 practical lessons in digital literacy, online safety, computational thinking, algorithms and introductory AI for ages 8–12.">
 <meta name="twitter:image" content="https://aiandroboticsclub.com/images/12.webp">
+
 <link rel="icon" type="image/webp" href="../images/airlogo.webp">
 <link rel="stylesheet" href="../style.css">
+
 <script src="https://cdn.tailwindcss.com"></script>
-<script>tailwind.config={darkMode:'class',theme:{extend:{colors:{brand:{cyan:'#00F0FF',indigo:'#6366F1',purple:'#A855F7',dark:'#060913',card:'#0F172A'}},fontFamily:{sans:['Inter','sans-serif']}}}}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script>
+tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        brand: {
+          cyan: '#00F0FF',
+          indigo: '#6366F1',
+          purple: '#A855F7',
+          dark: '#060913',
+          card: '#0F172A'
+        }
+      },
+      fontFamily: { sans: ['Inter', 'sans-serif'] }
+    }
+  }
+};
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
 <style>
-body.bg-grid-pattern{font-family:'Inter',sans-serif;background-color:#060913;color:#F3F4F6;overflow-x:hidden}
-.glass-panel{background:rgba(15,23,42,.65);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.08)}
-.gradient-text{background:linear-gradient(135deg,#00F0FF 0%,#A855F7 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.bg-grid-pattern{background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);background-size:32px 32px}
-details.lesson-card>summary::-webkit-details-marker{display:none}details.lesson-card summary{list-style:none}
-details.lesson-card[open]{border-color:rgba(34,211,238,.28)}
-.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-@media (max-width:640px){details.lesson-card summary{padding:.875rem}}
-</style></head>
+body.bg-grid-pattern {
+  font-family: 'Inter', sans-serif;
+  background-color: #060913;
+  color: #F3F4F6;
+  overflow-x: hidden;
+}
+.glass-panel {
+  background: rgba(15,23,42,.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,.08);
+}
+.gradient-text {
+  background: linear-gradient(135deg,#00F0FF 0%,#A855F7 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.bg-grid-pattern {
+  background-image: radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);
+  background-size: 32px 32px;
+}
+.lesson-card {
+  scroll-margin-top: 100px;
+}
+.lesson-card summary {
+  list-style: none;
+  cursor: pointer;
+}
+.lesson-card summary::-webkit-details-marker {
+  display: none;
+}
+.lesson-card summary::marker {
+  display: none;
+}
+.lesson-card[open] {
+  border-color: rgba(34,211,238,.4);
+}
+.lesson-card .chevron {
+  transition: transform .2s ease;
+}
+.lesson-card[open] .chevron {
+  transform: rotate(180deg);
+}
+.lesson-content h4 {
+  color: #67e8f9;
+  font-weight: 700;
+  font-size: .95rem;
+  margin: 1.1rem 0 .45rem;
+}
+.lesson-content p,
+.lesson-content li {
+  color: #cbd5e1;
+  font-size: .875rem;
+  line-height: 1.7;
+}
+.lesson-content ul,
+.lesson-content ol {
+  padding-left: 1.35rem;
+  margin: .4rem 0 .8rem;
+}
+.lesson-content ul { list-style: disc; }
+.lesson-content ol { list-style: decimal; }
+.lesson-content li { margin-bottom: .25rem; }
+.lesson-content .teacher-box {
+  background: rgba(99,102,241,.09);
+  border-left: 3px solid #818cf8;
+  padding: .8rem 1rem;
+  border-radius: .5rem;
+  margin: .7rem 0;
+}
+.lesson-content .activity-box {
+  background: rgba(6,182,212,.07);
+  border-left: 3px solid #22d3ee;
+  padding: .8rem 1rem;
+  border-radius: .5rem;
+  margin: .7rem 0;
+}
+.lesson-content .safety-box {
+  background: rgba(245,158,11,.08);
+  border-left: 3px solid #fbbf24;
+  padding: .8rem 1rem;
+  border-radius: .5rem;
+  margin: .7rem 0;
+}
+.section-heading {
+  border-bottom: 1px solid rgba(148,163,184,.18);
+  padding-bottom: .8rem;
+}
+@media(max-width:640px) {
+  .lesson-card summary { padding: .9rem; }
+  .lesson-content { padding: 1rem !important; }
+}
+</style>
+</head>
+
 <body class="bg-grid-pattern min-h-screen flex flex-col selection:bg-cyan-500 selection:text-black">
+
 <div id="site-header"></div>
+
 <main class="flex-grow">
+
+<!-- HERO -->
 <section class="relative py-12 lg:py-16 border-b border-gray-800/80 overflow-hidden">
 <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
 <nav class="flex flex-wrap gap-2 mb-8" aria-label="Module navigation">
 <a href="module-1-digital-explorers.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-cyan-400 text-cyan-300 bg-cyan-500/10">M1</a>
 <a href="module-2-creative-coding-mblock.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M2</a>
@@ -45,36 +165,926 @@ details.lesson-card[open]{border-color:rgba(34,211,238,.28)}
 <a href="module-7-smart-robotics.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M7</a>
 <a href="module-8-young-innovators.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-700 text-gray-400 hover:border-cyan-500/40 hover:text-cyan-300">M8</a>
 </nav>
+
 <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
 <div>
-<div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-panel border border-cyan-500/30 text-cyan-400 text-xs font-semibold mb-5"><i class="fa-solid fa-compass"></i> Year 1 · Module 1 · Discover, Imagine & Create</div>
-<h1 class="text-3xl sm:text-4xl font-extrabold text-white mb-4">Module 1: <span class="gradient-text">Digital Explorers & Computational Thinking</span></h1>
-<p class="text-gray-400 text-sm sm:text-base leading-relaxed mb-6">Foundation module: digital literacy, safety, computational thinking, algorithms and introductory AI through practical, age-appropriate activities for ages 8–12.</p>
+<div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-panel border border-cyan-500/30 text-cyan-400 text-xs font-semibold mb-5">
+<i class="fa-solid fa-compass"></i>
+Year 1 · Module 1 · Discover, Imagine & Create
+</div>
+
+<h1 class="text-3xl sm:text-4xl font-extrabold text-white mb-4">
+Module 1: <span class="gradient-text">Digital Explorers & Computational Thinking</span>
+</h1>
+
+<p class="text-gray-400 text-sm sm:text-base leading-relaxed mb-6">
+A foundation in digital literacy, online safety, computational thinking, algorithms and introductory artificial intelligence through practical, age-appropriate activities.
+</p>
+
 <div class="flex flex-wrap gap-2 text-xs">
 <span class="px-3 py-1 rounded-full glass-panel border border-gray-700 text-gray-300">Ages 8–12</span>
 <span class="px-3 py-1 rounded-full glass-panel border border-gray-700 text-gray-300">9 weeks</span>
 <span class="px-3 py-1 rounded-full glass-panel border border-gray-700 text-gray-300">18 lessons</span>
-<span class="px-3 py-1 rounded-full glass-panel border border-gray-700 text-gray-300">2× / week</span>
+<span class="px-3 py-1 rounded-full glass-panel border border-gray-700 text-gray-300">2 lessons / week</span>
 <span class="px-3 py-1 rounded-full glass-panel border border-gray-700 text-gray-300">45–60 min</span>
-</div></div>
+</div>
+</div>
+
 <div class="glass-panel rounded-2xl p-2 border border-cyan-500/20 overflow-hidden">
-<img src="../images/12.webp" alt="Students exploring digital devices and computational thinking in Module 1" class="w-full h-56 sm:h-64 object-cover rounded-xl" width="800" height="450" loading="eager">
-</div></div>
-<p class="mt-6 text-sm text-gray-500">Delivery: <span class="text-gray-400">AI & Robotics Club-trained school teachers</span>. AIR Club provides curriculum and teacher training; schools independently manage classroom delivery.</p>
-<p class="mt-2 text-sm text-amber-200/80 glass-panel rounded-xl p-3 border border-amber-500/20"><strong class="text-amber-200">Curriculum boundary:</strong> Foundation module — unplugged activities and simple exercises. Structured mBlock programming begins in Module 2. No mandatory student accounts or paid software.</p>
-</div></section>
+<img src="../images/12.webp" alt="Digital learning and computational thinking" class="w-full h-56 sm:h-64 object-cover rounded-xl" width="800" height="450" loading="eager">
+</div>
+</div>
 
-<section class="py-10 border-b border-gray-800/80"><div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-<h2 class="text-2xl font-extrabold text-white mb-4">Learning outcomes</h2>
-<ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-gray-300">
-<li class="flex gap-2"><i class="fa-solid fa-check text-cyan-400 mt-1"></i>Identify digital devices and basic hardware/software</li>
-<li class="flex gap-2"><i class="fa-solid fa-check text-cyan-400 mt-1"></i>Explain input, processing, output and storage</li>
-<li class="flex gap-2"><i class="fa-solid fa-check text-cyan-400 mt-1"></i>Navigate devices; create, save and organise simple work</li>
-<li class="flex gap-2"><i class="fa-solid fa-check text-cyan-400 mt-1"></i>Practise responsible browsing and digital safety</li>
-<li class="flex gap-2"><i class="fa-solid fa-check text-cyan-400 mt-1"></i>Use computational thinking, patterns and algorithms</li>
-<li class="flex gap-2"><i class="fa-solid fa-check text-cyan-400 mt-1"></i>Describe introductory AI ideas and present a mini project</li>
-</ul></div></section>
+<p class="mt-6 text-sm text-gray-500">
+Delivery: <span class="text-gray-300">AI & Robotics Club-trained school teachers.</span>
+AIR Club provides the curriculum and teacher training; schools independently manage classroom delivery.
+</p>
 
-<section id="lessons" class="py-12 border-b border-gray-800/80"><div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-<h2 class="text-2xl font-extrabold text-white mb-2">Nine-week teaching plan · 18 lessons</h2>
-<p class="text-gray-400 text-sm mb-6">Expand each card for preparation, demonstration, steps, activity, output, assessment and extension.</p>
+<p class="mt-3 text-sm text-amber-200/90 glass-panel rounded-xl p-4 border border-amber-500/20">
+<strong>Curriculum boundary:</strong> This is a foundation module using unplugged activities and simple digital exercises. Structured mBlock programming begins in Module 2. No mandatory student accounts or paid software are required.
+</p>
+
+</div>
+</section>
+
+<!-- MODULE OVERVIEW -->
+<section class="py-12 border-b border-gray-800/80">
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 class="section-heading text-2xl font-extrabold text-white mb-5">Module Overview</h2>
+
+<p class="text-gray-300 leading-relaxed mb-4">
+Module 1 introduces learners to the digital world around them. Students explore computers and digital devices, understand how information is processed, learn safe and responsible online behaviour, and begin developing the thinking skills used by computer scientists, engineers and problem-solvers.
+</p>
+
+<p class="text-gray-300 leading-relaxed mb-4">
+The module does not assume that every child has a computer or previous programming experience. Activities combine discussion, demonstrations, group work, paper-based exercises and supervised use of available devices.
+</p>
+
+<p class="text-gray-300 leading-relaxed mb-4">
+Students learn to break problems into smaller parts, identify patterns, create step-by-step instructions and understand simple examples of artificial intelligence. They finish the module by presenting a small digital or problem-solving project.
+</p>
+
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-7">
+<div class="glass-panel rounded-xl p-5">
+<i class="fa-solid fa-laptop text-cyan-400 text-xl mb-3"></i>
+<h3 class="font-bold text-white mb-2">Digital Literacy</h3>
+<p class="text-gray-400 text-sm">Understand devices, hardware, software, files and digital information.</p>
+</div>
+<div class="glass-panel rounded-xl p-5">
+<i class="fa-solid fa-shield-halved text-cyan-400 text-xl mb-3"></i>
+<h3 class="font-bold text-white mb-2">Digital Citizenship</h3>
+<p class="text-gray-400 text-sm">Develop safe, respectful and responsible technology habits.</p>
+</div>
+<div class="glass-panel rounded-xl p-5">
+<i class="fa-solid fa-brain text-cyan-400 text-xl mb-3"></i>
+<h3 class="font-bold text-white mb-2">Computational Thinking</h3>
+<p class="text-gray-400 text-sm">Practise decomposition, patterns, algorithms and logical thinking.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- LEARNING OUTCOMES -->
+<section class="py-10 border-b border-gray-800/80">
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 class="section-heading text-2xl font-extrabold text-white mb-5">Learning Outcomes</h2>
+<p class="text-gray-400 text-sm mb-5">By the end of this module, students should be able to:</p>
+
+<ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-gray-300">
+<li class="flex gap-2"><i class="fa-solid fa-check text-cyan-400 mt-1"></i>Identify common digital devices and explain their uses.</li>
+<li class="flex gap-2"><i class="fa-solid fa-check text-cyan-400 mt-1"></i>Recognise basic hardware and software.</li>
+<li class="flex gap-2"><i class="fa-solid fa-check text-cyan-400 mt-1"></i>Explain input, processing, output and storage.</li>
+<li class="flex gap-2"><i class="fa-solid fa-check text-cyan-400 mt-1"></i>Create, save and organise simple digital work.</li>
+<li class="flex gap-2"><i class="fa-solid fa-check text-cyan-400 mt-1"></i>Practise responsible browsing and online safety.</li>
+<li class="flex gap-2"><i class="fa-solid fa-check text-cyan-400 mt-1"></i>Break a problem into smaller steps.</li>
+<li class="flex gap-2"><i class="fa-solid fa-check text-cyan-400 mt-1"></i>Recognise patterns and create simple algorithms.</li>
+<li class="flex gap-2"><i class="fa-solid fa-check text-cyan-400 mt-1"></i>Describe introductory AI ideas using familiar examples.</li>
+<li class="flex gap-2"><i class="fa-solid fa-check text-cyan-400 mt-1"></i>Present a small digital or problem-solving project.</li>
+</ul>
+</div>
+</section>
+
+<!-- TEACHING METHODOLOGY -->
+<section class="py-12 border-b border-gray-800/80">
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 class="section-heading text-2xl font-extrabold text-white mb-4">Teaching Methodology</h2>
+
+<p class="text-gray-300 leading-relaxed mb-5">
+Use a practical, student-centred approach. Children should explore, discuss, demonstrate, make decisions and explain their thinking rather than simply memorise definitions. Teachers should connect each concept to familiar objects and everyday situations.
+</p>
+
+<h3 class="text-lg font-bold text-white mb-3">Suggested 50-minute lesson structure</h3>
+
+<div class="space-y-3">
+<div class="glass-panel rounded-xl p-4 flex gap-4 items-center">
+<div class="text-cyan-400 font-extrabold text-lg w-16 shrink-0">5 min</div>
+<div><h4 class="font-bold text-white">Starter and Recall</h4><p class="text-gray-400 text-sm">Ask a question, show an object or revisit the previous lesson.</p></div>
+</div>
+<div class="glass-panel rounded-xl p-4 flex gap-4 items-center">
+<div class="text-cyan-400 font-extrabold text-lg w-16 shrink-0">8 min</div>
+<div><h4 class="font-bold text-white">Concept Introduction</h4><p class="text-gray-400 text-sm">Introduce the new idea using simple language and familiar examples.</p></div>
+</div>
+<div class="glass-panel rounded-xl p-4 flex gap-4 items-center">
+<div class="text-cyan-400 font-extrabold text-lg w-16 shrink-0">12 min</div>
+<div><h4 class="font-bold text-white">Teacher Demonstration</h4><p class="text-gray-400 text-sm">Model the activity, explain the steps and demonstrate expected behaviour.</p></div>
+</div>
+<div class="glass-panel rounded-xl p-4 flex gap-4 items-center">
+<div class="text-cyan-400 font-extrabold text-lg w-16 shrink-0">15 min</div>
+<div><h4 class="font-bold text-white">Student Activity</h4><p class="text-gray-400 text-sm">Students work individually, in pairs or in small groups.</p></div>
+</div>
+<div class="glass-panel rounded-xl p-4 flex gap-4 items-center">
+<div class="text-cyan-400 font-extrabold text-lg w-16 shrink-0">5 min</div>
+<div><h4 class="font-bold text-white">Review and Assessment</h4><p class="text-gray-400 text-sm">Ask students to explain what they learned or show their work.</p></div>
+</div>
+<div class="glass-panel rounded-xl p-4 flex gap-4 items-center">
+<div class="text-cyan-400 font-extrabold text-lg w-16 shrink-0">5 min</div>
+<div><h4 class="font-bold text-white">Reflection and Next Step</h4><p class="text-gray-400 text-sm">Summarise the lesson and introduce a question for the next class.</p></div>
+</div>
+</div>
+
+<div class="glass-panel rounded-xl p-5 mt-6">
+<h3 class="font-bold text-white mb-2">Teaching principles</h3>
+<ul class="list-disc pl-5 text-gray-300 text-sm space-y-2">
+<li>Start with real-life examples before introducing technical vocabulary.</li>
+<li>Use unplugged activities when devices are unavailable.</li>
+<li>Encourage questions, teamwork, experimentation and explanation.</li>
+<li>Allow different students to complete activities at different speeds.</li>
+<li>Use age-appropriate examples and avoid unnecessary technical complexity.</li>
+<li>Never require children to create personal online accounts for this module.</li>
+<li>Assess understanding through observation, discussion and student work.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- MATERIALS -->
+<section class="py-12 border-b border-gray-800/80">
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 class="section-heading text-2xl font-extrabold text-white mb-4">Materials and Preparation</h2>
+
+<p class="text-gray-300 text-sm leading-relaxed mb-5">
+Teachers should prepare only the resources needed for the particular lesson. A fully equipped computer laboratory is helpful but not essential for every activity.
+</p>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+<div class="glass-panel rounded-xl p-5">
+<h3 class="font-bold text-cyan-300 mb-3"><i class="fa-solid fa-computer mr-2"></i>Digital equipment</h3>
+<ul class="list-disc pl-5 text-gray-300 text-sm space-y-2">
+<li>Teacher laptop or desktop computer, where available.</li>
+<li>Projector or display, if available.</li>
+<li>Student computers or tablets for supervised activities.</li>
+<li>Keyboard, mouse, monitor and other device examples.</li>
+<li>Teacher-selected educational websites or offline screenshots.</li>
+</ul>
+</div>
+
+<div class="glass-panel rounded-xl p-5">
+<h3 class="font-bold text-cyan-300 mb-3"><i class="fa-solid fa-pen-ruler mr-2"></i>Classroom materials</h3>
+<ul class="list-disc pl-5 text-gray-300 text-sm space-y-2">
+<li>Whiteboard and markers.</li>
+<li>Paper, notebooks and pencils.</li>
+<li>Printed device and hardware picture cards.</li>
+<li>Algorithm and sequence activity sheets.</li>
+<li>Coloured cards, sticky notes and chart paper.</li>
+<li>Drawing and presentation materials.</li>
+</ul>
+</div>
+</div>
+
+<div class="glass-panel rounded-xl p-5 mt-5">
+<h3 class="font-bold text-white mb-2">Before teaching</h3>
+<ul class="list-disc pl-5 text-gray-300 text-sm space-y-2">
+<li>Read the lesson objectives and teaching procedure.</li>
+<li>Prepare examples and materials before students arrive.</li>
+<li>Check that any demonstration website or digital content is suitable for children.</li>
+<li>Prepare an offline alternative if internet access is unreliable.</li>
+<li>Decide how students will demonstrate their learning.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- LESSON PLAN -->
+<section id="lessons" class="py-12 border-b border-gray-800/80">
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+
+<h2 class="section-heading text-2xl font-extrabold text-white mb-2">Nine-Week Teaching Plan · 18 Lessons</h2>
+<p class="text-gray-400 text-sm mb-7">
+Each week contains two lessons. Expand a lesson to view its objectives, concepts, materials, teacher preparation, demonstration, student steps, teaching procedure, activity, expected output, assessment and extension.
+</p>
+
+<div class="flex flex-wrap gap-3 mb-7">
+<span class="text-xs text-gray-400"><i class="fa-solid fa-circle text-cyan-400 mr-1"></i> Lesson cards</span>
+<span class="text-xs text-gray-400"><i class="fa-solid fa-chevron-down mr-1"></i> Select to expand</span>
+</div>
+
+<!-- WEEK 1 -->
+<div class="mb-8">
+<h3 class="text-lg font-extrabold text-cyan-300 mb-3">Week 1 · Welcome to the Digital World</h3>
+
+<details class="lesson-card glass-panel rounded-xl mb-3">
+<summary class="p-5 flex justify-between items-center gap-4">
+<div><span class="text-xs text-cyan-400 font-bold">LESSON 01</span><h4 class="text-white font-bold mt-1">Welcome to the Digital World</h4><p class="text-gray-500 text-xs mt-1">Understanding digital technology around us</p></div>
+<i class="fa-solid fa-chevron-down chevron text-cyan-400"></i>
+</summary>
+<div class="lesson-content border-t border-gray-700/60 p-5">
+<h4>Objectives</h4>
+<ul><li>Recognise common digital devices.</li><li>Explain how technology helps people in everyday life.</li><li>Identify places where digital technology is used.</li></ul>
+<h4>Concepts</h4>
+<p>Digital devices, technology, communication, learning, entertainment and problem-solving.</p>
+<h4>Materials</h4>
+<p>Laptop, smartphone, tablet, digital device pictures, board and paper.</p>
+<h4>Teacher Preparation</h4>
+<p>Collect examples or pictures of devices students may know. Prepare questions about technology used at home, school, shops, hospitals and transport.</p>
+<h4>Teacher Demonstration</h4>
+<p>Show a laptop or another device. Explain that digital technology can receive, process, store and display information. Demonstrate two or three everyday uses.</p>
+<h4>Student Steps</h4>
+<ol><li>Name digital devices they have seen.</li><li>Discuss where each device is used.</li><li>Draw or list three devices and their purposes.</li><li>Share one example with the class.</li></ol>
+<h4>Teaching Procedure</h4>
+<p>Begin with a discussion: "Where did you see technology today?" Introduce digital devices and explain their different purposes. Encourage students to compare older and newer ways of doing everyday tasks.</p>
+<h4>Activity</h4>
+<div class="activity-box"><p><strong>Technology Around Me:</strong> Students create a simple drawing or list of five digital devices and match each device with one use.</p></div>
+<h4>Expected Output</h4>
+<p>A labelled drawing or list showing at least three digital devices and their uses.</p>
+<h4>Assessment</h4>
+<p>Ask students to identify devices and explain one useful purpose for each. Observe participation and understanding.</p>
+<h4>Extension</h4>
+<p>Ask students to imagine a new digital device that could solve a problem in their school or community.</p>
+</div>
+</details>
+
+<details class="lesson-card glass-panel rounded-xl mb-3">
+<summary class="p-5 flex justify-between items-center gap-4">
+<div><span class="text-xs text-cyan-400 font-bold">LESSON 02</span><h4 class="text-white font-bold mt-1">Understanding Computers and Devices</h4><p class="text-gray-500 text-xs mt-1">Input, processing, output and storage</p></div>
+<i class="fa-solid fa-chevron-down chevron text-cyan-400"></i>
+</summary>
+<div class="lesson-content border-t border-gray-700/60 p-5">
+<h4>Objectives</h4>
+<ul><li>Understand the basic working cycle of a computer.</li><li>Identify input, processing, output and storage.</li><li>Relate these four functions to familiar examples.</li></ul>
+<h4>Concepts</h4>
+<p>Input, processing, output, storage, information and data.</p>
+<h4>Materials</h4>
+<p>Computer, keyboard, mouse, monitor, printer pictures, paper and pencils.</p>
+<h4>Teacher Preparation</h4>
+<p>Prepare a simple four-part diagram: Input → Processing → Output → Storage. Select familiar examples such as typing a sentence and saving a photograph.</p>
+<h4>Teacher Demonstration</h4>
+<p>Type a short sentence. Explain that the keyboard provides input, the computer processes the information, the screen displays the output, and saving the file stores the work for later use.</p>
+<h4>Student Steps</h4>
+<ol><li>Identify the input device in the demonstration.</li><li>Explain what the computer does with the information.</li><li>Identify the output shown on the screen.</li><li>Explain how the work can be saved.</li><li>Draw the four stages in order.</li></ol>
+<h4>Teaching Procedure</h4>
+<p>Introduce each stage separately. Use the typing example and ask students what would happen if one stage were missing. Explain that storage allows information to be kept and accessed later.</p>
+<h4>Activity</h4>
+<div class="activity-box"><p><strong>Human Computer:</strong> One student gives information, another acts as the processor, a third displays the result, and a fourth represents storage by recording it.</p></div>
+<h4>Expected Output</h4>
+<p>A labelled diagram showing input, processing, output and storage, with one example for each.</p>
+<h4>Assessment</h4>
+<p>Ask students to explain the four stages using a familiar example. Check that they understand storage is different from output.</p>
+<h4>Extension</h4>
+<p>Ask students to explain how a camera or a calculator uses input, processing, output and storage.</p>
+</div>
+</details>
+</div>
+
+<!-- WEEK 2 -->
+<div class="mb-8">
+<h3 class="text-lg font-extrabold text-cyan-300 mb-3">Week 2 · Hardware, Software and Digital Work</h3>
+
+<details class="lesson-card glass-panel rounded-xl mb-3">
+<summary class="p-5 flex justify-between items-center gap-4">
+<div><span class="text-xs text-cyan-400 font-bold">LESSON 03</span><h4 class="text-white font-bold mt-1">Hardware and Software</h4><p class="text-gray-500 text-xs mt-1">Understanding the parts of a computer</p></div>
+<i class="fa-solid fa-chevron-down chevron text-cyan-400"></i>
+</summary>
+<div class="lesson-content border-t border-gray-700/60 p-5">
+<h4>Objectives</h4>
+<ul><li>Distinguish hardware from software.</li><li>Identify common computer components.</li><li>Understand that hardware and software work together.</li></ul>
+<h4>Concepts</h4>
+<p>Hardware, software, operating systems, applications, input and output devices.</p>
+<h4>Materials</h4>
+<p>Computer, keyboard, mouse, monitor, speakers, device pictures and application screenshots.</p>
+<h4>Teacher Preparation</h4>
+<p>Prepare two groups of examples: physical components and programs. Ensure students can see or handle safe hardware examples.</p>
+<h4>Teacher Demonstration</h4>
+<p>Show a keyboard and explain that it is hardware because it is a physical object. Open a drawing or word-processing application and explain that software is a set of instructions or programs used by a computer.</p>
+<h4>Student Steps</h4>
+<ol><li>Observe the physical computer parts.</li><li>Identify which objects are hardware.</li><li>Look at examples of software.</li><li>Sort picture cards into hardware and software groups.</li><li>Explain how both work together.</li></ol>
+<h4>Teaching Procedure</h4>
+<p>Introduce hardware as the parts we can physically touch and software as the programs that tell a device what to do. Discuss the role of an operating system and simple applications without technical detail.</p>
+<h4>Activity</h4>
+<div class="activity-box"><p><strong>Hardware or Software?</strong> Students classify pictures and examples into two categories and explain their choices.</p></div>
+<h4>Expected Output</h4>
+<p>A two-column hardware and software classification chart.</p>
+<h4>Assessment</h4>
+<p>Show five examples and ask students to classify them correctly. Ask why an application is software rather than hardware.</p>
+<h4>Extension</h4>
+<p>Ask students to draw a computer and label at least four hardware components.</p>
+</div>
+</details>
+
+<details class="lesson-card glass-panel rounded-xl mb-3">
+<summary class="p-5 flex justify-between items-center gap-4">
+<div><span class="text-xs text-cyan-400 font-bold">LESSON 04</span><h4 class="text-white font-bold mt-1">Using a Computer and Managing Digital Work</h4><p class="text-gray-500 text-xs mt-1">Basic navigation, creating and saving work</p></div>
+<i class="fa-solid fa-chevron-down chevron text-cyan-400"></i>
+</summary>
+<div class="lesson-content border-t border-gray-700/60 p-5">
+<h4>Objectives</h4>
+<ul><li>Understand basic computer navigation.</li><li>Open and use a simple application.</li><li>Create, save and locate a digital file.</li></ul>
+<h4>Concepts</h4>
+<p>Desktop, icons, windows, applications, files, folders and saving.</p>
+<h4>Materials</h4>
+<p>Computer or tablet, a simple drawing or text application, projector if available.</p>
+<h4>Teacher Preparation</h4>
+<p>Prepare a computer with a simple application ready. Create a demonstration folder and decide on a simple file-naming example.</p>
+<h4>Teacher Demonstration</h4>
+<p>Demonstrate opening an application, creating a simple drawing or sentence, using Save or Save As, naming the file and locating it in a folder.</p>
+<h4>Student Steps</h4>
+<ol><li>Identify the desktop or home screen.</li><li>Open the selected application.</li><li>Create a short sentence or simple drawing.</li><li>Save the work with a suitable name.</li><li>Find the saved file again.</li></ol>
+<h4>Teaching Procedure</h4>
+<p>Demonstrate each action slowly. Allow students to follow along. Explain that meaningful file names and organised folders make digital work easier to find.</p>
+<h4>Activity</h4>
+<div class="activity-box"><p><strong>My First Digital File:</strong> Students create a simple picture or short text and save it with their name or an agreed classroom identifier. Avoid including private personal details in shared filenames.</p></div>
+<h4>Expected Output</h4>
+<p>A saved digital file that the student can reopen.</p>
+<h4>Assessment</h4>
+<p>Observe whether students can open an application, create content, save it and locate it again.</p>
+<h4>Extension</h4>
+<p>Students can create a folder for their class activities and save their work inside it.</p>
+</div>
+</details>
+</div>
+
+<!-- WEEK 3 -->
+<div class="mb-8">
+<h3 class="text-lg font-extrabold text-cyan-300 mb-3">Week 3 · The Internet and Information</h3>
+
+<details class="lesson-card glass-panel rounded-xl mb-3">
+<summary class="p-5 flex justify-between items-center gap-4">
+<div><span class="text-xs text-cyan-400 font-bold">LESSON 05</span><h4 class="text-white font-bold mt-1">What Is the Internet?</h4><p class="text-gray-500 text-xs mt-1">Understanding connected computers and information</p></div>
+<i class="fa-solid fa-chevron-down chevron text-cyan-400"></i>
+</summary>
+<div class="lesson-content border-t border-gray-700/60 p-5">
+<h4>Objectives</h4>
+<ul><li>Describe the internet in simple terms.</li><li>Understand that devices can communicate through networks.</li><li>Identify useful purposes of the internet.</li></ul>
+<h4>Concepts</h4>
+<p>Internet, network, connection, website, communication and online information.</p>
+<h4>Materials</h4>
+<p>Board, paper, connected-device pictures and optional teacher computer.</p>
+<h4>Teacher Preparation</h4>
+<p>Prepare a simple drawing showing several devices connected through a network. Select safe examples such as educational websites and school information pages.</p>
+<h4>Teacher Demonstration</h4>
+<p>Explain that the internet connects computers and other devices around the world. Show how a teacher can access a suitable educational page. Explain that websites contain information and services.</p>
+<h4>Student Steps</h4>
+<ol><li>Look at the network diagram.</li><li>Identify devices that can connect to the internet.</li><li>Discuss what people use the internet for.</li><li>Draw a simple network connecting a few devices.</li></ol>
+<h4>Teaching Procedure</h4>
+<p>Use familiar examples such as sending a message, learning from an educational page or looking at a weather report. Explain that the internet is a network, not a single computer or one website.</p>
+<h4>Activity</h4>
+<div class="activity-box"><p><strong>Connected World:</strong> Students draw a simple diagram showing a home, school or library with connected devices and explain what information might travel between them.</p></div>
+<h4>Expected Output</h4>
+<p>A simple labelled drawing of connected devices and at least two uses of the internet.</p>
+<h4>Assessment</h4>
+<p>Ask students to explain what the internet connects and name two useful online activities.</p>
+<h4>Extension</h4>
+<p>Discuss what people can do when an internet connection is unavailable. Introduce offline learning resources.</p>
+</div>
+</details>
+
+<details class="lesson-card glass-panel rounded-xl mb-3">
+<summary class="p-5 flex justify-between items-center gap-4">
+<div><span class="text-xs text-cyan-400 font-bold">LESSON 06</span><h4 class="text-white font-bold mt-1">Exploring Information Responsibly</h4><p class="text-gray-500 text-xs mt-1">Finding and thinking carefully about online information</p></div>
+<i class="fa-solid fa-chevron-down chevron text-cyan-400"></i>
+</summary>
+<div class="lesson-content border-t border-gray-700/60 p-5">
+<h4>Objectives</h4>
+<ul><li>Understand that online information comes from different sources.</li><li>Recognise that not everything online is accurate.</li><li>Practise safe and responsible information exploration.</li></ul>
+<h4>Concepts</h4>
+<p>Information sources, reliability, educational resources, search results and responsible browsing.</p>
+<h4>Materials</h4>
+<p>Teacher-selected websites, printed screenshots, board and paper.</p>
+<h4>Teacher Preparation</h4>
+<p>Select a small number of age-appropriate educational pages in advance. Check their content, advertisements, links and suitability. Prepare printed screenshots as an offline alternative.</p>
+<h4>Teacher Demonstration</h4>
+<p>Show students a teacher-selected educational page. Explain who provides the information and why a source should be checked. Demonstrate that different websites may give different answers.</p>
+<h4>Student Steps</h4>
+<ol><li>Look at the teacher-selected information page.</li><li>Identify the topic and the source.</li><li>Discuss whether the information seems useful and trustworthy.</li><li>Compare two teacher-provided examples.</li><li>Explain why information should be checked.</li></ol>
+<h4>Teaching Procedure</h4>
+<p>Explain that anyone may publish information online, so students should not automatically believe everything they see. Use supervised demonstrations only. Students should not independently browse unrestricted websites or follow unknown links.</p>
+<div class="safety-box"><p><strong>Safety rule:</strong> Browsing must be supervised. Use teacher-selected websites and age-appropriate searches. Do not ask students to create accounts or enter personal information.</p></div>
+<h4>Activity</h4>
+<div class="activity-box"><p><strong>Information Detectives:</strong> Students compare two teacher-provided information examples and discuss which source gives clearer evidence and why.</p></div>
+<h4>Expected Output</h4>
+<p>A short list of three questions students can ask before trusting information.</p>
+<h4>Assessment</h4>
+<p>Ask students why information should be checked and how a teacher can help them browse safely.</p>
+<h4>Extension</h4>
+<p>Ask students to identify the author or organisation behind a teacher-selected educational resource.</p>
+</div>
+</details>
+</div>
+
+<!-- WEEK 4 -->
+<div class="mb-8">
+<h3 class="text-lg font-extrabold text-cyan-300 mb-3">Week 4 · Online Safety and Digital Citizenship</h3>
+
+<details class="lesson-card glass-panel rounded-xl mb-3">
+<summary class="p-5 flex justify-between items-center gap-4">
+<div><span class="text-xs text-cyan-400 font-bold">LESSON 07</span><h4 class="text-white font-bold mt-1">Keeping Personal Information Safe</h4><p class="text-gray-500 text-xs mt-1">Privacy, passwords and personal details</p></div>
+<i class="fa-solid fa-chevron-down chevron text-cyan-400"></i>
+</summary>
+<div class="lesson-content border-t border-gray-700/60 p-5">
+<h4>Objectives</h4>
+<ul><li>Recognise personal information.</li><li>Understand why privacy matters.</li><li>Learn basic password safety principles.</li></ul>
+<h4>Concepts</h4>
+<p>Privacy, personal information, passwords, identity and trusted adults.</p>
+<h4>Materials</h4>
+<p>Scenario cards, board, paper and fictional password examples.</p>
+<h4>Teacher Preparation</h4>
+<p>Prepare examples of information that should remain private, including full name, home address, phone number, school details, passwords and private photographs. Use fictional examples only.</p>
+<h4>Teacher Demonstration</h4>
+<p>Explain the difference between information that is generally safe to discuss and information that should be kept private. Demonstrate a fictional strong password example without asking students to reveal their real passwords.</p>
+<h4>Student Steps</h4>
+<ol><li>Read the fictional information examples.</li><li>Identify which examples are personal or private.</li><li>Discuss why passwords should be protected.</li><li>Practise deciding what to share and what not to share.</li><li>Identify a trusted adult to ask for help.</li></ol>
+<h4>Teaching Procedure</h4>
+<p>Explain that personal information can identify or locate someone. Emphasise that passwords belong to the individual and should never be shared with friends or strangers. Students should seek help from a trusted adult if someone requests private information.</p>
+<div class="safety-box"><p><strong>Important rule:</strong> Never share passwords, home addresses, phone numbers, private photographs or other personal details online. Never ask students to reveal their actual passwords during class.</p></div>
+<h4>Activity</h4>
+<div class="activity-box"><p><strong>Share or Keep Private?</strong> Students classify fictional examples into information that is generally okay to share in an appropriate setting and information that must remain private.</p></div>
+<h4>Expected Output</h4>
+<p>A personal digital safety checklist with at least five rules.</p>
+<h4>Assessment</h4>
+<p>Give students fictional scenarios and ask what they should do if someone requests private information.</p>
+<h4>Extension</h4>
+<p>Students create a poster titled "My Personal Information Is Private".</p>
+</div>
+</details>
+
+<details class="lesson-card glass-panel rounded-xl mb-3">
+<summary class="p-5 flex justify-between items-center gap-4">
+<div><span class="text-xs text-cyan-400 font-bold">LESSON 08</span><h4 class="text-white font-bold mt-1">Respectful Behaviour and Cyberbullying</h4><p class="text-gray-500 text-xs mt-1">Being a responsible digital citizen</p></div>
+<i class="fa-solid fa-chevron-down chevron text-cyan-400"></i>
+</summary>
+<div class="lesson-content border-t border-gray-700/60 p-5">
+<h4>Objectives</h4>
+<ul><li>Understand respectful online communication.</li><li>Recognise examples of cyberbullying.</li><li>Know how to respond safely and seek help.</li></ul>
+<h4>Concepts</h4>
+<p>Digital citizenship, respect, kindness, cyberbullying, reporting and responsible communication.</p>
+<h4>Materials</h4>
+<p>Fictional scenario cards, chart paper and markers.</p>
+<h4>Teacher Preparation</h4>
+<p>Prepare age-appropriate fictional scenarios involving unkind messages, exclusion, repeated teasing or sharing someone else's photograph without permission. Avoid using real students' experiences or names.</p>
+<h4>Teacher Demonstration</h4>
+<p>Show two fictional online conversations: one respectful and one unkind. Ask students how each person might feel and what a responsible response would look like.</p>
+<h4>Student Steps</h4>
+<ol><li>Read a fictional online interaction.</li><li>Identify respectful and disrespectful behaviour.</li><li>Discuss what someone experiencing cyberbullying could do.</li><li>Identify a trusted adult who could help.</li><li>Create three positive digital citizenship rules.</li></ol>
+<h4>Teaching Procedure</h4>
+<p>Explain that digital citizenship means behaving responsibly when using technology. Cyberbullying can include repeated hurtful messages, threats, humiliation or deliberately excluding someone online.</p>
+<div class="safety-box"><p><strong>Safe response:</strong> Do not retaliate or join in. Stop responding, block or report the account with adult help, preserve relevant evidence where appropriate, and tell a trusted adult. If someone is in immediate danger, seek adult help immediately.</p></div>
+<h4>Activity</h4>
+<div class="activity-box"><p><strong>Digital Kindness Charter:</strong> Students create a classroom poster with five rules for respectful online behaviour.</p></div>
+<h4>Expected Output</h4>
+<p>A digital citizenship poster or written set of classroom rules.</p>
+<h4>Assessment</h4>
+<p>Ask students how they would respond if they received a hurtful message or saw another student being bullied online.</p>
+<h4>Extension</h4>
+<p>Students write a short positive message demonstrating how to encourage and support a classmate.</p>
+</div>
+</details>
+</div>
+
+<!-- WEEK 5 -->
+<div class="mb-8">
+<h3 class="text-lg font-extrabold text-cyan-300 mb-3">Week 5 · Computational Thinking</h3>
+
+<details class="lesson-card glass-panel rounded-xl mb-3">
+<summary class="p-5 flex justify-between items-center gap-4">
+<div><span class="text-xs text-cyan-400 font-bold">LESSON 09</span><h4 class="text-white font-bold mt-1">Breaking Problems into Smaller Parts</h4><p class="text-gray-500 text-xs mt-1">Introduction to decomposition</p></div>
+<i class="fa-solid fa-chevron-down chevron text-cyan-400"></i>
+</summary>
+<div class="lesson-content border-t border-gray-700/60 p-5">
+<h4>Objectives</h4>
+<ul><li>Understand that large problems can be divided into smaller tasks.</li><li>Identify the main parts of a familiar problem.</li><li>Explain how smaller tasks make problem-solving easier.</li></ul>
+<h4>Concepts</h4>
+<p>Computational thinking, decomposition, tasks, planning and problem-solving.</p>
+<h4>Materials</h4>
+<p>Paper, pencils, task cards and board.</p>
+<h4>Teacher Preparation</h4>
+<p>Choose a familiar task such as organising a classroom event, preparing a school bag or building a simple model. Prepare a list of possible steps.</p>
+<h4>Teacher Demonstration</h4>
+<p>Write "Organise a classroom event" on the board. Break it into smaller tasks: choose a topic, prepare materials, organise the space, assign roles and review the result.</p>
+<h4>Student Steps</h4>
+<ol><li>Choose a familiar large task.</li><li>Identify its main parts.</li><li>Break each part into smaller actions.</li><li>Arrange the actions in a sensible order.</li><li>Explain why the smaller steps help.</li></ol>
+<h4>Teaching Procedure</h4>
+<p>Explain that decomposition is a way of making difficult problems easier to understand and manage. Connect the idea to everyday planning before linking it to computer science.</p>
+<h4>Activity</h4>
+<div class="activity-box"><p><strong>Break It Down:</strong> Groups choose a task such as planning a school trip and divide it into smaller jobs.</p></div>
+<h4>Expected Output</h4>
+<p>A diagram or task list showing one large problem divided into smaller tasks.</p>
+<h4>Assessment</h4>
+<p>Check whether students can identify a large task and divide it into logical smaller parts.</p>
+<h4>Extension</h4>
+<p>Ask students to break one of their smaller tasks into even more detailed actions.</p>
+</div>
+</details>
+
+<details class="lesson-card glass-panel rounded-xl mb-3">
+<summary class="p-5 flex justify-between items-center gap-4">
+<div><span class="text-xs text-cyan-400 font-bold">LESSON 10</span><h4 class="text-white font-bold mt-1">Finding Patterns and Making Connections</h4><p class="text-gray-500 text-xs mt-1">Recognising similarities and differences</p></div>
+<i class="fa-solid fa-chevron-down chevron text-cyan-400"></i>
+</summary>
+<div class="lesson-content border-t border-gray-700/60 p-5">
+<h4>Objectives</h4>
+<ul><li>Recognise simple patterns.</li><li>Identify similarities and differences.</li><li>Use patterns to make predictions.</li></ul>
+<h4>Concepts</h4>
+<p>Patterns, sequences, repetition, classification, comparison and prediction.</p>
+<h4>Materials</h4>
+<p>Coloured shapes, number cards, picture cards and paper.</p>
+<h4>Teacher Preparation</h4>
+<p>Prepare simple repeating patterns using colours, shapes, numbers or pictures. Include one incomplete pattern for students to solve.</p>
+<h4>Teacher Demonstration</h4>
+<p>Show a sequence such as red, blue, red, blue. Ask students what comes next and why. Demonstrate a second pattern using shapes or numbers.</p>
+<h4>Student Steps</h4>
+<ol><li>Observe a pattern.</li><li>Identify what repeats or changes.</li><li>Predict the next item.</li><li>Create a pattern of their own.</li><li>Exchange patterns with a classmate to solve.</li></ol>
+<h4>Teaching Procedure</h4>
+<p>Explain that recognising patterns helps people understand information and solve problems. Encourage students to explain the rule behind a pattern instead of only guessing the next item.</p>
+<h4>Activity</h4>
+<div class="activity-box"><p><strong>Pattern Makers:</strong> Students create a repeating pattern using colours, shapes or numbers. Another student identifies the rule and continues it.</p></div>
+<h4>Expected Output</h4>
+<p>A completed pattern with a written or spoken explanation of its rule.</p>
+<h4>Assessment</h4>
+<p>Give students incomplete sequences and ask them to complete and explain them.</p>
+<h4>Extension</h4>
+<p>Ask students to find patterns in everyday life, such as building designs, music, nature or daily routines.</p>
+</div>
+</details>
+</div>
+
+<!-- WEEK 6 -->
+<div class="mb-8">
+<h3 class="text-lg font-extrabold text-cyan-300 mb-3">Week 6 · Algorithms and Instructions</h3>
+
+<details class="lesson-card glass-panel rounded-xl mb-3">
+<summary class="p-5 flex justify-between items-center gap-4">
+<div><span class="text-xs text-cyan-400 font-bold">LESSON 11</span><h4 class="text-white font-bold mt-1">What Is an Algorithm?</h4><p class="text-gray-500 text-xs mt-1">Step-by-step instructions for solving a problem</p></div>
+<i class="fa-solid fa-chevron-down chevron text-cyan-400"></i>
+</summary>
+<div class="lesson-content border-t border-gray-700/60 p-5">
+<h4>Objectives</h4>
+<ul><li>Understand the meaning of an algorithm.</li><li>Recognise that instructions need a logical order.</li><li>Create a simple sequence of steps.</li></ul>
+<h4>Concepts</h4>
+<p>Algorithm, sequence, instruction, order and problem-solving.</p>
+<h4>Materials</h4>
+<p>Picture cards, paper, pencils and board.</p>
+<h4>Teacher Preparation</h4>
+<p>Prepare a familiar activity such as washing hands, arranging books or making a sandwich. Create picture cards showing the steps in mixed order.</p>
+<h4>Teacher Demonstration</h4>
+<p>Show the mixed-up steps of a familiar task. Ask students what happens when the order is incorrect. Rearrange the steps to form a logical sequence.</p>
+<h4>Student Steps</h4>
+<ol><li>Choose a simple everyday task.</li><li>Write down the actions needed.</li><li>Put the actions in the correct order.</li><li>Check whether any step is missing.</li><li>Explain the algorithm to a partner.</li></ol>
+<h4>Teaching Procedure</h4>
+<p>Explain that an algorithm is a clear sequence of instructions used to complete a task or solve a problem. Emphasise that instructions should be understandable and arranged in the correct order.</p>
+<h4>Activity</h4>
+<div class="activity-box"><p><strong>Put It in Order:</strong> Students arrange mixed-up picture cards to show the correct steps for an everyday activity.</p></div>
+<h4>Expected Output</h4>
+<p>A written or illustrated algorithm containing at least five ordered steps.</p>
+<h4>Assessment</h4>
+<p>Ask students to explain why their steps must follow a particular order. Check whether their instructions are complete.</p>
+<h4>Extension</h4>
+<p>Ask students to write an algorithm for organising their school bag or preparing for a school day.</p>
+</div>
+</details>
+
+<details class="lesson-card glass-panel rounded-xl mb-3">
+<summary class="p-5 flex justify-between items-center gap-4">
+<div><span class="text-xs text-cyan-400 font-bold">LESSON 12</span><h4 class="text-white font-bold mt-1">Giving Instructions to a Human Robot</h4><p class="text-gray-500 text-xs mt-1">Precision, direction and debugging</p></div>
+<i class="fa-solid fa-chevron-down chevron text-cyan-400"></i>
+</summary>
+<div class="lesson-content border-t border-gray-700/60 p-5">
+<h4>Objectives</h4>
+<ul><li>Give clear and precise instructions.</li><li>Understand the importance of order and direction.</li><li>Identify and correct errors in a sequence.</li></ul>
+<h4>Concepts</h4>
+<p>Algorithms, commands, directions, precision, sequencing and debugging.</p>
+<h4>Materials</h4>
+<p>Floor grid made with tape or paper, direction cards and small classroom objects.</p>
+<h4>Teacher Preparation</h4>
+<p>Create a simple grid on the floor or board. Select a safe route from a starting point to a destination. Prepare direction cards such as forward, turn left and turn right.</p>
+<h4>Teacher Demonstration</h4>
+<p>Act as a robot. Ask a student to give instructions to reach a destination. Follow instructions exactly, including mistakes, to demonstrate why clear commands matter.</p>
+<h4>Student Steps</h4>
+<ol><li>Choose a starting point and destination.</li><li>Write a sequence of direction commands.</li><li>Ask a partner to act as the robot.</li><li>Follow the instructions exactly.</li><li>Find and correct any mistakes.</li></ol>
+<h4>Teaching Procedure</h4>
+<p>Introduce the idea that computers and robots follow instructions. Explain that a small error in a sequence can lead to an unexpected result. Introduce debugging as finding and correcting mistakes.</p>
+<h4>Activity</h4>
+<div class="activity-box"><p><strong>Human Robot Challenge:</strong> One student gives commands while another follows them on the classroom grid. Students then improve their instructions.</p></div>
+<h4>Expected Output</h4>
+<p>A corrected sequence of commands that guides the human robot to the destination.</p>
+<h4>Assessment</h4>
+<p>Observe whether students use clear directions, correct the sequence and explain what went wrong.</p>
+<h4>Extension</h4>
+<p>Introduce a simple obstacle and ask students to modify their algorithm to avoid it.</p>
+</div>
+</details>
+</div>
+
+<!-- WEEK 7 -->
+<div class="mb-8">
+<h3 class="text-lg font-extrabold text-cyan-300 mb-3">Week 7 · Discovering Artificial Intelligence</h3>
+
+<details class="lesson-card glass-panel rounded-xl mb-3">
+<summary class="p-5 flex justify-between items-center gap-4">
+<div><span class="text-xs text-cyan-400 font-bold">LESSON 13</span><h4 class="text-white font-bold mt-1">What Is Artificial Intelligence?</h4><p class="text-gray-500 text-xs mt-1">Recognising AI in everyday life</p></div>
+<i class="fa-solid fa-chevron-down chevron text-cyan-400"></i>
+</summary>
+<div class="lesson-content border-t border-gray-700/60 p-5">
+<h4>Objectives</h4>
+<ul><li>Understand a simple introductory definition of AI.</li><li>Recognise familiar examples of AI-powered systems.</li><li>Distinguish AI examples from ordinary digital tools.</li></ul>
+<h4>Concepts</h4>
+<p>Artificial intelligence, data, patterns, prediction, recognition and intelligent systems.</p>
+<h4>Materials</h4>
+<p>Picture cards showing digital tools and AI examples, board and paper.</p>
+<h4>Teacher Preparation</h4>
+<p>Prepare familiar examples such as voice assistants, some photo recognition systems, language tools and recommendation systems. Also prepare ordinary digital examples such as a basic calculator or simple light switch.</p>
+<h4>Teacher Demonstration</h4>
+<p>Explain that artificial intelligence is a field of technology in which computer systems perform tasks that can involve recognising patterns, understanding language, making predictions or generating content. Compare an AI-powered example with a simple tool that follows fixed instructions.</p>
+<h4>Student Steps</h4>
+<ol><li>Look at examples of different digital tools.</li><li>Discuss what each tool does.</li><li>Identify examples that may use AI.</li><li>Explain what makes those examples different.</li><li>Share one question about AI.</li></ol>
+<h4>Teaching Procedure</h4>
+<p>Keep explanations simple and accurate. Explain that not every computer, application or automated device uses AI. AI systems can make mistakes and should not automatically be trusted. They do not have human feelings or human understanding simply because they can respond to people.</p>
+<h4>Activity</h4>
+<div class="activity-box"><p><strong>AI or Ordinary Technology?</strong> Students sort example cards into "AI may be used" and "ordinary digital technology" categories. Discuss examples where the answer depends on how a system works.</p></div>
+<h4>Expected Output</h4>
+<p>A comparison chart showing examples of AI-powered systems and ordinary digital tools.</p>
+<h4>Assessment</h4>
+<p>Ask students to explain what AI means in simple words and give one appropriate example.</p>
+<h4>Extension</h4>
+<p>Ask students to imagine a helpful AI system for their school and describe the task it might assist with.</p>
+</div>
+</details>
+
+<details class="lesson-card glass-panel rounded-xl mb-3">
+<summary class="p-5 flex justify-between items-center gap-4">
+<div><span class="text-xs text-cyan-400 font-bold">LESSON 14</span><h4 class="text-white font-bold mt-1">How Does AI Learn Patterns?</h4><p class="text-gray-500 text-xs mt-1">A simplified introduction to data and pattern recognition</p></div>
+<i class="fa-solid fa-chevron-down chevron text-cyan-400"></i>
+</summary>
+<div class="lesson-content border-t border-gray-700/60 p-5">
+<h4>Objectives</h4>
+<ul><li>Understand that some AI systems use examples and data.</li><li>Recognise how patterns can help a system make predictions.</li><li>Understand that predictions can be incorrect.</li></ul>
+<h4>Concepts</h4>
+<p>Data, examples, patterns, classification, prediction and limitations.</p>
+<h4>Materials</h4>
+<p>Picture cards, coloured shapes, sorting trays and board.</p>
+<h4>Teacher Preparation</h4>
+<p>Prepare groups of objects with simple visible similarities and differences, such as shapes, colours or animals. Prepare a few unfamiliar examples for students to discuss.</p>
+<h4>Teacher Demonstration</h4>
+<p>Sort several examples into groups using a visible feature, such as colour or shape. Explain that some AI systems use many examples to learn patterns that help them classify new information.</p>
+<h4>Student Steps</h4>
+<ol><li>Observe the example objects or pictures.</li><li>Identify a feature shared by each group.</li><li>Sort the examples using the selected feature.</li><li>Test the rule with a new example.</li><li>Discuss cases that are difficult to classify.</li></ol>
+<h4>Teaching Procedure</h4>
+<p>Explain that the classroom sorting exercise is a simplified demonstration of pattern recognition. It is not a complete simulation of how real AI models are trained. Real AI systems may require large datasets, specialised algorithms and extensive testing. Their predictions can be wrong, especially when examples are incomplete or misleading.</p>
+<h4>Activity</h4>
+<div class="activity-box"><p><strong>Pattern Classifier:</strong> Students sort picture cards into categories and explain the feature they used. Then the teacher introduces an unusual example and asks whether the sorting rule still works.</p></div>
+<h4>Expected Output</h4>
+<p>A sorted collection with a written or spoken explanation of the classification rule and one possible limitation.</p>
+<h4>Assessment</h4>
+<p>Ask students to explain how examples can help identify patterns and why a prediction may be incorrect.</p>
+<h4>Extension</h4>
+<p>Discuss how a system might make a mistake if it only receives examples from one category or one situation.</p>
+</div>
+</details>
+</div>
+
+<!-- WEEK 8 -->
+<div class="mb-8">
+<h3 class="text-lg font-extrabold text-cyan-300 mb-3">Week 8 · Digital Creativity and Communication</h3>
+
+<details class="lesson-card glass-panel rounded-xl mb-3">
+<summary class="p-5 flex justify-between items-center gap-4">
+<div><span class="text-xs text-cyan-400 font-bold">LESSON 15</span><h4 class="text-white font-bold mt-1">Creating a Digital Poster or Presentation</h4><p class="text-gray-500 text-xs mt-1">Communicating ideas through digital media</p></div>
+<i class="fa-solid fa-chevron-down chevron text-cyan-400"></i>
+</summary>
+<div class="lesson-content border-t border-gray-700/60 p-5">
+<h4>Objectives</h4>
+<ul><li>Plan a simple digital communication product.</li><li>Use text and images to communicate an idea.</li><li>Apply basic digital design principles.</li></ul>
+<h4>Concepts</h4>
+<p>Digital creativity, layout, text, images, communication and design.</p>
+<h4>Materials</h4>
+<p>Computer or tablet with a simple drawing or presentation application, or paper for an offline alternative.</p>
+<h4>Teacher Preparation</h4>
+<p>Prepare a simple example poster. Select an appropriate topic such as keeping the environment clean, digital safety or healthy habits.</p>
+<h4>Teacher Demonstration</h4>
+<p>Show how a title, short message and image can work together. Demonstrate how to create a simple poster using an available application. Explain that students can also complete the activity on paper.</p>
+<h4>Student Steps</h4>
+<ol><li>Choose a suitable topic.</li><li>Write a short and clear message.</li><li>Select or create an appropriate image.</li><li>Arrange the title, text and image.</li><li>Review the final design for clarity.</li></ol>
+<h4>Teaching Procedure</h4>
+<p>Discuss how visual communication helps people understand ideas. Encourage students to use readable text, simple layouts and relevant images. Remind them not to use private photographs or personal details in shared work.</p>
+<h4>Activity</h4>
+<div class="activity-box"><p><strong>My Digital Poster:</strong> Students create a poster about a positive message, such as online safety or protecting the environment.</p></div>
+<h4>Expected Output</h4>
+<p>A digital or paper poster with a title, message and relevant visual.</p>
+<h4>Assessment</h4>
+<p>Assess clarity of the message, relevance of the visual and the student's ability to explain their design choices.</p>
+<h4>Extension</h4>
+<p>Students can turn their poster into a two- or three-slide presentation.</p>
+</div>
+</details>
+
+<details class="lesson-card glass-panel rounded-xl mb-3">
+<summary class="p-5 flex justify-between items-center gap-4">
+<div><span class="text-xs text-cyan-400 font-bold">LESSON 16</span><h4 class="text-white font-bold mt-1">Digital Creativity and Responsible Sharing</h4><p class="text-gray-500 text-xs mt-1">Respect, ownership and safe sharing</p></div>
+<i class="fa-solid fa-chevron-down chevron text-cyan-400"></i>
+</summary>
+<div class="lesson-content border-t border-gray-700/60 p-5">
+<h4>Objectives</h4>
+<ul><li>Understand responsible use of digital content.</li><li>Recognise that other people's creative work deserves respect.</li><li>Learn basic rules for sharing digital work safely.</li></ul>
+<h4>Concepts</h4>
+<p>Digital ownership, attribution, permission, privacy and responsible sharing.</p>
+<h4>Materials</h4>
+<p>Example posters, fictional sharing scenarios and board.</p>
+<h4>Teacher Preparation</h4>
+<p>Prepare examples of original student work, credited images and content shared without permission. Use fictional examples and age-appropriate language.</p>
+<h4>Teacher Demonstration</h4>
+<p>Show two examples: an original drawing and an image created by someone else. Explain the difference between making your own work and using another person's work. Demonstrate adding a simple source credit where appropriate.</p>
+<h4>Student Steps</h4>
+<ol><li>Look at the examples.</li><li>Identify which work is original and which belongs to someone else.</li><li>Discuss when permission or credit is needed.</li><li>Review their own poster for private information.</li><li>Explain how to share work responsibly with teacher guidance.</li></ol>
+<h4>Teaching Procedure</h4>
+<p>Explain that digital content can be copied and shared easily, but that does not mean it belongs to everyone. Students should respect creators, seek permission where required and avoid publishing private information. Sharing should follow school rules and adult guidance.</p>
+<h4>Activity</h4>
+<div class="activity-box"><p><strong>Responsible Creator Checklist:</strong> Students review their poster or presentation and check that it uses appropriate content, respects others' work and contains no private information.</p></div>
+<h4>Expected Output</h4>
+<p>A completed checklist and a revised digital or paper project.</p>
+<h4>Assessment</h4>
+<p>Ask students why credit and permission matter and what information should not be included in a shared project.</p>
+<h4>Extension</h4>
+<p>Students create a short set of rules for responsible classroom sharing.</p>
+</div>
+</details>
+</div>
+
+<!-- WEEK 9 -->
+<div class="mb-8">
+<h3 class="text-lg font-extrabold text-cyan-300 mb-3">Week 9 · Young Digital Problem-Solvers</h3>
+
+<details class="lesson-card glass-panel rounded-xl mb-3">
+<summary class="p-5 flex justify-between items-center gap-4">
+<div><span class="text-xs text-cyan-400 font-bold">LESSON 17</span><h4 class="text-white font-bold mt-1">Young Digital Problem-Solvers</h4><p class="text-gray-500 text-xs mt-1">Planning a small problem-solving project</p></div>
+<i class="fa-solid fa-chevron-down chevron text-cyan-400"></i>
+</summary>
+<div class="lesson-content border-t border-gray-700/60 p-5">
+<h4>Objectives</h4>
+<ul><li>Apply computational thinking to a simple problem.</li><li>Plan a small project using steps and patterns.</li><li>Work collaboratively and explain a solution.</li></ul>
+<h4>Concepts</h4>
+<p>Problem-solving, decomposition, algorithms, creativity, teamwork and planning.</p>
+<h4>Materials</h4>
+<p>Paper, pencils, markers, chart paper and optional computer or tablet.</p>
+<h4>Teacher Preparation</h4>
+<p>Prepare a list of simple school or community problems, such as organising classroom books, reducing waste or improving classroom routines. Prepare a project planning template.</p>
+<h4>Teacher Demonstration</h4>
+<p>Choose one problem and demonstrate how to identify the problem, break it into smaller tasks, plan a solution and decide how to check whether it works.</p>
+<h4>Student Steps</h4>
+<ol><li>Choose a simple problem.</li><li>Describe who is affected by it.</li><li>Break the problem into smaller parts.</li><li>Plan a possible solution.</li><li>Draw or write the steps.</li><li>Explain how the solution could be tested.</li></ol>
+<h4>Teaching Procedure</h4>
+<p>Help students choose realistic problems. Encourage them to explain their reasoning and consider more than one possible solution. The project can be completed on paper without programming.</p>
+<h4>Activity</h4>
+<div class="activity-box"><p><strong>My Problem-Solving Plan:</strong> Students work individually or in groups to design a simple solution to a classroom or everyday problem.</p></div>
+<h4>Expected Output</h4>
+<p>A project plan showing the problem, smaller tasks, proposed solution and steps for testing it.</p>
+<h4>Assessment</h4>
+<p>Assess problem identification, logical steps, creativity, teamwork and the ability to explain the solution.</p>
+<h4>Extension</h4>
+<p>Students can create a simple model, diagram or poster showing how their solution would work.</p>
+</div>
+</details>
+
+<details class="lesson-card glass-panel rounded-xl mb-3">
+<summary class="p-5 flex justify-between items-center gap-4">
+<div><span class="text-xs text-cyan-400 font-bold">LESSON 18</span><h4 class="text-white font-bold mt-1">Digital Explorers Showcase</h4><p class="text-gray-500 text-xs mt-1">Presenting learning and reflecting on progress</p></div>
+<i class="fa-solid fa-chevron-down chevron text-cyan-400"></i>
+</summary>
+<div class="lesson-content border-t border-gray-700/60 p-5">
+<h4>Objectives</h4>
+<ul><li>Present a completed mini project.</li><li>Explain important ideas learned during the module.</li><li>Reflect on personal progress and future learning.</li></ul>
+<h4>Concepts</h4>
+<p>Communication, reflection, presentation, digital literacy and computational thinking.</p>
+<h4>Materials</h4>
+<p>Student projects, posters, drawings, presentation equipment if available and feedback sheets.</p>
+<h4>Teacher Preparation</h4>
+<p>Arrange a simple presentation space. Prepare a presentation order and a short feedback sheet. Ensure students who prefer not to speak publicly can present in pairs or through a displayed project.</p>
+<h4>Teacher Demonstration</h4>
+<p>Model a short presentation explaining the problem, the solution, the steps used and what was learned. Demonstrate how to give kind and constructive feedback.</p>
+<h4>Student Steps</h4>
+<ol><li>Prepare the final project or poster.</li><li>Practise explaining the main idea.</li><li>Present the work to classmates.</li><li>Listen respectfully to other presentations.</li><li>Share one thing learned and one thing to explore next.</li></ol>
+<h4>Teaching Procedure</h4>
+<p>Give every student an opportunity to participate. Focus on effort, understanding, creativity and clear communication rather than competition. Encourage students to explain how they approached a problem.</p>
+<h4>Activity</h4>
+<div class="activity-box"><p><strong>Young Digital Explorers Showcase:</strong> Students present their poster, problem-solving plan, algorithm or other mini project. Classmates provide positive feedback.</p></div>
+<h4>Expected Output</h4>
+<p>A completed project presentation and a short personal reflection.</p>
+<h4>Assessment</h4>
+<p>Use the module assessment rubric. Consider understanding, logical thinking, creativity, participation and communication.</p>
+<h4>Extension</h4>
+<p>Ask students to write one question they would like to explore in Module 2: Creative Coding with mBlock.</p>
+</div>
+</details>
+</div>
+
+</div>
+</section>
+
+<!-- ASSESSMENT -->
+<section class="py-12 border-b border-gray-800/80">
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 class="section-heading text-2xl font-extrabold text-white mb-4">Assessment and Student Progress</h2>
+
+<p class="text-gray-300 text-sm leading-relaxed mb-6">
+Assessment should be continuous and practical. Teachers should observe students during activities, ask questions, review completed work and listen to explanations. The purpose is to understand progress and identify areas where additional support is needed.
+</p>
+
+<div class="overflow-x-auto">
+<table class="w-full text-sm text-left border-collapse">
+<thead>
+<tr class="bg-slate-800 text-cyan-300">
+<th class="p-3 border border-gray-700">Level</th>
+<th class="p-3 border border-gray-700">Description</th>
+<th class="p-3 border border-gray-700">Teacher guidance</th>
+</tr>
+</thead>
+<tbody class="text-gray-300">
+<tr><td class="p-3 border border-gray-700 font-bold">4 · Excellent</td><td class="p-3 border border-gray-700">Understands concepts and applies them independently.</td><td class="p-3 border border-gray-700">Provide extension challenges.</td></tr>
+<tr><td class="p-3 border border-gray-700 font-bold">3 · Good</td><td class="p-3 border border-gray-700">Understands most concepts and completes activities with limited support.</td><td class="p-3 border border-gray-700">Encourage explanation and practice.</td></tr>
+<tr><td class="p-3 border border-gray-700 font-bold">2 · Developing</td><td class="p-3 border border-gray-700">Shows partial understanding and needs guidance.</td><td class="p-3 border border-gray-700">Revisit concepts with examples.</td></tr>
+<tr><td class="p-3 border border-gray-700 font-bold">1 · Beginning</td><td class="p-3 border border-gray-700">Needs substantial support to understand or complete tasks.</td><td class="p-3 border border-gray-700">Provide additional practice and individual help.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3 class="text-lg font-bold text-white mt-7 mb-3">Suggested assessment areas</h3>
+<ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-gray-300">
+<li class="glass-panel rounded-lg p-3">Digital literacy and device knowledge</li>
+<li class="glass-panel rounded-lg p-3">Online safety and responsible behaviour</li>
+<li class="glass-panel rounded-lg p-3">Logical thinking and problem-solving</li>
+<li class="glass-panel rounded-lg p-3">Algorithms and sequencing</li>
+<li class="glass-panel rounded-lg p-3">Creativity and project completion</li>
+<li class="glass-panel rounded-lg p-3">Communication and teamwork</li>
+</ul>
+</div>
+</section>
+
+<!-- COMPLETION -->
+<section class="py-12 border-b border-gray-800/80">
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 class="section-heading text-2xl font-extrabold text-white mb-5">Module Completion Criteria</h2>
+
+<p class="text-gray-300 text-sm mb-5">A student is ready to progress when they have had the opportunity to:</p>
+
+<ul class="space-y-3 text-sm text-gray-300">
+<li class="flex gap-3"><i class="fa-solid fa-circle-check text-cyan-400 mt-1"></i>Identify common digital devices and explain basic hardware and software.</li>
+<li class="flex gap-3"><i class="fa-solid fa-circle-check text-cyan-400 mt-1"></i>Explain input, processing, output and storage using an example.</li>
+<li class="flex gap-3"><i class="fa-solid fa-circle-check text-cyan-400 mt-1"></i>Demonstrate basic digital safety and responsible behaviour.</li>
+<li class="flex gap-3"><i class="fa-solid fa-circle-check text-cyan-400 mt-1"></i>Break a problem into smaller parts and identify simple patterns.</li>
+<li class="flex gap-3"><i class="fa-solid fa-circle-check text-cyan-400 mt-1"></i>Create and explain a basic step-by-step algorithm.</li>
+<li class="flex gap-3"><i class="fa-solid fa-circle-check text-cyan-400 mt-1"></i>Describe introductory AI ideas using an appropriate example.</li>
+<li class="flex gap-3"><i class="fa-solid fa-circle-check text-cyan-400 mt-1"></i>Complete and present a small project or activity.</li>
+</ul>
+
+<div class="glass-panel rounded-xl p-5 mt-7">
+<h3 class="font-bold text-white mb-2">Teacher's completion note</h3>
+<p class="text-gray-400 text-sm leading-relaxed">
+Completion should be based on demonstrated understanding and participation, not simply attendance. Students who need more time should receive additional practice and encouragement before progressing.
+</p>
+</div>
+</div>
+</section>
+
+<!-- NEXT MODULE -->
+<section class="py-12">
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="glass-panel rounded-2xl p-7 md:p-9 border border-cyan-500/20">
+<div class="flex flex-col md:flex-row justify-between gap-6 items-center">
+<div>
+<span class="text-xs font-bold text-cyan-400">YEAR 1 · MODULE 2</span>
+<h2 class="text-2xl font-extrabold text-white mt-2 mb-3">Creative Coding with mBlock</h2>
+<p class="text-gray-400 text-sm leading-relaxed max-w-xl">
+Students move from unplugged computational thinking into visual programming. They begin creating sequences, animations, interactions and simple programs using mBlock.
+</p>
+</div>
+<a href="module-2-creative-coding-mblock.html" class="shrink-0 inline-flex items-center gap-3 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold px-6 py-3 rounded-xl transition">
+Explore Module 2 <i class="fa-solid fa-arrow-right"></i>
+</a>
+</div>
+</div>
+
+<div class="flex flex-wrap justify-between gap-4 mt-7">
+<a href="index.html" class="text-gray-400 hover:text-cyan-300 text-sm"><i class="fa-solid fa-arrow-left mr-2"></i>Back to Two-Year Curriculum</a>
+<a href="module-2-creative-coding-mblock.html" class="text-gray-400 hover:text-cyan-300 text-sm">Next: Module 2 <i class="fa-solid fa-arrow-right ml-2"></i></a>
+</div>
+</div>
+</section>
+
+</main>
+
+<div id="site-prefooter"></div>
+<div id="site-footer"></div>
+
+<script src="../header.js"></script>
+<script src="../prefooter.js"></script>
+<script src="../footer.js"></script>
+
+</body>
+</html>
