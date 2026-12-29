@@ -100,7 +100,7 @@ document.addEventListener("DOMContentLoaded", function () {
     '<a class="pf-area-link" href="/school-programme/module-7-smart-robotics.html">Module 7: Smart Robotics</a>' +
     '<a class="pf-area-link" href="/school-programme/module-8-young-innovators.html">Module 8: Young Innovators</a>' +
     '</div></div></div>' +
-    '<div class="prefooter-bottom">&copy; <span id="prefooter-year"></span> AI and Robotics Club. All rights reserved.</div></div>' +
+    '<div class="prefooter-bottom">&copy; <span id="prefooter-year"></span> AI and Robotics Club | developed by Parwaz Digital</div></div>' +
     '<style>' + styles + '</style>';
 
   var target = document.getElementById("site-prefooter");
